@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>प्रकाश : परावर्तन तथा अपवर्तन (प्रश्न 51-100) - NKS Coaching Center</title>
+
+<!-- MathJax for Mathematical & Physics Formulas -->
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+:root {
+  --bg-color: #f0f4f8;
+  --card-bg: #fff;
+  --text-color: #1e293b;
+  --primary: #1e88e5;
+  --primary-dark: #0f4c81;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --border: #cbd5e1;
+  --hover-bg: #f8fafc;
+}
+
+[data-theme="dark"] {
+  --bg-color: #0f172a;
+  --card-bg: #1e293b;
+  --text-color: #f8fafc;
+  --primary: #3b82f6;
+  --primary-dark: #60a5fa;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --border: #334155;
+  --hover-bg: #273548;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+
+body{
+  background: var(--bg-color);
+  color: var(--text-color);
+  padding-bottom:30px;
+}
+
+.bar{
+  position:sticky;
+  top:0;
+  z-index:99;
+  background: var(--primary-dark);
+  color:#fff;
+  padding:12px 15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tmr{
+  background:#fee2e2;
+  color:#dc2626;
+  padding:5px 12px;
+  border-radius:15px;
+  font-weight:bold;
+}
+
+.theme-btn {
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.box{
+  max-width:800px;
+  margin:15px auto;
+  padding:0 12px;
+}
+
+.card{
+  background: var(--card-bg);
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+  margin-bottom:15px;
+}
+
+.btn{
+  cursor:pointer;
+  border:none;
+  border-radius:6px;
+  padding:11px 18px;
+  font-size:0.95rem;
+  font-weight:600;
+  transition: transform 0.1s ease, opacity 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.bp{background: var(--primary); color:#fff;}
+.bs{background: var(--success); color:#fff;}
+.bg{background: var(--border); color: var(--text-color);}
+.bw { background: #f59e0b; color: #fff; }
+
+.btn:disabled{
+  opacity:0.5;
+  cursor:not-allowed;
+}
+
+.inp{
+  width:100%;
+  max-width:320px;
+  padding:10px;
+  border:2px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-color);
+  border-radius:6px;
+  margin:10px 0 15px;
+  display:block;
+  font-size:1rem;
+}
+
+.qt{
+  font-size:1.2rem;
+  color: var(--primary-dark);
+  margin:12px 0 15px;
+  font-weight:bold;
+  line-height: 1.5;
+}
+
+.opt{
+  display:block;
+  width:100%;
+  text-align:left;
+  background: var(--hover-bg);
+  border:2px solid var(--border);
+  color: var(--text-color);
+  padding:12px;
+  border-radius:8px;
+  margin-bottom:10px;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+.opt.sel{
+  background:#dbeafe;
+  border-color: var(--primary);
+  font-weight:bold;
+  color:#0f4c81;
+}
+
+[data-theme="dark"] .opt.sel {
+  background: #1e3a8a;
+  color: #93c5fd;
+}
+
+.nav{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:15px;
+}
+
+.pal{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:15px;
+  padding-top:12px;
+  border-top:1px solid var(--border);
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.pb{
+  width:32px;
+  height:32px;
+  border-radius:4px;
+  border:1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-color);
+  cursor:pointer;
+  font-size:0.8rem;
+  font-weight: bold;
+}
+
+.pb.dn{
+  background: var(--success);
+  color:#fff;
+  border-color: var(--success);
+}
+
+.pb.mk {
+  background: #f59e0b;
+  color: #fff;
+  border-color: #f59e0b;
+}
+
+.pb.ac{
+  border:2px solid var(--primary-dark);
+}
+
+.sg{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:10px;
+  margin:15px 0;
+}
+
+.sb{
+  background: var(--hover-bg);
+  padding:12px;
+  border-radius:8px;
+  text-align:center;
+  border: 1px solid var(--border);
+}
+
+.sn{
+  font-size:1.4rem;
+  font-weight:bold;
+  color: var(--primary-dark);
+  display:block;
+}
+
+.rev{
+  padding:12px;
+  border-radius:6px;
+  margin-bottom:10px;
+  border-left:4px solid var(--border);
+  background: var(--hover-bg);
+  line-height: 1.5;
+}
+
+.rev.ok{
+  border-left-color: var(--success);
+  background: rgba(22, 163, 74, 0.05);
+}
+
+.rev.no{
+  border-left-color: var(--danger);
+  background: rgba(220, 38, 38, 0.05);
+}
+
+.mod{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:200;
+}
+
+.mc{
+  background: var(--card-bg);
+  color: var(--text-color);
+  padding:22px;
+  border-radius:10px;
+  max-width:360px;
+  width:90%;
+  text-align:center;
+}
+
+.hidden{
+  display:none!important;
+}
+
+.history-box {
+  margin-top: 15px;
+  max-height: 150px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+@media(max-width:500px){
+  .nav .btn{
+    flex:1;
+    padding:10px 8px;
+  }
+}
+</style>
+</head>
+
+<body data-theme="light">
+
+<div class="bar">
+  <div>
+    <strong>NKS Coaching Center</strong><br>
+    <small>कक्षा 10 विज्ञान - प्रकाश : परावर्तन तथा अपवर्तन (51-100)</small>
+  </div>
+  <div class="top-controls">
+    <div class="tmr" id="tm">⏱ 10:00</div>
+    <button class="theme-btn" onclick="toggleTheme()">🌙 मोड</button>
+  </div>
+</div>
+
+<div class="box">
+
+  <!-- START SCREEN -->
+  <div id="s1" class="card">
+    <h2 style="color:var(--primary-dark);margin-bottom:8px">
+      प्रकाश : परावर्तन तथा अपवर्तन (प्रश्न 51-100) - टेस्ट
+    </h2>
+    <p style="margin-bottom:12px;color:var(--text-color);opacity:0.8">
+      कुल प्रश्न: 50 | समय: 10 मिनट | प्रत्येक सही उत्तर: 1 अंक
+    </p>
+
+    <label><strong>अपना नाम लिखें:</strong></label>
+    <input type="text" id="un" class="inp" placeholder="विद्यार्थी का नाम...">
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn bp" onclick="go()">टेस्ट शुरू करें →</button>
+      <button class="btn bg" onclick="showHistoryModal()">पिछले स्कोर देखें</button>
+      <button class="btn bg" onclick="confirmBack()">← पीछे जाएँ (Back)</button>
+    </div>
+  </div>
+
+  <!-- TEST SCREEN -->
+  <div id="s2" class="card hidden">
+    <div style="display:flex;justify-content:space-between;color:var(--text-color);font-size:0.9rem; opacity:0.8">
+      <span id="qc">प्रश्न 1/50</span>
+      <div>
+        <button class="btn bw" style="padding:4px 8px; font-size:0.8rem;" onclick="toggleMark()">⭐ मार्क करें</button>
+        <span id="sc" style="margin-left: 10px;">हल: 0</span>
+      </div>
+    </div>
+
+    <div class="qt" id="qt"></div>
+    <div id="ob"></div>
+
+    <div class="nav">
+      <button class="btn bg" id="pb" onclick="mv(-1)">← पिछला</button>
+      <button class="btn bp" id="nb" onclick="mv(1)">अगला →</button>
+      <button class="btn bs" onclick="askSub()">Submit Test</button>
+    </div>
+
+    <div style="margin-top: 15px; text-align: right;">
+      <button class="btn bg" style="font-size: 0.85rem; padding: 6px 12px;" onclick="confirmBack()">← पीछे जाएँ</button>
+    </div>
+
+    <div class="pal" id="pl"></div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="s3" class="hidden">
+    <div class="card" style="text-align:center">
+      <h2 style="color:var(--primary-dark)">परीक्षा परिणाम - NKS Coaching Center</h2>
+      <p style="margin:6px 0">विद्यार्थी: <strong id="rn"></strong></p>
+
+      <div class="sg">
+        <div class="sb"><span class="sn" id="rs">0/50</span> अंक</div>
+        <div class="sb"><span class="sn" id="rp">0%</span> प्रतिशत</div>
+        <div class="sb" style="background:rgba(22,163,74,0.1)"><span class="sn" style="color:var(--success)" id="rok">0</span> सही</div>
+        <div class="sb" style="background:rgba(220,38,38,0.1)"><span class="sn" style="color:var(--danger)" id="rno">0</span> गलत</div>
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:10px; margin-top:15px; flex-wrap:wrap;">
+        <button class="btn bp" onclick="location.reload()">दोबारा टेस्ट दें</button>
+        <button class="btn bg" onclick="showHistoryModal()">स्कोर हिस्ट्री</button>
+        <button class="btn bg" onclick="confirmBack()">← पीछे जाएँ (Back)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="color:var(--primary-dark);margin-bottom:10px">उत्तर कुंजी (Answer Key)</h3>
+      <div id="rv"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CONFIRMATION & HISTORY POPUP -->
+<div id="md" class="mod hidden">
+  <div class="mc">
+    <h3 id="mh" style="color:var(--primary-dark);margin-bottom:8px">NKS Coaching Center</h3>
+    <p id="mm" style="margin-bottom:18px"></p>
+    <div id="historyContainer" class="history-box hidden"></div>
+    <div style="display:flex; justify-content:center; gap:10px;" id="modalButtons">
+      <button class="btn bg" id="mc1" onclick="clM()">नहीं</button>
+      <button class="btn bs" id="mc2" onclick="end()">हाँ, सबमिट करें</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===============================
+// QUESTION DATABASE (51 to 100)
+// ===============================
+const d = [
+  ["उत्तल लेंस के सामने वस्तु अनंत पर रखी हो, तो प्रतिबिंब कहाँ बनता है?", ["प्रकाशिक केंद्र पर", "मुख्य फोकस \\(F_2\\) पर", "वक्रता केंद्र पर", "अनंत पर"], 1],
+  ["उत्तल लेंस के सामने वस्तु 2F₁ से परे रखी हो, तो प्रतिबिंब कहाँ बनता है?", ["F₂ और 2F₂ के बीच", "2F₂ से परे", "प्रकाशिक केंद्र पर", "उसी ओर जहाँ वस्तु रखी है"], 0],
+  ["उत्तल लेंस के सामने वस्तु 2F₁ पर रखी हो, तो प्रतिबिंब कहाँ बनता है?", ["F₂ पर", "2F₂ पर", "अनंत पर", "प्रकाशिक केंद्र पर"], 1],
+  ["उत्तल लेंस के सामने वस्तु F₁ और 2F₁ के बीच रखी हो, तो प्रतिबिंब कहाँ बनता है?", ["F₂ और 2F₂ के बीच", "2F₂ से परे", "F₂ पर", "लेंस के उसी ओर"], 1],
+  ["उत्तल लेंस के सामने वस्तु मुख्य फोकस F₁ पर रखी हो, तो प्रतिबिंब कहाँ बनता है?", ["2F₂ पर", "F₂ पर", "अनंत पर", "प्रकाशिक केंद्र पर"], 2],
+  ["उत्तल लेंस के सामने वस्तु प्रकाशिक केंद्र O और मुख्य फोकस F₁ के बीच रखी हो, तो प्रतिबिंब कैसा बनता है?", ["वास्तविक तथा उलटा", "आभासी तथा सीधा", "वास्तविक तथा छोटा", "उलटा तथा समान आकार का"], 1],
+  ["अवतल लेंस के सामने वस्तु अनंत पर रखी हो, तो प्रतिबिंब कहाँ बनता है?", ["मुख्य फोकस F₁ पर", "2F₁ पर", "अनंत पर", "प्रकाशिक केंद्र पर"], 0],
+  ["अवतल लेंस द्वारा सामान्यतः बनने वाला प्रतिबिंब कैसा होता है?", ["वास्तविक तथा उलटा", "आभासी तथा सीधा", "वास्तविक तथा सीधा", "उलटा तथा आवर्धित"], 1],
+  ["अवतल लेंस द्वारा बनने वाला प्रतिबिंब वस्तु की तुलना में सामान्यतः कैसा होता है?", ["बड़ा", "समान आकार का", "छोटा", "अनंत आकार का"], 2],
+  ["किसी उत्तल लेंस के सामने वस्तु 2F₁ पर रखी जाती है। प्रतिबिंब का आकार कैसा होगा?", ["वस्तु से बड़ा", "वस्तु से छोटा", "वस्तु के बराबर", "अनंत बड़ा"], 2],
+  ["उत्तल लेंस द्वारा वस्तु के वास्तविक प्रतिबिंब का निर्माण किस स्थिति में होता है?", ["वस्तु फोकस और प्रकाशिक केंद्र के बीच हो", "वस्तु फोकस से बाहर हो", "वस्तु लेंस के पीछे हो", "केवल अनंत पर हो"], 1],
+  ["उत्तल लेंस द्वारा आभासी प्रतिबिंब कब बनता है?", ["वस्तु 2F₁ से परे हो", "वस्तु 2F₁ पर हो", "वस्तु F₁ और O के बीच हो", "वस्तु अनंत पर हो"], 2],
+  ["अवतल लेंस में प्रकाश की समानांतर किरणें अपवर्तन के बाद कैसी हो जाती हैं?", ["अभिसारित", "अपसारित", "समानांतर ही रहती हैं", "वापस लौट जाती हैं"], 1],
+  ["उत्तल लेंस में प्रकाश की समानांतर किरणें अपवर्तन के बाद कहाँ मिलती हैं?", ["प्रकाशिक केंद्र पर", "मुख्य फोकस पर", "वक्रता केंद्र पर", "अनंत पर"], 1],
+  ["लेंस के मध्य भाग को क्या कहा जाता है, जहाँ से मुख्य अक्ष गुजरता है?", ["ध्रुव", "प्रकाशिक केंद्र", "वक्रता केंद्र", "मुख्य फोकस"], 1],
+  ["लेंस के प्रकाशिक केंद्र से गुजरने वाली प्रकाश किरण में क्या परिवर्तन होता है?", ["वह वापस लौट जाती है।", "वह बिना विचलित हुए निकल जाती है।", "वह 90° मुड़ जाती है।", "वह अवशोषित हो जाती है।"], 1],
+  ["उत्तल लेंस द्वारा बना वास्तविक प्रतिबिंब सामान्यतः कैसा होता है?", ["सीधा", "उलटा", "हमेशा समान आकार का", "हमेशा आभासी"], 1],
+  ["अवतल लेंस की फोकस दूरी का चिह्न नई कार्तीय चिह्न परिपाटी में कैसा होता है?", ["धनात्मक", "ऋणात्मक", "शून्य", "अनंत"], 1],
+  ["उत्तल लेंस की फोकस दूरी का चिह्न नई कार्तीय चिह्न परिपाटी में कैसा होता है?", ["ऋणात्मक", "धनात्मक", "शून्य", "अनंत"], 1],
+  ["किसी लेंस द्वारा बने प्रतिबिंब की प्रकृति और आकार जानने के लिए किसका उपयोग किया जाता है?", ["किरण आरेख", "चुंबकीय क्षेत्र", "ध्वनि तरंग", "विद्युत धारा"], 0],
+  ["लेंस सूत्र क्या है?", ["\\(\\frac{1}{f} = \\frac{1}{v} - \\frac{1}{u}\\)", "\\(\\frac{1}{f} = \\frac{1}{v} + \\frac{1}{u}\\)", "\\(f = u + v\\)", "\\(f = u - v\\)"], 0],
+  ["लेंस द्वारा उत्पन्न आवर्धन का सूत्र क्या है?", ["\\(m = -\\frac{v}{u}\\)", "\\(m = \\frac{v}{u}\\)", "\\(m = \\frac{u}{v}\\)", "\\(m = -\\frac{u}{v}\\)"], 1],
+  ["लेंस के लिए आवर्धन का दूसरा सूत्र कौन-सा है?", ["\\(m = \\frac{h'}{h}\\)", "\\(m = \\frac{h}{h'}\\)", "\\(m = h + h'\\)", "\\(m = h - h'\\)"], 0],
+  ["लेंस की नई कार्तीय चिह्न परिपाटी में वस्तु दूरी सामान्यतः कैसी होती है?", ["धनात्मक", "ऋणात्मक", "शून्य", "अनंत"], 1],
+  ["लेंस के लिए मुख्य अक्ष के ऊपर मापी गई ऊँचाई का चिह्न क्या होता है?", ["ऋणात्मक", "धनात्मक", "शून्य", "इनमें से कोई नहीं"], 1],
+  ["लेंस के लिए मुख्य अक्ष के नीचे मापी गई ऊँचाई का चिह्न क्या होता है?", ["धनात्मक", "ऋणात्मक", "शून्य", "अनंत"], 1],
+  ["यदि किसी लेंस का आवर्धन धनात्मक है, तो प्रतिबिंब कैसा होगा?", ["उलटा", "सीधा", "हमेशा वास्तविक", "हमेशा बड़ा"], 1],
+  ["यदि किसी लेंस का आवर्धन ऋणात्मक है, तो प्रतिबिंब कैसा होगा?", ["सीधा", "उलटा", "हमेशा आभासी", "हमेशा छोटा"], 1],
+  ["किसी लेंस का आवर्धन \\(m = +2\\) है। प्रतिबिंब का आकार वस्तु की तुलना में कितना होगा?", ["आधा", "दोगुना", "समान", "चार गुना"], 1],
+  ["किसी लेंस का आवर्धन \\(m = -3\\) है। इसका क्या अर्थ है?", ["प्रतिबिंब सीधा और तीन गुना बड़ा है।", "प्रतिबिंब उलटा और तीन गुना बड़ा है।", "प्रतिबिंब सीधा और तीन गुना छोटा है।", "प्रतिबिंब समान आकार का है।"], 1],
+  ["यदि किसी लेंस की फोकस दूरी 20 cm है, तो मीटर में उसकी फोकस दूरी कितनी होगी?", ["0.02 m", "0.2 m", "2 m", "20 m"], 1],
+  ["उत्तल लेंस की फोकस दूरी का मान सामान्यतः किस चिह्न के साथ लिया जाता है?", ["ऋणात्मक", "धनात्मक", "शून्य", "इनमें से कोई नहीं"], 1],
+  ["अवतल लेंस की फोकस दूरी का मान सामान्यतः किस चिह्न के साथ लिया जाता है?", ["धनात्मक", "ऋणात्मक", "शून्य", "इनमें से कोई नहीं"], 1],
+  ["किसी लेंस की फोकस दूरी 50 cm है। उसकी फोकस दूरी मीटर में कितनी होगी?", ["5 m", "0.5 m", "0.05 m", "50 m"], 1],
+  ["किसी उत्तल लेंस के आधे भाग को अपारदर्शी कागज से ढक दिया जाए, तो क्या होगा?", ["पूरा प्रतिबिंब गायब हो जाएगा।", "आधा प्रतिबिंब बनेगा।", "पूरा प्रतिबिंब बनेगा, लेकिन उसकी चमक कम हो जाएगी।", "प्रतिबिंब उलटा नहीं बनेगा।"], 2],
+  ["लेंस की क्षमता का SI मात्रक क्या है?", ["मीटर", "सेंटीमीटर", "डायोप्टर", "न्यूटन"], 2],
+  ["लेंस की क्षमता किस पर निर्भर करती है?", ["फोकस दूरी पर", "वस्तु के रंग पर", "वस्तु के भार पर", "प्रकाश की तीव्रता पर"], 0],
+  ["लेंस की क्षमता का सूत्र क्या है?", ["\\(P = f\\)", "\\(P = \\frac{1}{f}\\)", "\\(P = 2f\\)", "\\(P = f^2\\)"], 1],
+  ["लेंस की क्षमता निकालते समय फोकस दूरी किस इकाई में होनी चाहिए?", ["सेंटीमीटर", "मिलीमीटर", "मीटर", "किलोमीटर"], 2],
+  ["एक डायोप्टर किसके बराबर होता है?", ["1 मीटर", "1 मीटर⁻¹", "1 सेंटीमीटर", "1 न्यूटन"], 1],
+  ["उत्तल लेंस की क्षमता का चिह्न कैसा होता है?", ["ऋणात्मक", "धनात्मक", "शून्य", "अनंत"], 1],
+  ["अवतल लेंस की क्षमता का चिह्न कैसा होता है?", ["धनात्मक", "ऋणात्मक", "शून्य", "अनंत"], 1],
+  ["किसी उत्तल लेंस की फोकस दूरी +50 cm है। उसकी क्षमता कितनी होगी?", ["+0.5 D", "+1 D", "+2 D", "+5 D"], 2],
+  ["किसी अवतल लेंस की फोकस दूरी −25 cm है। उसकी क्षमता कितनी होगी?", ["−2 D", "−4 D", "+4 D", "+2 D"], 1],
+  ["किसी लेंस की क्षमता +5 D है। उसकी फोकस दूरी कितनी होगी?", ["+5 m", "+0.5 m", "+0.2 m", "−0.2 m"], 2],
+  ["दो या दो से अधिक पतले लेंसों को एक-दूसरे के संपर्क में रखने पर संयुक्त क्षमता किसके बराबर होती है?", ["उनकी क्षमताओं के गुणनफल के", "उनकी क्षमताओं के योग के", "उनकी क्षमताओं के अंतर के", "उनकी फोकस दूरियों के योग के"], 1],
+  ["दो लेंसों की क्षमताएँ +2 D और +3 D हैं। उनकी संयुक्त क्षमता कितनी होगी?", ["+1 D", "+5 D", "−1 D", "+6 D"], 1],
+  ["दो लेंसों की क्षमताएँ +3 D और −2 D हैं। उनकी संयुक्त क्षमता कितनी होगी?", ["+5 D", "−5 D", "+1 D", "−1 D"], 2],
+  ["यदि किसी लेंस की फोकस दूरी +1 m है, तो उसकी क्षमता कितनी होगी?", ["+1 D", "−1 D", "+2 D", "−2 D"], 0],
+  ["यदि किसी लेंस की फोकस दूरी −0.5 m है, तो उसकी क्षमता कितनी होगी?", ["+2 D", "−2 D", "+0.5 D", "−0.5 D"], 1]
+];
+
+let qs=[], ix=0, ans=[], marked=[], t=600, ti, submitted=false;
+
+function renderMath() {
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise().catch((err) => console.log(err));
+  }
+}
+
+function toggleTheme() {
+  const body = document.body;
+  const currentTheme = body.getAttribute("data-theme");
+  const newTheme = currentTheme === "dark" ? "light" : "dark";
+  body.setAttribute("data-theme", newTheme);
+  document.querySelector(".theme-btn").innerText = newTheme === "dark" ? "☀️ मोड" : "🌙 मोड";
+}
+
+function go(){
+  const nameVal = document.getElementById('un').value.trim();
+  if(!nameVal){
+    document.getElementById('mh').innerText = "NKS Coaching Center";
+    document.getElementById('mm').innerText = "कृपया पहले अपना नाम लिखें।";
+    document.getElementById('historyContainer').classList.add('hidden');
+    document.getElementById('mc1').classList.add('hidden');
+    document.getElementById('mc2').innerText = "ठीक है";
+    document.getElementById('mc2').onclick = clM;
+    document.getElementById('md').classList.remove('hidden');
+    return;
+  }
+
+  submitted = false;
+  ix = 0;
+  t = 600; // 10 minutes (600 seconds)
+  qs = [...d].sort(() => Math.random() - 0.5);
+  ans = new Array(qs.length).fill(null);
+  marked = new Array(qs.length).fill(false);
+
+  document.getElementById('s1').classList.add('hidden');
+  document.getElementById('s2').classList.remove('hidden');
+
+  const p = document.getElementById('pl');
+  p.innerHTML = "";
+  qs.forEach((_, i) => {
+    p.innerHTML += `<button class="pb" id="p${i}" onclick="ix=${i};ld()">${i+1}</button>`;
+  });
+
+  ld();
+
+  ti = setInterval(() => {
+    t--;
+    document.getElementById('tm').innerText = `⏱ ${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;
+    if(t <= 0){
+      clearInterval(ti);
+      end();
+    }
+  }, 1000);
+}
+
+function ld(){
+  const q = qs[ix];
+  document.getElementById('qc').innerText = `प्रश्न ${ix+1}/${qs.length}`;
+  document.getElementById('sc').innerText = `हल: ${ans.filter(x => x !== null).length}`;
+  document.getElementById('qt').innerHTML = `${ix+1}. ${q[0]}`;
+
+  const ob = document.getElementById('ob');
+  ob.innerHTML = "";
+  q[1].forEach((o, i) => {
+    ob.innerHTML += `<button class="opt ${ans[ix] === i ? 'sel' : ''}" onclick="ans[${ix}] = ${i}; ld()">${['A','B','C','D'][i]}. ${o}</button>`;
+  });
+
+  document.getElementById('pb').disabled = (ix === 0);
+  document.getElementById('nb').disabled = (ix === qs.length - 1);
+
+  qs.forEach((_, i) => {
+    let cls = 'pb';
+    if(ans[i] !== null) cls += ' dn';
+    if(marked[i]) cls += ' mk';
+    if(i === ix) cls += ' ac';
+    document.getElementById('p'+i).className = cls;
+  });
+
+  renderMath();
+}
+
+function mv(step){
+  const next = ix + step;
+  if(next >= 0 && next < qs.length){
+    ix = next;
+    ld();
+  }
+}
+
+function toggleMark() {
+  marked[ix] = !marked[ix];
+  ld();
+}
+
+function askSub(){
+  const done = ans.filter(x => x !== null).length;
+  document.getElementById('mh').innerText = "NKS Coaching Center";
+  document.getElementById('mm').innerText = `आपने ${done}/${qs.length} प्रश्न हल किए हैं। क्या आप टेस्ट सबमिट करना चाहते हैं?`;
+  document.getElementById('historyContainer').classList.add('hidden');
+  document.getElementById('mc1').classList.remove('hidden');
+  document.getElementById('mc1').innerText = 'नहीं, वापस जाएँ';
+  document.getElementById('mc1').onclick = clM;
+  document.getElementById('mc2').innerText = 'हाँ, सबमिट करें';
+  document.getElementById('mc2').onclick = end;
+  document.getElementById('md').classList.remove('hidden');
+}
+
+function confirmBack() {
+  document.getElementById('mh').innerText = "NKS Coaching Center";
+  document.getElementById('mm').innerText = "क्या आप वाकई पीछे जाना चाहते हैं? आपकी प्रगति रीसेट हो सकती है।";
+  document.getElementById('historyContainer').classList.add('hidden');
+  document.getElementById('mc1').classList.remove('hidden');
+  document.getElementById('mc1').innerText = 'नहीं';
+  document.getElementById('mc1').onclick = clM;
+  document.getElementById('mc2').innerText = 'हाँ, पीछे जाएँ';
+  document.getElementById('mc2').onclick = function() { history.back(); };
+  document.getElementById('md').classList.remove('hidden');
+}
+
+function showHistoryModal() {
+  const history = JSON.parse(localStorage.getItem('nks_light_lenses_results') || '[]');
+  document.getElementById('mh').innerText = "पिछले परीक्षा परिणाम";
+  
+  const histContainer = document.getElementById('historyContainer');
+  histContainer.classList.remove('hidden');
+  
+  if(history.length === 0) {
+    histContainer.innerHTML = "<p>कोई पिछला रिकॉर्ड उपलब्ध नहीं है।</p>";
+  } else {
+    histContainer.innerHTML = history.reverse().map(h => `
+      <div style="border-bottom:1px solid var(--border); padding:5px 0; text-align:left;">
+        <strong>${h.name}</strong> - स्कोर: ${h.score}/${h.total} (${h.percentage}%)<br>
+        <small style="opacity:0.7">${h.date}</small>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('mm').innerText = "";
+  document.getElementById('mc1').classList.add('hidden');
+  document.getElementById('mc2').innerText = "बंद करें";
+  document.getElementById('mc2').onclick = clM;
+  document.getElementById('md').classList.remove('hidden');
+}
+
+function clM(){
+  document.getElementById('md').classList.add('hidden');
+}
+
+function end(){
+  if(submitted) return;
+  submitted = true;
+  clearInterval(ti);
+  document.getElementById('md').classList.add('hidden');
+
+  const correct = ans.reduce((total, value, i) => total + (value === qs[i][2] ? 1 : 0), 0);
+  const attempted = ans.filter(value => value !== null).length;
+  const wrong = attempted - correct;
+  const percent = Math.round((correct / qs.length) * 100);
+
+  document.getElementById('rn').innerText = document.getElementById('un').value.trim();
+  document.getElementById('rs').innerText = `${correct}/${qs.length}`;
+  document.getElementById('rp').innerText = `${percent}%`;
+  document.getElementById('rok').innerText = correct;
+  document.getElementById('rno').innerText = wrong;
+
+  const review = document.getElementById('rv');
+  review.innerHTML = "";
+  qs.forEach((q, i) => {
+    const chosen = ans[i];
+    const isCorrect = chosen === q[2];
+    const status = chosen === null ? 'उत्तर नहीं दिया' : isCorrect ? 'सही उत्तर' : 'गलत उत्तर';
+    const div = document.createElement('div');
+    div.className = `rev ${isCorrect ? 'ok' : chosen === null ? '' : 'no'}`;
+    div.innerHTML = `
+      <strong>${i+1}. ${q[0]} — ${status}</strong>
+      <p>आपका उत्तर: ${chosen === null ? 'नहीं दिया' : `${'ABCD'[chosen]}. ${q[1][chosen]}`}</p>
+      <p>सही उत्तर: ${'ABCD'[q[2]]}. ${q[1][q[2]]}</p>
+    `;
+    review.appendChild(div);
+  });
+
+  try{
+    const history = JSON.parse(localStorage.getItem('nks_light_lenses_results') || '[]');
+    history.push({
+      name: document.getElementById('un').value.trim(),
+      score: correct,
+      total: qs.length,
+      percentage: percent,
+      date: new Date().toLocaleDateString('hi-IN') + ' ' + new Date().toLocaleTimeString('hi-IN', {hour: '2-digit', minute:'2-digit'})
+    });
+    localStorage.setItem('nks_light_lenses_results', JSON.stringify(history));
+  }catch(e){
+    console.log("Result storage unavailable");
+  }
+
+  document.getElementById('s2').classList.add('hidden');
+  document.getElementById('s3').classList.remove('hidden');
+  document.getElementById('tm').innerText = 'टेस्ट समाप्त';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  renderMath();
+}
+
+document.getElementById('un').addEventListener('keydown', function(e){
+  if(e.key === 'Enter') go();
+});
+</script>
+
+</body>
+</html>
