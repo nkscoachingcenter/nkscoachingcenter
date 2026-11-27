@@ -12,7 +12,6 @@ body{background:#f0f4f8;color:#333;line-height:1.5}
 .navbar h1{font-size:2rem}
 .banner,.card-box{background:#fff;padding:20px;margin:20px 0;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
 .banner{text-align:center;border-left:5px solid #1e88e5}
-.basic-banner{border-left-color:#d97706}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:15px}
 .card{background:#fff;padding:18px;border-radius:10px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,0.08);border-top:4px solid #1e88e5;display:flex;flex-direction:column;justify-content:space-between}
 .basic-card{border-top-color:#d97706}
@@ -22,7 +21,7 @@ body{background:#f0f4f8;color:#333;line-height:1.5}
 .basic-badge{background:#fef3c7;color:#92400e}
 .ch-item{background:#f8fafc;padding:15px;border-radius:8px;border:1px solid #cbd5e1;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
 .ch-item h4{color:#0f4c81;margin-bottom:6px;font-size:1rem}
-.live{color:#16a34a;font-size:0.85rem;font-weight:bold;display:block;margin-bottom:8px}
+.live{color:#16a34a;font-size:0.8rem;font-weight:bold;display:block;margin-bottom:8px}
 .soon{color:#64748b;font-size:0.8rem;display:block;margin-bottom:8px}
 button{cursor:pointer;border:none;border-radius:6px;padding:10px;font-size:0.9rem;font-weight:600;width:100%}
 .btn-p{background:#1e88e5;color:#fff}
@@ -38,36 +37,30 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:0.85rem}
 <header class="navbar">
   <div class="container">
     <h1>NKS Coaching Center</h1>
-    <p>कक्षा 1 से 10 तक एवं Basic Test - ऑनलाइन प्रैक्टिस टेस्ट सीरीज</p>
+    <p>कक्षा 1 से 10 तक एवं Basic Test - ऑनलाइन चैप्टर-वाइज टेस्ट सीरीज</p>
   </div>
 </header>
 
 <main class="container">
   <!-- View 1: Class 1 to 10 + Basic Test -->
   <section id="v1">
-    <div class="banner basic-banner">
-      <h2>Basic Test (नींव / आधारभूत अभ्यास)</h2>
-      <p>पहाड़े, Tense और अन्य बेसिक टॉपिक्स के लिए अलग प्रैक्टिस टेस्ट चुनें</p>
-      <div class="grid" id="basic-grid"></div>
-    </div>
-
     <div class="banner">
-      <h2>अपनी कक्षा चुनें (Select Your Class)</h2>
-      <p>कक्षावार टेस्ट देने के लिए नीचे दी गई कक्षाओं (1 से 10) में से अपनी कक्षा चुनें</p>
+      <h2>अपनी कक्षा या Basic Test चुनें</h2>
+      <p>टेस्ट देने के लिए नीचे दी गई कक्षाओं या Basic Test में से विकल्प चुनें</p>
     </div>
     <div class="grid" id="c-grid"></div>
   </section>
 
-  <!-- View 2: Subjects -->
+  <!-- View 2: Subjects / Basic Topics -->
   <section id="v2" class="hidden">
     <div class="card-box">
-      <button class="btn-b" onclick="show('v1')">← मुख्य मेनू पर वापस जाएँ</button>
+      <button class="btn-b" onclick="show('v1')">← सभी कक्षाओं पर वापस जाएँ</button>
       <h2 id="c-title" style="color:#0f4c81"></h2>
       <div class="grid" id="s-grid"></div>
     </div>
   </section>
 
-  <!-- View 3: Chapters -->
+  <!-- View 3: Chapters / Sub-topics -->
   <section id="v3" class="hidden">
     <div class="card-box">
       <button class="btn-b" id="back-sub">← विषयों पर वापस जाएँ</button>
@@ -76,7 +69,7 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:0.85rem}
     </div>
   </section>
 
-  <!-- View 4: 5 Practice Tests per Chapter -->
+  <!-- View 4: Test 1 to 5 -->
   <section id="v4" class="hidden">
     <div class="card-box">
       <button class="btn-b" id="back-ch">← पाठों पर वापस जाएँ</button>
@@ -89,33 +82,49 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:0.85rem}
 <footer><p>© 2026 NKS Coaching Center. All Rights Reserved.</p></footer>
 
 <script>
-// यहाँ आप Basic Test के टॉपिक्स जोड़/बदल सकते हैं (पहाड़े, Tense, और अन्य नाम)
-const BASIC_TESTS = [
-  {
-    name: "पहाड़े (Tables 1 to 10)",
-    desc: "1 से 10 तक के पहाड़ों का अभ्यास",
-    file: "basic-pahade-1-10.html",
-    live: true
+// Basic Test के अंदर आने वाले टॉपिक्स और उनके भाग/पाठ
+// फ़ाइल का नाम अपने आप: `${base}_t${t}.html` बनेगा (जैसे basic_pahade_p1_t1.html)
+const basicData = {
+  "पहाड़े (Tables)": {
+    p: "basic_pahade",
+    ch: [
+      "भाग 1: पहाड़े (1 से 10 तक)",
+      "भाग 2: पहाड़े (11 से 20 तक)",
+      "भाग 3: मिश्रित पहाड़े अभ्यास"
+    ]
   },
-  {
-    name: "पहाड़े (Tables 11 to 20)",
-    desc: "11 से 20 तक के पहाड़ों का अभ्यास",
-    file: "basic-pahade-11-20.html",
-    live: true
+  "गिनती (Counting)": {
+    p: "basic_ginti",
+    ch: [
+      "भाग 1: हिंदी व अंग्रेजी गिनती (1 से 50)",
+      "भाग 2: हिंदी व अंग्रेजी गिनती (51 से 100)",
+      "भाग 3: संख्या पहचान व शब्द रूप"
+    ]
   },
-  {
-    name: "Tense (काल अभ्यास)",
-    desc: "Present, Past और Future Tense MCQs",
-    file: "basic-tense.html",
-    live: false
+  "This / That व These / Those": {
+    p: "basic_thisthat",
+    ch: [
+      "भाग 1: This और That का प्रयोग",
+      "भाग 2: These और Those का प्रयोग",
+      "भाग 3: मिश्रित अनुवाद अभ्यास"
+    ]
   },
-  {
-    name: "Basic English (This/That/Can)",
-    desc: "शुरुआती अंग्रेजी वाक्य अनुवाद",
-    file: "basic-english-translation.html",
-    live: true
+  "Tense (काल)": {
+    p: "basic_tense",
+    ch: [
+      "भाग 1: Present Tense",
+      "भाग 2: Past Tense",
+      "भाग 3: Future Tense"
+    ]
+  },
+  "Can / Grammar Basics": {
+    p: "basic_grammar",
+    ch: [
+      "भाग 1: Can का प्रयोग",
+      "भाग 2: वाक्य निर्माण व अर्थ"
+    ]
   }
-];
+};
 
 const c10 = {
   "हिंदी (Hindi)": {
@@ -168,13 +177,17 @@ const jrSub = [
   { n: "सामाजिक विज्ञान / GK", c: "sst" }
 ];
 
-// जिन टेस्ट फ़ाइलों को आपने बना लिया है, उनके नाम यहाँ जोड़ें
+// जिन HTML टेस्ट फ़ाइलों को आपने तैयार किया है, उनके नाम यहाँ जोड़ें
 const uploaded = [
   "c10_hin_ch21_t1.html", "c10_hin_ch21_t2.html", "c10_hin_ch21_t3.html",
   "c10_hin_ch22_t1.html", "c10_hin_ch22_t2.html", "c10_hin_ch23_t1.html",
   "c10_hin_ch24_t1.html", "c10_hin_ch25_t1.html", "c10_hin_ch26_t1.html",
   "c10_eng_ch1_t1.html", "c10_eng_ch1_t2.html", "c10_eng_ch1_t3.html", "c10_eng_ch1_t4.html",
-  "c10_sci_ch9_t1.html", "c10_sci_ch9_t2.html"
+  "c10_sci_ch9_t1.html", "c10_sci_ch9_t2.html",
+  // Basic Test फ़ाइलें (उदाहरण):
+  "basic_pahade_p1_t1.html",
+  "basic_pahade_p2_t1.html",
+  "basic_thisthat_p1_t1.html"
 ];
 
 function show(id) {
@@ -183,26 +196,20 @@ function show(id) {
   window.scrollTo(0,0);
 }
 
-// Basic Test Cards Render
-const bg = document.getElementById('basic-grid');
-BASIC_TESTS.forEach(item => {
-  bg.innerHTML += `
-    <div class="card basic-card">
-      <div>
-        <h3>${item.name}</h3>
-        <span class="badge basic-badge">Basic Test</span>
-        <p style="font-size:0.85rem;color:#475569;margin-bottom:12px">${item.desc}</p>
-      </div>
-      ${item.live
-        ? `<button class="btn-w" onclick="location.href='${item.file}'">टेस्ट शुरू करें →</button>`
-        : `<button class="btn-s" onclick="alert('${item.name} जल्द उपलब्ध होगा!')">Coming Soon</button>`
-      }
-    </div>
-  `;
-});
-
-// Class 1 to 10 Cards Render
 const cg = document.getElementById('c-grid');
+
+// 1. सबसे पहले Basic Test का कार्ड
+cg.innerHTML += `
+  <div class="card basic-card">
+    <div>
+      <h3>Basic Test</h3>
+      <span class="badge basic-badge">पहाड़े • गिनती • Tense</span>
+    </div>
+    <button class="btn-w" onclick="openBasic()">टॉपिक देखें →</button>
+  </div>
+`;
+
+// 2. कक्षा 1 से 10 के कार्ड
 for(let i=1; i<=10; i++) {
   cg.innerHTML += `
     <div class="card">
@@ -215,6 +222,47 @@ for(let i=1; i<=10; i++) {
   `;
 }
 
+// Basic Test पर क्लिक करने पर टॉपिक्स (पहाड़े, गिनती, This/That, Tense...) दिखाना
+function openBasic() {
+  document.getElementById('c-title').innerText = "Basic Test - विषय / टॉपिक सूची";
+  const sg = document.getElementById('s-grid');
+  sg.innerHTML = "";
+  Object.keys(basicData).forEach(topicName => {
+    sg.innerHTML += `
+      <div class="card basic-card">
+        <div>
+          <h3>${topicName}</h3>
+          <span class="badge basic-badge">${basicData[topicName].ch.length} भाग / पाठ</span>
+        </div>
+        <button class="btn-w" onclick="openBasicCh('${topicName}')">भाग देखें →</button>
+      </div>
+    `;
+  });
+  show('v2');
+}
+
+// Basic Topic पर क्लिक करने पर भाग/पाठ दिखाना
+function openBasicCh(topicName) {
+  document.getElementById('s-title').innerText = `Basic Test - ${topicName}`;
+  document.getElementById('back-sub').onclick = () => openBasic();
+  const chg = document.getElementById('ch-grid');
+  chg.innerHTML = "";
+  basicData[topicName].ch.forEach((partName, idx) => {
+    const code = `${basicData[topicName].p}_p${idx+1}`;
+    chg.innerHTML += `
+      <div class="ch-item">
+        <div>
+          <h4>${partName}</h4>
+          <span class="soon">5 प्रैक्टिस टेस्ट (Test 1 - Test 5)</span>
+        </div>
+        <button class="btn-p" onclick="openT('${topicName} - ${partName}','${code}',()=>openBasicCh('${topicName}'))">टेस्ट चुनें →</button>
+      </div>
+    `;
+  });
+  show('v3');
+}
+
+// Class 1 to 10 विषय
 function openC(c) {
   document.getElementById('c-title').innerText = `कक्षा ${c} - विषय सूची`;
   const sg = document.getElementById('s-grid');
@@ -287,6 +335,7 @@ function openChJr(c, s, code) {
   show('v3');
 }
 
+// Test 1, 2, 3, 4, 5 खोलना और लाइव होने पर आपकी HTML फ़ाइल चलाना
 function openT(title, base, backFn) {
   document.getElementById('ch-title').innerText = title;
   document.getElementById('back-ch').onclick = backFn;
