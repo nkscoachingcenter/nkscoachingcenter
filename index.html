@@ -54,7 +54,7 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:0.85rem}
   <!-- View 2: Subjects / Basic Topics -->
   <section id="v2" class="hidden">
     <div class="card-box">
-      <button class="btn-b" onclick="show('v1')">← सभी कक्षाओं पर वापस जाएँ</button>
+      <button class="btn-b" onclick="goBack()">← सभी कक्षाओं पर वापस जाएँ</button>
       <h2 id="c-title" style="color:#0f4c81"></h2>
       <div class="grid" id="s-grid"></div>
     </div>
@@ -63,7 +63,7 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:0.85rem}
   <!-- View 3: Chapters / Sub-topics -->
   <section id="v3" class="hidden">
     <div class="card-box">
-      <button class="btn-b" id="back-sub">← विषयों पर वापस जाएँ</button>
+      <button class="btn-b" onclick="goBack()">← विषयों पर वापस जाएँ</button>
       <h2 id="s-title" style="color:#0f4c81"></h2>
       <div class="grid" id="ch-grid"></div>
     </div>
@@ -72,7 +72,7 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:0.85rem}
   <!-- View 4: Test 1 to 5 -->
   <section id="v4" class="hidden">
     <div class="card-box">
-      <button class="btn-b" id="back-ch">← पाठों पर वापस जाएँ</button>
+      <button class="btn-b" onclick="goBack()">← पाठों पर वापस जाएँ</button>
       <h2 id="ch-title" style="color:#0f4c81"></h2>
       <div class="grid" id="t-grid"></div>
     </div>
@@ -83,7 +83,6 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:0.85rem}
 
 <script>
 // Basic Test के अंदर आने वाले टॉपिक्स और उनके भाग/पाठ
-// फ़ाइल का नाम अपने आप: `${base}_t${t}.html` बनेगा (जैसे basic_pahade_p1_t1.html)
 const basicData = {
   "पहाड़े (Tables)": {
     p: "basic_pahade",
@@ -184,21 +183,82 @@ const uploaded = [
   "c10_hin_ch24_t1.html", "c10_hin_ch25_t1.html", "c10_hin_ch26_t1.html",
   "c10_eng_ch1_t1.html", "c10_eng_ch1_t2.html", "c10_eng_ch1_t3.html", "c10_eng_ch1_t4.html",
   "c10_sci_ch9_t1.html", "c10_sci_ch9_t2.html",
-  // Basic Test फ़ाइलें (उदाहरण):
   "basic_pahade_p1_t1.html",
   "basic_pahade_p2_t1.html",
   "basic_thisthat_p1_t1.html"
 ];
 
-function show(id) {
-  ['v1','v2','v3','v4'].forEach(v => document.getElementById(v).classList.add('hidden'));
+// मोबाइल Back बटन को संभालने के लिए Navigation State व History मैनेजमेंट
+let navStack = [{ view: 'v1' }];
+
+function renderView(id) {
+  ['v1', 'v2', 'v3', 'v4'].forEach(v => {
+    document.getElementById(v).classList.add('hidden');
+  });
   document.getElementById(id).classList.remove('hidden');
-  window.scrollTo(0,0);
+  window.scrollTo(0, 0);
 }
 
+function navigateTo(stateObj, pushToBrowser = true) {
+  if (pushToBrowser) {
+    navStack.push(stateObj);
+    try {
+      history.pushState(stateObj, "", "#" + stateObj.view);
+    } catch (e) {}
+  }
+  applyState(stateObj);
+}
+
+function applyState(state) {
+  if (!state || state.view === 'v1') {
+    renderView('v1');
+  } else if (state.view === 'v2_basic') {
+    buildBasicTopics();
+    renderView('v2');
+  } else if (state.view === 'v2_class') {
+    buildClassSubjects(state.c);
+    renderView('v2');
+  } else if (state.view === 'v3_basic') {
+    buildBasicParts(state.topic);
+    renderView('v3');
+  } else if (state.view === 'v3_c10') {
+    buildCh10(state.sub);
+    renderView('v3');
+  } else if (state.view === 'v3_jr') {
+    buildChJr(state.c, state.subName, state.subCode);
+    renderView('v3');
+  } else if (state.view === 'v4') {
+    buildTests(state.title, state.base);
+    renderView('v4');
+  }
+}
+
+// ऑन-स्क्रीन "← वापस जाएँ" बटन के लिए
+function goBack() {
+  if (navStack.length > 1) {
+    history.back();
+  } else {
+    renderView('v1');
+  }
+}
+
+// पेज खुलते ही शुरुआती स्टेट (v1) सेट करें ताकि पहली बार Back दबाने पर भी सुरक्षा रहे
+try {
+  history.replaceState({ view: 'v1' }, "", "#v1");
+} catch (e) {}
+
+// मोबाइल या ब्राउज़र का Back बटन दबाने पर यह फ़ंक्शन चलेगा
+window.addEventListener("popstate", function (event) {
+  if (navStack.length > 1) {
+    navStack.pop();
+  }
+  const prevState = event.state || navStack[navStack.length - 1] || { view: 'v1' };
+  applyState(prevState);
+});
+
+// मुख्य स्क्रीन (View 1) के कार्ड बनाना
 const cg = document.getElementById('c-grid');
 
-// 1. सबसे पहले Basic Test का कार्ड
 cg.innerHTML += `
   <div class="card basic-card">
     <div>
@@ -209,7 +269,6 @@ cg.innerHTML += `
   </div>
 `;
 
-// 2. कक्षा 1 से 10 के कार्ड
 for(let i=1; i<=10; i++) {
   cg.innerHTML += `
     <div class="card">
@@ -222,8 +281,8 @@ for(let i=1; i<=10; i++) {
   `;
 }
 
-// Basic Test पर क्लिक करने पर टॉपिक्स (पहाड़े, गिनती, This/That, Tense...) दिखाना
-function openBasic() {
+// --- Builder Functions ---
+function buildBasicTopics() {
   document.getElementById('c-title').innerText = "Basic Test - विषय / टॉपिक सूची";
   const sg = document.getElementById('s-grid');
   sg.innerHTML = "";
@@ -238,13 +297,10 @@ function openBasic() {
       </div>
     `;
   });
-  show('v2');
 }
 
-// Basic Topic पर क्लिक करने पर भाग/पाठ दिखाना
-function openBasicCh(topicName) {
+function buildBasicParts(topicName) {
   document.getElementById('s-title').innerText = `Basic Test - ${topicName}`;
-  document.getElementById('back-sub').onclick = () => openBasic();
   const chg = document.getElementById('ch-grid');
   chg.innerHTML = "";
   basicData[topicName].ch.forEach((partName, idx) => {
@@ -255,15 +311,13 @@ function openBasicCh(topicName) {
           <h4>${partName}</h4>
           <span class="soon">5 प्रैक्टिस टेस्ट (Test 1 - Test 5)</span>
         </div>
-        <button class="btn-p" onclick="openT('${topicName} - ${partName}','${code}',()=>openBasicCh('${topicName}'))">टेस्ट चुनें →</button>
+        <button class="btn-p" onclick="openT('${topicName} - ${partName}','${code}')">टेस्ट चुनें →</button>
       </div>
     `;
   });
-  show('v3');
 }
 
-// Class 1 to 10 विषय
-function openC(c) {
+function buildClassSubjects(c) {
   document.getElementById('c-title').innerText = `कक्षा ${c} - विषय सूची`;
   const sg = document.getElementById('s-grid');
   sg.innerHTML = "";
@@ -292,12 +346,10 @@ function openC(c) {
       `;
     });
   }
-  show('v2');
 }
 
-function openCh10(s) {
+function buildCh10(s) {
   document.getElementById('s-title').innerText = `कक्षा 10 - ${s}`;
-  document.getElementById('back-sub').onclick = () => openC(10);
   const chg = document.getElementById('ch-grid');
   chg.innerHTML = "";
   c10[s].ch.forEach((name, i) => {
@@ -308,16 +360,14 @@ function openCh10(s) {
           <h4>${name}</h4>
           <span class="soon">5 प्रैक्टिस टेस्ट</span>
         </div>
-        <button class="btn-p" onclick="openT('${name}','${code}',()=>openCh10('${s}'))">टेस्ट चुनें →</button>
+        <button class="btn-p" onclick="openT('${name}','${code}')">टेस्ट चुनें →</button>
       </div>
     `;
   });
-  show('v3');
 }
 
-function openChJr(c, s, code) {
+function buildChJr(c, s, code) {
   document.getElementById('s-title').innerText = `कक्षा ${c} - ${s}`;
-  document.getElementById('back-sub').onclick = () => openC(c);
   const chg = document.getElementById('ch-grid');
   chg.innerHTML = "";
   for(let i=1; i<=15; i++) {
@@ -328,17 +378,14 @@ function openChJr(c, s, code) {
           <h4>पाठ ${i} (Chapter ${i})</h4>
           <span class="soon">5 प्रैक्टिस टेस्ट</span>
         </div>
-        <button class="btn-p" onclick="openT('कक्षा ${c} - पाठ ${i}','${b}',()=>openChJr(${c},'${s}','${code}'))">टेस्ट चुनें →</button>
+        <button class="btn-p" onclick="openT('कक्षा ${c} - पाठ ${i}','${b}')">टेस्ट चुनें →</button>
       </div>
     `;
   }
-  show('v3');
 }
 
-// Test 1, 2, 3, 4, 5 खोलना और लाइव होने पर आपकी HTML फ़ाइल चलाना
-function openT(title, base, backFn) {
+function buildTests(title, base) {
   document.getElementById('ch-title').innerText = title;
-  document.getElementById('back-ch').onclick = backFn;
   const tg = document.getElementById('t-grid');
   tg.innerHTML = "";
   for(let t=1; t<=5; t++) {
@@ -355,7 +402,26 @@ function openT(title, base, backFn) {
       </div>
     `;
   }
-  show('v4');
+}
+
+// --- Click Handlers (सभी History में स्टेप जोड़ते हैं) ---
+function openBasic() {
+  navigateTo({ view: 'v2_basic' });
+}
+function openBasicCh(topic) {
+  navigateTo({ view: 'v3_basic', topic: topic });
+}
+function openC(c) {
+  navigateTo({ view: 'v2_class', c: c });
+}
+function openCh10(sub) {
+  navigateTo({ view: 'v3_c10', sub: sub });
+}
+function openChJr(c, subName, subCode) {
+  navigateTo({ view: 'v3_jr', c: c, subName: subName, subCode: subCode });
+}
+function openT(title, base) {
+  navigateTo({ view: 'v4', title: title, base: base });
 }
 </script>
 </body>
