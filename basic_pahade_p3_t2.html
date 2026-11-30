@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NKS Coaching Center - 3-Digit × 2-Digit Multiplication Test</title>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #3949ab;
+            --accent: #ff6f00;
+            --success: #2e7d32;
+            --danger: #c62828;
+            --light: #f0f4f8;
+            --dark: #212121;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Sticky Header */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(135deg, #0d47a1, #1a237e);
+            color: white;
+            padding: 8px 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-left {
+            font-size: 0.8rem;
+            background: rgba(255,255,255,0.15);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        .header-center {
+            text-align: center;
+            flex-grow: 1;
+        }
+        .coaching-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #ffeb3b;
+            text-shadow: 1px 2px 4px rgba(0,0,0,0.6);
+        }
+        .sub-title {
+            font-size: 0.9rem;
+            color: #e3f2fd;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        .timer-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #00000080;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-top: 4px;
+            border: 2px solid #4fc3f7;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        /* Blinking Animation in last 10 seconds */
+        .timer-danger {
+            background: #b71c1c !important;
+            border-color: #ffeb3b !important;
+            color: #ffffff !important;
+            animation: blinker 0.6s linear infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0.2; transform: scale(1.06); }
+        }
+        .babasaheb-frame {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: 3px solid #ffeb3b;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            flex-shrink: 0;
+        }
+        .babasaheb-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        /* Progress Bar */
+        .progress-wrapper {
+            width: 100%;
+            background: #cfd8dc;
+            height: 6px;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00c853, #64dd17);
+            transition: width 0.3s ease;
+        }
+        /* Start Screen Overlay */
+        #start-screen {
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 71, 161, 0.96);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+        .start-card {
+            background: white;
+            color: var(--dark);
+            padding: 25px;
+            border-radius: 16px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border-top: 6px solid #ff6f00;
+        }
+        .start-coaching-badge {
+            display: inline-block;
+            background: #1a237e;
+            color: #ffeb3b;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+        .start-card h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        .start-card ul {
+            text-align: left;
+            margin: 15px 0 22px 20px;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        .btn-start {
+            background: linear-gradient(135deg, #ff6f00, #ff8f00);
+            color: white;
+            border: none;
+            padding: 13px 32px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.4);
+        }
+        /* Main Single Question Container */
+        .container {
+            max-width: 750px;
+            width: 100%;
+            margin: 15px auto;
+            padding: 0 12px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Live Score Strip */
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        /* Question Number Palette */
+        .question-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            justify-content: center;
+        }
+        .palette-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid #bbb;
+            background: #f5f5f5;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .palette-btn.active { border: 2px solid #000; transform: scale(1.1); }
+        .palette-btn.p-correct { background: #2e7d32; color: white; border-color: #2e7d32; }
+        .palette-btn.p-wrong { background: #c62828; color: white; border-color: #c62828; }
+        .palette-btn.p-pending { background: #ffb300; color: black; border-color: #ff8f00; }
+        /* Single Question Card */
+        .question-card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 6px solid var(--primary);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .q-number-tag {
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        .q-status {
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            background: #e8eaf6;
+            color: var(--primary);
+        }
+        .q-title {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 18px;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        @media (min-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .option-btn {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 12px 14px;
+            text-align: left;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+        .option-btn:hover:not(:disabled) {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+        .opt-label {
+            background: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        /* 3-Second Suspense Countdown Box */
+        .suspense-box {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #fff3e0;
+            border: 2px dashed #ff9800;
+            text-align: center;
+            font-weight: bold;
+            color: #e65100;
+            font-size: 1.05rem;
+            display: none;
+        }
+        .opt-selected-pending {
+            background: #fff8e1 !important;
+            border-color: #ffb300 !important;
+        }
+        .opt-correct {
+            background: #e8f5e9 !important;
+            border-color: #2e7d32 !important;
+            color: #1b5e20 !important;
+            font-weight: bold;
+        }
+        .opt-correct .opt-label { background: #2e7d32 !important; }
+        .opt-wrong {
+            background: #ffebee !important;
+            border-color: #c62828 !important;
+            color: #b71c1c !important;
+            text-decoration: line-through;
+        }
+        .opt-wrong .opt-label { background: #c62828 !important; }
+        /* Back & Next Navigation Buttons */
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        .nav-btn {
+            padding: 12px 22px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-back {
+            background: #546e7a;
+            color: white;
+        }
+        .btn-back:disabled {
+            background: #cfd8dc;
+            color: #90a4ae;
+            cursor: not-allowed;
+        }
+        .btn-next {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-submit {
+            background: var(--success);
+            color: white;
+        }
+        /* Final Result Modal */
+        #result-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 3000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+        .result-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-top: 6px solid #1a237e;
+        }
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a237e, #3949ab);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 15px auto;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border: 5px solid #ffeb3b;
+        }
+        .score-circle span { font-size: 0.85rem; font-weight: normal; }
+        .result-details {
+            display: flex;
+            justify-content: space-around;
+            margin: 18px 0;
+            font-weight: bold;
+            font-size: 1.05rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="start-screen">
+        <div class="start-card">
+            <div class="start-coaching-badge">🏫 NKS Coaching Center</div>
+            <h2>✖️ 3-Digit × 2-Digit Multiplication</h2>
+            <p><strong>कुल प्रश्न:</strong> 5 (25 में से रैंडम) | <strong>कुल समय:</strong> 2 मिनट</p>
+            <ul>
+                <li>स्क्रीन पर एक बार में <strong>केवल 1 प्रश्न</strong> और उसके <strong>4 विकल्प</strong> दिखेंगे।</li>
+                <li>ऑप्शन चुनते ही <strong>3 सेकंड का सस्पेंस काउंटडाउन</strong> चलेगा, फिर सही/गलत पता चलेगा।</li>
+                <li><strong>Next</strong> और <strong>Back</strong> बटन से आप किसी भी प्रश्न पर जा सकते हैं।</li>
+                <li><strong>आखिरी 10 सेकंड</strong> बचते ही ऊपर टाइमर लाल होकर ब्लिंक करेगा और बीप की आवाज़ आएगी।</li>
+            </ul>
+            <button class="btn-start" onclick="startTest()">🚀 टेस्ट शुरू करें (Start Test)</button>
+        </div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="sticky-header">
+        <div class="header-left" id="real-time-clock">
+            Loading...
+        </div>
+        <div class="header-center">
+            <div class="coaching-title">NKS Coaching Center</div>
+            <div class="sub-title">3-Digit × 2-Digit Multiplication</div>
+            <div class="timer-container" id="main-timer-box">
+                ⏱️ <span id="main-timer">02:00</span>
+            </div>
+        </div>
+        <div class="babasaheb-frame" title="डॉ. भीमराव अंबेडकर">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Dr._Bhimrao_Ambedkar.jpg" 
+                 alt="Babasaheb"
+                 onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%231a237e%22/><text x=%2250%22 y=%2255%22 font-size=%2216%22 fill=%22%23ffeb3b%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22bold%22>जय भीम</text></svg>'">
+        </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-wrapper">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="stats-bar">
+            <span>📝 हल: <span id="attempted-count">0</span>/5</span>
+            <span style="color: var(--success);">✅ सही: <span id="correct-count">0</span></span>
+            <span style="color: var(--danger);">❌ गलत: <span id="wrong-count">0</span></span>
+        </div>
+        <div class="question-palette" id="question-palette"></div>
+        <!-- Single Question Display Box -->
+        <div class="question-card" id="single-question-box">
+            <!-- JS द्वारा यहाँ एक बार में 1 प्रश्न लोड होगा -->
+        </div>
+    </div>
+
+    <!-- Final Result Modal -->
+    <div id="result-modal">
+        <div class="result-card">
+            <div class="start-coaching-badge" style="font-size: 0.95rem;">🏫 NKS Coaching Center</div>
+            <h2 id="result-heading">🎉 टेस्ट पूरा हुआ!</h2>
+            <div class="score-circle">
+                <div id="final-score">0/5</div>
+                <span>अंक (Score)</span>
+            </div>
+            <div class="result-details">
+                <span style="color: var(--success);">✅ सही: <span id="res-correct">0</span></span>
+                <span style="color: var(--danger);">❌ गलत: <span id="res-wrong">0</span></span>
+                <span style="color: #555;">⏭️ छोड़े: <span id="res-skipped">0</span></span>
+            </div>
+            <p id="result-remark" style="margin-bottom: 18px; font-weight: 600; color: #1a237e;"></p>
+            <button class="btn-start" onclick="location.reload()">🔄 नया टेस्ट दें (5 नए प्रश्न)</button>
+        </div>
+    </div>
+
+    <script>
+        const allQuizData = [
+            { q: "755 × 26 का मान क्या होगा?", options: ["19627", "19628", "19630", "19605"], ans: 2 },
+            { q: "793 × 81 का मान क्या होगा?", options: ["64219", "64245", "64237", "64233"], ans: 3 },
+            { q: "324 × 41 का मान क्या होगा?", options: ["13284", "13259", "13300", "13292"], ans: 0 },
+            { q: "326 × 69 का मान क्या होगा?", options: ["22494", "22469", "22492", "22506"], ans: 0 },
+            { q: "449 × 47 का मान क्या होगा?", options: ["21099", "21096", "21104", "21103"], ans: 3 },
+            { q: "200 × 57 का मान क्या होगा?", options: ["11398", "11402", "11416", "11400"], ans: 3 },
+            { q: "650 × 27 का मान क्या होगा?", options: ["17550", "17553", "17559", "17536"], ans: 0 },
+            { q: "692 × 36 का मान क्या होगा?", options: ["24894", "24912", "24935", "24898"], ans: 1 },
+            { q: "976 × 41 का मान क्या होगा?", options: ["40016", "40007", "40019", "40014"], ans: 0 },
+            { q: "267 × 59 का मान क्या होगा?", options: ["15755", "15753", "15776", "15749"], ans: 1 },
+            { q: "724 × 93 का मान क्या होगा?", options: ["67332", "67341", "67329", "67326"], ans: 0 },
+            { q: "377 × 93 का मान क्या होगा?", options: ["35070", "35084", "35061", "35058"], ans: 2 },
+            { q: "942 × 16 का मान क्या होगा?", options: ["15075", "15073", "15070", "15072"], ans: 3 },
+            { q: "318 × 95 का मान क्या होगा?", options: ["30213", "30217", "30210", "30229"], ans: 2 },
+            { q: "243 × 43 का मान क्या होगा?", options: ["10449", "10458", "10447", "10461"], ans: 0 },
+            { q: "471 × 40 का मान क्या होगा?", options: ["18833", "18848", "18847", "18840"], ans: 3 },
+            { q: "257 × 92 का मान क्या होगा?", options: ["23660", "23667", "23638", "23644"], ans: 3 },
+            { q: "711 × 71 का मान क्या होगा?", options: ["50456", "50489", "50490", "50481"], ans: 3 },
+            { q: "888 × 94 का मान क्या होगा?", options: ["83471", "83472", "83476", "83473"], ans: 1 },
+            { q: "840 × 45 का मान क्या होगा?", options: ["37808", "37800", "37791", "37794"], ans: 1 },
+            { q: "257 × 59 का मान क्या होगा?", options: ["15171", "15157", "15172", "15163"], ans: 3 },
+            { q: "601 × 14 का मान क्या होगा?", options: ["8413", "8416", "8414", "8405"], ans: 2 },
+            { q: "681 × 22 का मान क्या होगा?", options: ["14989", "14991", "14982", "14968"], ans: 2 },
+            { q: "663 × 33 का मान क्या होगा?", options: ["21883", "21879", "21895", "21877"], ans: 1 },
+            { q: "831 × 51 का मान क्या होगा?", options: ["42381", "42384", "42400", "42383"], ans: 0 }
+        ];
+
+        // Pick 5 random questions out of 25
+        function getRandomQuestions(arr, count) {
+            const shuffled = [...arr].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, count);
+        }
+
+        const quizData = getRandomQuestions(allQuizData, 5);
+        const labels = ["A", "B", "C", "D"];
+        let currentIndex = 0;
+        let totalTime = 2 * 60; // 2 minutes (120 seconds)
+        let mainTimerInterval;
+        let isTestFinished = false;
+
+        // Track state of each question independently (3-second suspense)
+        const userStates = quizData.map(() => ({
+            status: 'unanswered',
+            selected: null,
+            countdown: 3
+        }));
+
+        // Web Audio API Sound Effects
+        let audioCtx;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+        function playBeep(freq, duration, type = 'sine', vol = 0.2) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+        function playTickSound() { playBeep(900, 0.08, 'square', 0.15); }
+        function playSuspenseTick() { playBeep(600, 0.06, 'sine', 0.12); }
+        function playCorrectSound() {
+            playBeep(523.25, 0.15, 'triangle', 0.25);
+            setTimeout(() => playBeep(659.25, 0.25, 'triangle', 0.25), 120);
+        }
+        function playWrongSound() {
+            playBeep(220, 0.25, 'sawtooth', 0.2);
+            setTimeout(() => playBeep(160, 0.35, 'sawtooth', 0.2), 180);
+        }
+
+        // Real-Time Clock
+        function updateRealTimeClock() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('hi-IN', { day: '2-digit', month: 'short' });
+            const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            document.getElementById('real-time-clock').innerHTML = `📅 ${dateStr}<br>🕒 ${timeStr}`;
+        }
+        setInterval(updateRealTimeClock, 1000);
+        updateRealTimeClock();
+
+        function renderPalette() {
+            const p = document.getElementById('question-palette');
+            p.innerHTML = '';
+            quizData.forEach((_, idx) => {
+                const st = userStates[idx];
+                let cls = 'palette-btn';
+                if (idx === currentIndex) cls += ' active';
+                if (st.status === 'pending') cls += ' p-pending';
+                else if (st.status === 'revealed') {
+                    cls += (st.selected === quizData[idx].ans) ? ' p-correct' : ' p-wrong';
+                }
+                p.innerHTML += `<button class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+            });
+        }
+
+        function jumpToQuestion(idx) {
+            currentIndex = idx;
+            renderCurrentQuestion();
+        }
+
+        // Render ONLY ONE Question at a time
+        function renderCurrentQuestion() {
+            const box = document.getElementById('single-question-box');
+            const item = quizData[currentIndex];
+            const state = userStates[currentIndex];
+
+            let statusText = "अनसुलझा (Pending)";
+            let statusStyle = "background:#e8eaf6; color:#1a237e;";
+            let borderTopColor = "#1a237e";
+
+            if (state.status === 'pending') {
+                statusText = "जाँच हो रही है...";
+                statusStyle = "background:#fff3e0; color:#e65100;";
+                borderTopColor = "#ff9800";
+            } else if (state.status === 'revealed') {
+                if (state.selected === item.ans) {
+                    statusText = "✅ सही (Correct)";
+                    statusStyle = "background:#e8f5e9; color:#2e7d32;";
+                    borderTopColor = "#2e7d32";
+                } else {
+                    statusText = "❌ गलत (Wrong)";
+                    statusStyle = "background:#ffebee; color:#c62828;";
+                    borderTopColor = "#c62828";
+                }
+            }
+            box.style.borderTopColor = borderTopColor;
+
+            // Options HTML
+            let optionsHTML = '';
+            const isLocked = (state.status !== 'unanswered' || isTestFinished);
+            item.options.forEach((optText, oIdx) => {
+                let btnClass = 'option-btn';
+                if (state.status === 'pending' && state.selected === oIdx) {
+                    btnClass += ' opt-selected-pending';
+                } else if (state.status === 'revealed') {
+                    if (oIdx === item.ans) btnClass += ' opt-correct';
+                    else if (oIdx === state.selected) btnClass += ' opt-wrong';
+                }
+                optionsHTML += `
+                    <button class="${btnClass}" ${isLocked ? 'disabled' : ''} onclick="selectOption(${currentIndex}, ${oIdx})">
+                        <span class="opt-label">${labels[oIdx]}</span>
+                        <span>${optText}</span>
+                    </button>
+                `;
+            });
+
+            // 3-Second Suspense / Result Message Box
+            let suspenseDisplay = 'none';
+            let suspenseStyle = '';
+            let suspenseHTML = '';
+            if (state.status === 'pending') {
+                suspenseDisplay = 'block';
+                suspenseHTML = `⏳ उत्तर की जाँच हो रही है... <strong>${state.countdown}</strong> सेकंड रुकें!`;
+            } else if (state.status === 'revealed') {
+                suspenseDisplay = 'block';
+                if (state.selected === item.ans) {
+                    suspenseStyle = 'background:#e8f5e9; border-color:#2e7d32; color:#1b5e20;';
+                    suspenseHTML = `🎉 शाबाश! आपका उत्तर (${labels[state.selected]}) बिल्कुल सही है!`;
+                } else {
+                    suspenseStyle = 'background:#ffebee; border-color:#c62828; color:#b71c1c;';
+                    suspenseHTML = `❌ गलत! आपने (${labels[state.selected]}) चुना। सही उत्तर <strong>(${labels[item.ans]}) ${item.options[item.ans]}</strong> है।`;
+                }
+            }
+
+            // Back & Next Buttons
+            const isFirst = (currentIndex === 0);
+            const isLast = (currentIndex === quizData.length - 1);
+            const nextOrSubmitBtn = isLast
+                ? `<button class="nav-btn btn-submit" onclick="finishTest()">🏁 सबमिट करें (Submit)</button>`
+                : `<button class="nav-btn btn-next" onclick="nextQuestion()">अगला (Next) ➡️</button>`;
+
+            box.innerHTML = `
+                <div>
+                    <div class="q-header">
+                        <span class="q-number-tag">प्रश्न ${currentIndex + 1} / ${quizData.length}</span>
+                        <span class="q-status" style="${statusStyle}">${statusText}</span>
+                    </div>
+                    <div class="q-title">${item.q}</div>
+                    <div class="options-grid">
+                        ${optionsHTML}
+                    </div>
+                    <div class="suspense-box" style="display:${suspenseDisplay}; ${suspenseStyle}">
+                        ${suspenseHTML}
+                    </div>
+                </div>
+                <div class="nav-controls">
+                    <button class="nav-btn btn-back" ${isFirst ? 'disabled' : ''} onclick="prevQuestion()">⬅️ पिछला (Back)</button>
+                    <button class="nav-btn btn-submit" style="padding:10px 14px; font-size:0.9rem;" onclick="finishTest()">🏁 Finish</button>
+                    ${nextOrSubmitBtn}
+                </div>
+            `;
+            renderPalette();
+        }
+
+        function nextQuestion() {
+            if (currentIndex < quizData.length - 1) {
+                currentIndex++;
+                renderCurrentQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCurrentQuestion();
+            }
+        }
+
+        // Start Test
+        function startTest() {
+            initAudio();
+            document.getElementById('start-screen').style.display = 'none';
+            renderCurrentQuestion();
+            startMainTimer();
+        }
+
+        // 2-Minute Sticky Timer
+        function startMainTimer() {
+            const timerDisplay = document.getElementById('main-timer');
+            const timerBox = document.getElementById('main-timer-box');
+            mainTimerInterval = setInterval(() => {
+                if (isTestFinished) {
+                    clearInterval(mainTimerInterval);
+                    return;
+                }
+                totalTime--;
+                let mins = Math.floor(totalTime / 60);
+                let secs = totalTime % 60;
+                timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+                // आखिरी 10 सेकंड बचते ही Blink + Beep Sound
+                if (totalTime <= 10 && totalTime > 0) {
+                    timerBox.classList.add('timer-danger');
+                    playTickSound();
+                }
+
+                if (totalTime <= 0) {
+                    clearInterval(mainTimerInterval);
+                    timerDisplay.textContent = "00:00";
+                    finishTest(true);
+                }
+            }, 1000);
+        }
+
+        // Handle Option Selection + 3-Second Suspense Countdown
+        function selectOption(qIdx, selectedIdx) {
+            const state = userStates[qIdx];
+            if (state.status !== 'unanswered' || isTestFinished) return;
+            state.status = 'pending';
+            state.selected = selectedIdx;
+            state.countdown = 3;
+            playSuspenseTick();
+            if (currentIndex === qIdx) renderCurrentQuestion();
+
+            const subTimer = setInterval(() => {
+                if (isTestFinished) {
+                    clearInterval(subTimer);
+                    return;
+                }
+                state.countdown--;
+                if (state.countdown > 0) {
+                    playSuspenseTick();
+                    if (currentIndex === qIdx) renderCurrentQuestion();
+                } else {
+                    clearInterval(subTimer);
+                    state.status = 'revealed';
+                    if (state.selected === quizData[qIdx].ans) playCorrectSound();
+                    else playWrongSound();
+                    updateStats();
+                    if (currentIndex === qIdx) renderCurrentQuestion();
+                    else renderPalette();
+                }
+            }, 1000);
+        }
+
+        // Update Live Score & Progress Bar
+        function updateStats() {
+            let attempted = 0, correct = 0, wrong = 0;
+            userStates.forEach((st, idx) => {
+                if (st.status === 'revealed') {
+                    attempted++;
+                    if (st.selected === quizData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+            document.getElementById('attempted-count').textContent = attempted;
+            document.getElementById('correct-count').textContent = correct;
+            document.getElementById('wrong-count').textContent = wrong;
+            const percent = (attempted / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+        }
+
+        // Finish Test
+        function finishTest(timeUp = false) {
+            isTestFinished = true;
+            clearInterval(mainTimerInterval);
+            let attempted = 0, correct = 0, wrong = 0;
+            userStates.forEach((st, idx) => {
+                if (st.status !== 'unanswered') {
+                    attempted++;
+                    if (st.selected === quizData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+            const skipped = quizData.length - attempted;
+            document.getElementById('result-heading').textContent = timeUp ? "⏰ समय समाप्त! (Time's Up!)" : "🎉 टेस्ट पूरा हुआ!";
+            document.getElementById('final-score').textContent = `${correct}/${quizData.length}`;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-skipped').textContent = skipped;
+
+            let remark = "";
+            if (correct === 5) remark = "🌟 अद्भुत! 3-Digit × 2-Digit गुणा में आपकी गति शानदार है।";
+            else if (correct >= 3) remark = "👍 बहुत बढ़िया! थोड़ा और अभ्यास करें।";
+            else remark = "📚 इकाई अंक (Unit Digit) ट्रिक और गुणा का रोज़ अभ्यास करें।";
+
+            document.getElementById('result-remark').textContent = remark;
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
