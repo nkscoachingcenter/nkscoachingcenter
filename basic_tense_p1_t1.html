@@ -823,7 +823,7 @@
                 timerDisplay.textContent = formatTimeDisplay(totalTime);
 
                 // आखिरी 10 सेकंड बचते ही Blink + Beep Sound
-                if (totalTime <= 10 && totalTime > 0) {
+                if (totalTime <= 60 && totalTime > 0) {
                     timerBox.classList.add('timer-danger');
                     playTickSound();
                 }
