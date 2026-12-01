@@ -427,9 +427,9 @@
         <div class="start-card">
             <div class="start-coaching-badge">🏫 NKS Coaching Center</div>
             <h2>📘 Present Indefinite Tense Test</h2>
-            <p><strong>कुल प्रश्न:</strong> 40 | <strong>कुल समय:</strong> 5 मिनट</p>
+            <p><strong>कुल प्रश्न:</strong> 40 | <strong>कुल समय:</strong> 10 मिनट</p>
             <ul>
-                <li>इस टेस्ट में सभी <strong>40 प्रश्न</strong> एक साथ शामिल हैं (स्क्रीन पर एक बार में 1 प्रश्न)।</li>
+                <li>इस टेस्ट में सभी <strong>40 प्रश्न</strong> एक साथ शामिल हैं (स्क्रीन पर एक बार में 1 प्रश्न) और हर बार <strong>रैंडम क्रम</strong> में आते हैं।</li>
                 <li>ऑप्शन चुनते ही <strong>3 सेकंड का सस्पेंस काउंटडाउन</strong> चलेगा, फिर सही/गलत पता चलेगा।</li>
                 <li><strong>Next</strong>, <strong>Back</strong> या ऊपर के नंबर बटन से आप किसी भी प्रश्न पर जा सकते हैं।</li>
                 <li><strong>आखिरी 10 सेकंड</strong> बचते ही ऊपर टाइमर लाल होकर ब्लिंक करेगा और बीप की आवाज़ आएगी।</li>
@@ -447,11 +447,11 @@
             <div class="coaching-title">NKS Coaching Center</div>
             <div class="sub-title">Present Indefinite Tense (All 40 MCQs)</div>
             <div class="timer-container" id="main-timer-box">
-                ⏱️ <span id="main-timer">05:00</span>
+                ⏱️ <span id="main-timer">10:00</span>
             </div>
         </div>
         <div class="babasaheb-frame" title="डॉ. भीमराव अंबेडकर">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Dr._Bhimrao_Ambedkar.jpg" 
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Dr._Bhimrao_Ambedkar.jpg"
                  alt="Babasaheb"
                  onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%231a237e%22/><text x=%2250%22 y=%2255%22 font-size=%2216%22 fill=%22%23ffeb3b%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22bold%22>जय भीम</text></svg>'">
         </div>
@@ -470,6 +470,7 @@
             <span style="color: var(--danger);">❌ गलत: <span id="wrong-count">0</span></span>
         </div>
         <div class="question-palette" id="question-palette"></div>
+
         <!-- Single Question Display Box -->
         <div class="question-card" id="single-question-box">
             <!-- JS द्वारा यहाँ एक बार में 1 प्रश्न लोड होगा -->
@@ -491,12 +492,13 @@
                 <span style="color: #555;">⏭️ छोड़े: <span id="res-skipped">0</span></span>
             </div>
             <p id="result-remark" style="margin-bottom: 18px; font-weight: 600; color: #1a237e;"></p>
-            <button class="btn-start" onclick="location.reload()">🔄 फिर से टेस्ट दें</button>
+            <button class="btn-start" onclick="retakeTest()">🔄 फिर से टेस्ट दें</button>
         </div>
     </div>
 
     <script>
-        const quizData = [
+        // Master source bank of all 40 Present Indefinite Tense MCQs
+        const masterQuizData = [
             { q: "वह रोज़ सुबह 5 बजे उठता है।", options: ["He wake up at 5 AM daily.", "He wakes up at 5 AM daily.", "He is wake up at 5 AM daily.", "He woke up at 5 AM daily."], ans: 1 },
             { q: "सूरज पूरब में उगता है।", options: ["The sun rise in the east.", "The sun rising in the east.", "The sun rises in the east.", "The sun is rises in the east."], ans: 2 },
             { q: "वे लोग हमेशा सच बोलते हैं।", options: ["They always speaks the truth.", "They always speak the truth.", "They are always speak the truth.", "They always speaking the truth."], ans: 1 },
@@ -540,38 +542,107 @@
         ];
 
         const labels = ["A", "B", "C", "D"];
+        const TEST_DURATION_SECONDS = 10 * 60; // 10 minutes = 600 seconds
+
+        let quizData = [];
+        let userStates = [];
+        let suspenseTimers = [];
         let currentIndex = 0;
-        let totalTime = 5 * 60; // 5 minutes (300 seconds)
-        let mainTimerInterval;
+        let totalTime = TEST_DURATION_SECONDS;
+        let mainTimerInterval = null;
         let isTestFinished = false;
 
-        // Track state of each question independently (3-second suspense)
-        const userStates = quizData.map(() => ({
-            status: 'unanswered',
-            selected: null,
-            countdown: 3
-        }));
+        // Fisher-Yates shuffle returning a fresh shallow copy of questions and options
+        function shuffleQuestions(sourceList) {
+            const copy = sourceList.map((item) => ({
+                q: item.q,
+                options: [...item.options],
+                ans: item.ans
+            }));
+
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function clearAllSuspenseTimers() {
+            suspenseTimers.forEach((timerId) => clearInterval(timerId));
+            suspenseTimers = [];
+        }
+
+        function formatTimeDisplay(seconds) {
+            const safeSeconds = Math.max(0, seconds);
+            const mins = Math.floor(safeSeconds / 60);
+            const secs = safeSeconds % 60;
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        // Initialize or reset a fresh test session with newly shuffled questions and 10:00 timer
+        function initializeFreshSession() {
+            clearInterval(mainTimerInterval);
+            clearAllSuspenseTimers();
+
+            quizData = shuffleQuestions(masterQuizData);
+            userStates = quizData.map(() => ({
+                status: 'unanswered',
+                selected: null,
+                countdown: 3
+            }));
+
+            currentIndex = 0;
+            totalTime = TEST_DURATION_SECONDS;
+            isTestFinished = false;
+
+            const timerDisplay = document.getElementById('main-timer');
+            const timerBox = document.getElementById('main-timer-box');
+            timerDisplay.textContent = formatTimeDisplay(totalTime);
+            timerBox.classList.remove('timer-danger');
+
+            document.getElementById('attempted-count').textContent = '0';
+            document.getElementById('correct-count').textContent = '0';
+            document.getElementById('wrong-count').textContent = '0';
+            document.getElementById('progress-bar').style.width = '0%';
+            document.getElementById('result-modal').style.display = 'none';
+
+            renderCurrentQuestion();
+        }
 
         // Web Audio API Sound Effects
         let audioCtx;
         function initAudio() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            } catch (err) {
+                // Audio playback fallback if blocked by browser policy
             }
         }
+
         function playBeep(freq, duration, type = 'sine', vol = 0.2) {
             if (!audioCtx) return;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + duration);
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (err) {
+                // Ignore audio oscillator errors
+            }
         }
+
         function playTickSound() { playBeep(900, 0.08, 'square', 0.15); }
         function playSuspenseTick() { playBeep(600, 0.06, 'sine', 0.12); }
         function playCorrectSound() {
@@ -638,6 +709,7 @@
                     borderTopColor = "#c62828";
                 }
             }
+
             box.style.borderTopColor = borderTopColor;
 
             // Options HTML
@@ -721,27 +793,34 @@
             }
         }
 
-        // Start Test
+        // Start Test with newly shuffled questions and 10-minute timer
         function startTest() {
             initAudio();
             document.getElementById('start-screen').style.display = 'none';
-            renderCurrentQuestion();
+            initializeFreshSession();
             startMainTimer();
         }
 
-        // 20-Minute Sticky Timer
+        // Retake Test with newly shuffled questions and reset state
+        function retakeTest() {
+            initAudio();
+            initializeFreshSession();
+            startMainTimer();
+        }
+
+        // 10-Minute Sticky Timer
         function startMainTimer() {
             const timerDisplay = document.getElementById('main-timer');
             const timerBox = document.getElementById('main-timer-box');
+            timerDisplay.textContent = formatTimeDisplay(totalTime);
+
             mainTimerInterval = setInterval(() => {
                 if (isTestFinished) {
                     clearInterval(mainTimerInterval);
                     return;
                 }
                 totalTime--;
-                let mins = Math.floor(totalTime / 60);
-                let secs = totalTime % 60;
-                timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                timerDisplay.textContent = formatTimeDisplay(totalTime);
 
                 // आखिरी 10 सेकंड बचते ही Blink + Beep Sound
                 if (totalTime <= 10 && totalTime > 0) {
@@ -761,11 +840,14 @@
         function selectOption(qIdx, selectedIdx) {
             const state = userStates[qIdx];
             if (state.status !== 'unanswered' || isTestFinished) return;
+
             state.status = 'pending';
             state.selected = selectedIdx;
             state.countdown = 3;
             playSuspenseTick();
+
             if (currentIndex === qIdx) renderCurrentQuestion();
+            else renderPalette();
 
             const subTimer = setInterval(() => {
                 if (isTestFinished) {
@@ -786,6 +868,8 @@
                     else renderPalette();
                 }
             }, 1000);
+
+            suspenseTimers.push(subTimer);
         }
 
         // Update Live Score & Progress Bar
@@ -809,6 +893,8 @@
         function finishTest(timeUp = false) {
             isTestFinished = true;
             clearInterval(mainTimerInterval);
+            clearAllSuspenseTimers();
+
             let attempted = 0, correct = 0, wrong = 0;
             userStates.forEach((st, idx) => {
                 if (st.status !== 'unanswered') {
@@ -818,6 +904,7 @@
                 }
             });
             const skipped = quizData.length - attempted;
+
             document.getElementById('result-heading').textContent = timeUp ? "⏰ समय समाप्त! (Time's Up!)" : "🎉 टेस्ट पूरा हुआ!";
             document.getElementById('final-score').textContent = `${correct}/${quizData.length}`;
             document.getElementById('res-correct').textContent = correct;
