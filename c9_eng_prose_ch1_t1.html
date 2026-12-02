@@ -53,6 +53,7 @@
         .header-center {
             text-align: center;
             flex-grow: 1;
+            min-width: 0;
         }
         .coaching-title {
             font-size: 1.35rem;
@@ -288,6 +289,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            overflow: hidden;
         }
         .q-header {
             display: flex;
@@ -456,15 +458,18 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             margin-top: 14px;
             padding-top: 14px;
             border-top: 1px solid #eee;
             flex-shrink: 0;
+            width: 100%;
         }
         .nav-btn {
-            padding: 12px 18px;
-            font-size: 0.98rem;
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 11px 10px;
+            font-size: 0.94rem;
             font-weight: bold;
             border: none;
             border-radius: 10px;
@@ -473,8 +478,10 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 4px;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .btn-back {
             background: #546e7a;
@@ -498,29 +505,41 @@
                 padding: 6px 8px;
                 gap: 5px;
             }
+            .header-left {
+                font-size: 0.7rem;
+                padding: 4px 6px;
+            }
             .coaching-title {
-                font-size: 1.05rem;
+                font-size: 1rem;
+                letter-spacing: 0.4px;
             }
             .sub-title {
-                font-size: 0.76rem;
+                font-size: 0.74rem;
             }
             .timer-container {
-                font-size: 0.95rem;
-                padding: 3px 10px;
+                font-size: 0.9rem;
+                padding: 3px 9px;
             }
             .babasaheb-frame {
-                width: 44px;
-                height: 44px;
+                width: 42px;
+                height: 42px;
             }
             .quote-ticker-visual {
-                width: 74px;
+                width: 70px;
+            }
+            .question-card {
+                padding: 14px 12px;
             }
             .q-title {
-                font-size: 1.2rem;
+                font-size: 1.15rem;
+            }
+            .nav-controls {
+                gap: 6px;
             }
             .nav-btn {
-                padding: 10px 12px;
-                font-size: 0.88rem;
+                padding: 10px 6px;
+                font-size: 0.78rem;
+                gap: 3px;
             }
         }
         /* Full-Screen Result & Answer Key View */
@@ -1130,8 +1149,8 @@
             const isFirst = (currentIndex === 0);
             const isLast = (currentIndex === quizData.length - 1);
             const nextOrSubmitBtn = isLast
-                ? `<button class="nav-btn btn-submit" onclick="finishTest()">🏁 सबमिट करें (Submit)</button>`
-                : `<button class="nav-btn btn-next" onclick="nextQuestion()">अगला (Next) ➡️</button>`;
+                ? `<button class="nav-btn btn-submit" onclick="finishTest()">🏁 सबमिट</button>`
+                : `<button class="nav-btn btn-next" onclick="nextQuestion()">अगला ➡️</button>`;
             const reviewBtnClass = state.markedReview ? 'btn-review marked' : 'btn-review';
             const reviewBtnLabel = state.markedReview ? '🇮🇳 Marked' : '🇮🇳 Review';
 
@@ -1156,8 +1175,8 @@
                     </div>
                 </div>
                 <div class="nav-controls">
-                    <button class="nav-btn btn-back" ${isFirst ? 'disabled' : ''} onclick="prevQuestion()">⬅️ पिछला (Back)</button>
-                    <button class="nav-btn btn-submit" style="padding:10px 14px; font-size:0.9rem;" onclick="finishTest()">🏁 Finish</button>
+                    <button class="nav-btn btn-back" ${isFirst ? 'disabled' : ''} onclick="prevQuestion()">⬅️ पिछला</button>
+                    <button class="nav-btn btn-submit" onclick="finishTest()">🏁 Finish</button>
                     ${nextOrSubmitBtn}
                 </div>
             `;
