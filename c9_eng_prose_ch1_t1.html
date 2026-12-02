@@ -60,7 +60,19 @@
             letter-spacing: 0.8px;
             text-transform: uppercase;
             color: #ffeb3b;
-            text-shadow: 1px 2px 4px rgba(0,0,0,0.6);
+            text-shadow: 0 0 8px rgba(255, 235, 59, 0.45), 1px 2px 4px rgba(0,0,0,0.6);
+            animation: titleGlowPulse 2.6s ease-in-out infinite;
+            will-change: transform, text-shadow;
+        }
+        @keyframes titleGlowPulse {
+            0%, 100% {
+                transform: scale(1);
+                text-shadow: 0 0 6px rgba(255, 235, 59, 0.35), 1px 2px 4px rgba(0,0,0,0.6);
+            }
+            50% {
+                transform: scale(1.025);
+                text-shadow: 0 0 14px rgba(255, 235, 59, 0.85), 1px 2px 6px rgba(0,0,0,0.75);
+            }
         }
         .sub-title {
             font-size: 0.9rem;
@@ -868,15 +880,15 @@
             { word: "That", q: "'That' (दैट) का सही अर्थ क्या है?", options: ["वह / उस बात को", "यह / इस बात को", "कब / किस समय", "कहाँ / किस जगह"], ans: 0 },
             { word: "Night", q: "'Night' (नाइट) का सही हिंदी अर्थ क्या है?", options: ["दिन", "रात", "सुबह", "शाम"], ans: 1 },
             { word: "Diary", q: "'Diary' (डायरी) का सही अर्थ क्या है?", options: ["समाचार पत्र", "कहानी की किताब", "निजी डायरी", "शब्दकोश"], ans: 2 },
-            { word: "Page", q: "'Page' (पेज) का सही हिंदी अर्थ क्या है?", options: ["कवर", "कलम", "अक्षर", "पृष्ठ"], ans: 3 },
+            { word: "Page", q: "'Page' (पेज) का सही अर्थ क्या है?", options: ["कवर", "कलम", "अक्षर", "पृष्ठ"], ans: 3 },
             { word: "Headed", q: "'Headed' (हेडिड) का सही अर्थ क्या है?", options: ["शीर्षक वाला", "नीचे लिखा हुआ", "मिटाया हुआ", "फटा हुआ"], ans: 0 },
             { word: "Today", q: "'Today' (टुडे) का सही हिंदी अर्थ क्या है?", options: ["कल (बीता हुआ)", "आज", "परसों", "आने वाला कल"], ans: 1 },
             { word: "Found", q: "'Found' (फाउंड) का सही अर्थ क्या है?", options: ["खो दिया", "भूल गया", "पाया / मिला", "भेज दिया"], ans: 2 },
-            { word: "Real", q: "'Real' (रियल) का सही हिंदी अर्थ क्या है?", options: ["नकली", "सपना", "जादुई", "असली"], ans: 3 },
+            { word: "Real", q: "'Real' (रियल) का सही अर्थ क्या है?", options: ["नकली", "सपना", "जादुई", "असली"], ans: 3 },
             { word: "Book", q: "'Book' (बुक) का सही अर्थ क्या है?", options: ["किताब", "बस्ता", "कागज़", "मेज़"], ans: 0 },
-            { word: "Very", q: "'Very' (वेरी) का सही हिंदी अर्थ क्या है?", options: ["थोड़ा", "बहुत", "कम", "बिल्कुल नहीं"], ans: 1 },
+            { word: "Very", q: "'Very' (वेरी) का सही अर्थ क्या है?", options: ["थोड़ा", "बहुत", "कम", "बिल्कुल नहीं"], ans: 1 },
             { word: "Old", q: "'Old' (ओल्ड) का सही अर्थ क्या है?", options: ["नया", "ताज़ा", "पुरानी", "सुंदर"], ans: 2 },
-            { word: "Grandfather", q: "'Grandfather' (ग्रैंडफादर) का सही हिंदी अर्थ क्या है?", options: ["पिताजी", "चाचा / मामा", "बड़ा भाई", "दादा / नाना"], ans: 3 },
+            { word: "Grandfather", q: "'Grandfather' (ग्रैंडफादर) का सही अर्थ क्या है?", options: ["पिताजी", "चाचा / मामा", "बड़ा भाई", "दादा / नाना"], ans: 3 },
             { word: "Once", q: "'Once' (वन्स) का सही अर्थ क्या है?", options: ["एक बार", "बार-बार", "दो बार", "अंतिम बार"], ans: 0 },
             { word: "Said", q: "'Said' (सेड) का सही अर्थ क्या है?", options: ["सुना", "कहा", "देखा", "पूछा"], ans: 1 },
             { word: "Little", q: "'Little' (लिटल) का सही अर्थ क्या है?", options: ["बड़ा", "मोटा", "छोटा", "लंबा"], ans: 2 },
@@ -1441,3 +1453,6 @@
     </script>
 </body>
 </html>
+```[cite: 2]
+
+क्या आप इस एनिमेशन की स्पीड या स्टाइल में कोई और बदलाव चाहते हैं?
