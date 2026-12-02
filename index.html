@@ -40,7 +40,6 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:0.85rem}
     <p>कक्षा 1 से 10 तक एवं Basic Test - ऑनलाइन चैप्टर-वाइज टेस्ट सीरीज</p>
   </div>
 </header>
-
 <main class="container">
   <!-- View 1: Class 1 to 10 + Basic Test -->
   <section id="v1">
@@ -60,16 +59,25 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:0.85rem}
     </div>
   </section>
 
+  <!-- View 2.5: Class 9 English Categories (Prose, Poem, Supplementary Reader) -->
+  <section id="v2_eng9" class="hidden">
+    <div class="card-box">
+      <button class="btn-b" onclick="goBack()">← विषयों पर वापस जाएँ</button>
+      <h2 style="color:#0f4c81">कक्षा 9 - अंग्रेजी (Beehive & Moments)</h2>
+      <div class="grid" id="eng9-cat-grid"></div>
+    </div>
+  </section>
+
   <!-- View 3: Chapters / Sub-topics -->
   <section id="v3" class="hidden">
     <div class="card-box">
-      <button class="btn-b" onclick="goBack()">← विषयों पर वापस जाएँ</button>
+      <button class="btn-b" id="v3-back-btn" onclick="goBack()">← विषयों पर वापस जाएँ</button>
       <h2 id="s-title" style="color:#0f4c81"></h2>
       <div class="grid" id="ch-grid"></div>
     </div>
   </section>
 
-  <!-- View 4: Test 1 to 5 -->
+  <!-- View 4: Tests -->
   <section id="v4" class="hidden">
     <div class="card-box">
       <button class="btn-b" onclick="goBack()">← पाठों पर वापस जाएँ</button>
@@ -78,10 +86,57 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:0.85rem}
     </div>
   </section>
 </main>
-
 <footer><p>© 2026 NKS Coaching Center. All Rights Reserved.</p></footer>
 
 <script>
+// Class 9 English (Beehive & Moments) डेटा
+const c9EngData = {
+  "Prose (गद्य - Beehive)": {
+    p: "c9_eng_prose",
+    subTitle: "Beehive - मुख्य पाठ्यपुस्तक (गद्य)",
+    ch: [
+      "1. The Fun They Had (Isaac Asimov)",
+      "2. The Sound of Music (Evelyn Glennie & Bismillah Khan)",
+      "3. The Little Girl (Katherine Mansfield)",
+      "4. A Truly Beautiful Mind (Albert Einstein के जीवन पर आधारित)",
+      "5. The Snake and the Mirror (Vaikom Muhammad Basheer)",
+      "6. My Childhood (A. P. J. Abdul Kalam)",
+      "7. Reach for the Top (Santosh Yadav & Maria Sharapova)",
+      "8. Kathmandu (Vikram Seth)",
+      "9. If I Were You (Douglas James)"
+    ]
+  },
+  "Poem (कविताएँ - Beehive)": {
+    p: "c9_eng_poem",
+    subTitle: "Beehive - मुख्य पाठ्यपुस्तक (कविताएँ)",
+    ch: [
+      "1. The Road Not Taken (Robert Frost)",
+      "2. Wind (Subramania Bharati)",
+      "3. Rain on the Roof (Coates Kinney)",
+      "4. The Lake Isle of Innisfree (William Butler Yeats)",
+      "5. A Legend of the Northland (Phoebe Cary)",
+      "6. No Men Are Foreign (James Kirkup)",
+      "7. On Killing a Tree (Gieve Patel)",
+      "8. A Slumber Did My Spirit Seal (William Wordsworth)"
+    ]
+  },
+  "Supplementary Reader (Moments)": {
+    p: "c9_eng_supp",
+    subTitle: "Moments - पूरक पुस्तक",
+    ch: [
+      "1. The Lost Child (Mulk Raj Anand)",
+      "2. The Adventures of Toto (Ruskin Bond)",
+      "3. Iswaran the Storyteller (R. K. Laxman)",
+      "4. In the Kingdom of Fools (Kannada Folktale)",
+      "5. The Happy Prince (Oscar Wilde)",
+      "6. Weathering the Storm in Ersama (Harsh Mander)",
+      "7. The Last Leaf (O. Henry)",
+      "8. A House Is Not a Home (Zan Gaudioso)",
+      "9. The Beggar (Anton Chekhov)"
+    ]
+  }
+};
+
 // Basic Test के अंदर आने वाले टॉपिक्स और उनके भाग/पाठ
 const basicData = {
   "पहाड़े (Tables)": {
@@ -192,6 +247,7 @@ const jrSub = [
 ];
 
 // जिन HTML टेस्ट फ़ाइलों को आपने तैयार किया है, उनके नाम यहाँ जोड़ें
+// उदाहरण: "c9_eng_prose_ch1_t1.html", "c9_eng_poem_ch1_t1.html", "c9_eng_supp_ch1_t1.html"
 const uploaded = [
   "c10_hin_ch21_t1.html", "c10_hin_ch21_t2.html", "c10_hin_ch21_t3.html",
   "c10_hin_ch22_t1.html", "c10_hin_ch22_t2.html", "c10_hin_ch23_t1.html",
@@ -203,14 +259,14 @@ const uploaded = [
   "basic_pahade_p3_t1.html",
   "basic_pahade_p3_t2.html",
   "basic_tense_p1_t1.html",
-  "basic_thisthat_p3_t1.html",
+  "basic_thisthat_p3_t1.html"
 ];
 
 // मोबाइल Back बटन को संभालने के लिए Navigation State व History मैनेजमेंट
 let navStack = [{ view: 'v1' }];
 
 function renderView(id) {
-  ['v1', 'v2', 'v3', 'v4'].forEach(v => {
+  ['v1', 'v2', 'v2_eng9', 'v3', 'v4'].forEach(v => {
     document.getElementById(v).classList.add('hidden');
   });
   document.getElementById(id).classList.remove('hidden');
@@ -236,17 +292,27 @@ function applyState(state) {
   } else if (state.view === 'v2_class') {
     buildClassSubjects(state.c);
     renderView('v2');
+  } else if (state.view === 'v2_eng9') {
+    buildEng9Categories();
+    renderView('v2_eng9');
   } else if (state.view === 'v3_basic') {
+    document.getElementById('v3-back-btn').innerText = "← टॉपिक्स पर वापस जाएँ";
     buildBasicParts(state.topic);
     renderView('v3');
   } else if (state.view === 'v3_c10') {
+    document.getElementById('v3-back-btn').innerText = "← विषयों पर वापस जाएँ";
     buildCh10(state.sub);
     renderView('v3');
+  } else if (state.view === 'v3_eng9') {
+    document.getElementById('v3-back-btn').innerText = "← कैटेगरी (Prose/Poem/Moments) पर वापस जाएँ";
+    buildChEng9(state.cat);
+    renderView('v3');
   } else if (state.view === 'v3_jr') {
+    document.getElementById('v3-back-btn').innerText = "← विषयों पर वापस जाएँ";
     buildChJr(state.c, state.subName, state.subCode);
     renderView('v3');
   } else if (state.view === 'v4') {
-    buildTests(state.title, state.base);
+    buildTests(state.title, state.base, state.totalTests || 5);
     renderView('v4');
   }
 }
@@ -288,7 +354,7 @@ for (let i = 1; i <= 10; i++) {
     <div class="card">
       <div>
         <h3>कक्षा ${i} (Class ${i})</h3>
-        <span class="badge">${i === 10 ? 'बोर्ड स्पेशल' : 'सभी विषय'}</span>
+        <span class="badge">${i === 10 ? 'बोर्ड स्पेशल' : (i === 9 ? 'Beehive & Moments' : 'सभी विषय')}</span>
       </div>
       <button class="btn-p" onclick="openC(${i})">विषय देखें →</button>
     </div>
@@ -327,7 +393,7 @@ function buildBasicParts(topicName) {
           <h4>${partName}</h4>
           <span class="soon">5 प्रैक्टिस टेस्ट (Test 1 - Test 5)</span>
         </div>
-        <button class="btn-p" onclick="openT('${safeTitle}','${code}')">टेस्ट चुनें →</button>
+        <button class="btn-p" onclick="openT('${safeTitle}','${code}', 5)">टेस्ट चुनें →</button>
       </div>
     `;
   });
@@ -353,17 +419,68 @@ function buildClassSubjects(c) {
   } else {
     jrSub.forEach(s => {
       const safeName = s.n.replace(/'/g, "\\'");
-      sg.innerHTML += `
-        <div class="card">
-          <div>
-            <h3>${s.n}</h3>
-            <span class="badge">15 पाठ</span>
+      if (c === 9 && s.c === 'eng') {
+        sg.innerHTML += `
+          <div class="card">
+            <div>
+              <h3>अंग्रेजी (Beehive & Moments)</h3>
+              <span class="badge">Prose • Poem • Moments</span>
+            </div>
+            <button class="btn-p" onclick="openEng9()">किताबें / भाग देखें →</button>
           </div>
-          <button class="btn-p" onclick="openChJr(${c},'${safeName}','${s.c}')">पाठ देखें →</button>
-        </div>
-      `;
+        `;
+      } else {
+        sg.innerHTML += `
+          <div class="card">
+            <div>
+              <h3>${s.n}</h3>
+              <span class="badge">15 पाठ</span>
+            </div>
+            <button class="btn-p" onclick="openChJr(${c},'${safeName}','${s.c}')">पाठ देखें →</button>
+          </div>
+        `;
+      }
     });
   }
+}
+
+// Class 9 English Categories (Prose, Poem, Supplementary Reader)
+function buildEng9Categories() {
+  const catGrid = document.getElementById('eng9-cat-grid');
+  catGrid.innerHTML = "";
+  Object.keys(c9EngData).forEach(catName => {
+    const safeCat = catName.replace(/'/g, "\\'");
+    catGrid.innerHTML += `
+      <div class="card">
+        <div>
+          <h3>${catName}</h3>
+          <span class="badge">${c9EngData[catName].subTitle}</span>
+          <p style="font-size:0.85rem;color:#475569;margin-bottom:10px;">कुल ${c9EngData[catName].ch.length} पाठ</p>
+        </div>
+        <button class="btn-p" onclick="openChEng9('${safeCat}')">पाठ देखें →</button>
+      </div>
+    `;
+  });
+}
+
+// Class 9 English Chapters (with 10 tests each)
+function buildChEng9(catName) {
+  document.getElementById('s-title').innerText = `कक्षा 9 English - ${catName}`;
+  const chg = document.getElementById('ch-grid');
+  chg.innerHTML = "";
+  c9EngData[catName].ch.forEach((chName, idx) => {
+    const code = `${c9EngData[catName].p}_ch${idx + 1}`;
+    const safeName = chName.replace(/'/g, "\\'");
+    chg.innerHTML += `
+      <div class="ch-item">
+        <div>
+          <h4>${chName}</h4>
+          <span class="soon">10 प्रैक्टिस टेस्ट (Test 1 - Test 10)</span>
+        </div>
+        <button class="btn-p" onclick="openT('${safeName}','${code}', 10)">टेस्ट चुनें →</button>
+      </div>
+    `;
+  });
 }
 
 function buildCh10(s) {
@@ -379,7 +496,7 @@ function buildCh10(s) {
           <h4>${name}</h4>
           <span class="soon">5 प्रैक्टिस टेस्ट</span>
         </div>
-        <button class="btn-p" onclick="openT('${safeName}','${code}')">टेस्ट चुनें →</button>
+        <button class="btn-p" onclick="openT('${safeName}','${code}', 5)">टेस्ट चुनें →</button>
       </div>
     `;
   });
@@ -398,23 +515,23 @@ function buildChJr(c, s, code) {
           <h4>पाठ ${i} (Chapter ${i})</h4>
           <span class="soon">5 प्रैक्टिस टेस्ट</span>
         </div>
-        <button class="btn-p" onclick="openT('${safeTitle}','${b}')">टेस्ट चुनें →</button>
+        <button class="btn-p" onclick="openT('${safeTitle}','${b}', 5)">टेस्ट चुनें →</button>
       </div>
     `;
   }
 }
 
-function buildTests(title, base) {
+function buildTests(title, base, totalTests = 5) {
   document.getElementById('ch-title').innerText = title;
   const tg = document.getElementById('t-grid');
   tg.innerHTML = "";
-  for (let t = 1; t <= 5; t++) {
+  for (let t = 1; t <= totalTests; t++) {
     const f = `${base}_t${t}.html`;
     const ok = uploaded.includes(f);
     tg.innerHTML += `
       <div class="card">
         <h3>Test ${t}</h3>
-        <span class="${ok ? 'live' : 'soon'}">${ok ? '● उपलब्ध (Live)' : 'फ़ाइल: ' + f}</span>
+        <span class="${ok?'live':'soon'}">${ok ? '● उपलब्ध (Live)' : 'फ़ाइल: ' + f}</span>
         ${ok
           ? `<button class="btn-l" onclick="location.href='${f}'">Start Test →</button>`
           : `<button class="btn-s" onclick="alert('यह टेस्ट जल्द उपलब्ध होगा!')">Coming Soon</button>`
@@ -434,14 +551,20 @@ function openBasicCh(topic) {
 function openC(c) {
   navigateTo({ view: 'v2_class', c: c });
 }
+function openEng9() {
+  navigateTo({ view: 'v2_eng9' });
+}
+function openChEng9(cat) {
+  navigateTo({ view: 'v3_eng9', cat: cat });
+}
 function openCh10(sub) {
   navigateTo({ view: 'v3_c10', sub: sub });
 }
 function openChJr(c, subName, subCode) {
   navigateTo({ view: 'v3_jr', c: c, subName: subName, subCode: subCode });
 }
-function openT(title, base) {
-  navigateTo({ view: 'v4', title: title, base: base });
+function openT(title, base, totalTests = 5) {
+  navigateTo({ view: 'v4', title: title, base: base, totalTests: totalTests });
 }
 </script>
 </body>
