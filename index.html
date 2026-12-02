@@ -49,7 +49,6 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:0.85rem}
     </div>
     <div class="grid" id="c-grid"></div>
   </section>
-
   <!-- View 2: Subjects / Basic Topics -->
   <section id="v2" class="hidden">
     <div class="card-box">
@@ -58,7 +57,6 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:0.85rem}
       <div class="grid" id="s-grid"></div>
     </div>
   </section>
-
   <!-- View 2.5: Class 9 English Categories (Prose, Poem, Supplementary Reader) -->
   <section id="v2_eng9" class="hidden">
     <div class="card-box">
@@ -67,7 +65,6 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:0.85rem}
       <div class="grid" id="eng9-cat-grid"></div>
     </div>
   </section>
-
   <!-- View 3: Chapters / Sub-topics -->
   <section id="v3" class="hidden">
     <div class="card-box">
@@ -76,7 +73,6 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:0.85rem}
       <div class="grid" id="ch-grid"></div>
     </div>
   </section>
-
   <!-- View 4: Tests -->
   <section id="v4" class="hidden">
     <div class="card-box">
@@ -87,7 +83,6 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:0.85rem}
   </section>
 </main>
 <footer><p>© 2026 NKS Coaching Center. All Rights Reserved.</p></footer>
-
 <script>
 // Class 9 English (Beehive & Moments) डेटा
 const c9EngData = {
@@ -177,6 +172,26 @@ const basicData = {
       "भाग 1: Can का प्रयोग",
       "भाग 2: वाक्य निर्माण व अर्थ"
     ]
+  },
+  "Active and Passive Voice": {
+    p: "basic_voice",
+    ch: [
+      "1. Assertive Sentence (कथनात्मक या साधारण वाक्य)",
+      "2. Interrogative Sentence (प्रश्नवाचक वाक्य)",
+      "3. Imperative Sentence (आज्ञासूचक वाक्य)",
+      "4. Exclamatory Sentence (विस्मयादिबोधक वाक्य)",
+      "5. Optative Sentence (इच्छासूचक वाक्य)"
+    ]
+  },
+  "Direct and Indirect Speech": {
+    p: "basic_narration",
+    ch: [
+      "1. Assertive Sentence (कथनात्मक या साधारण वाक्य)",
+      "2. Interrogative Sentence (प्रश्नवाचक वाक्य)",
+      "3. Imperative Sentence (आज्ञासूचक वाक्य)",
+      "4. Exclamatory Sentence (विस्मयादिबोधक वाक्य)",
+      "5. Optative Sentence (इच्छासूचक वाक्य)"
+    ]
   }
 };
 
@@ -247,7 +262,6 @@ const jrSub = [
 ];
 
 // जिन HTML टेस्ट फ़ाइलों को आपने तैयार किया है, उनके नाम यहाँ जोड़ें
-// उदाहरण: "c9_eng_prose_ch1_t1.html", "c9_eng_poem_ch1_t1.html", "c9_eng_supp_ch1_t1.html"
 const uploaded = [
   "basic_grammar_p1_t1.html", "basic_grammar_p1_t2.html",
   "basic_tense_p1_t2.html", "basic_tense_p1_t3.html", "basic_tense_p1_t4.html",
@@ -341,7 +355,7 @@ cg.innerHTML += `
   <div class="card basic-card">
     <div>
       <h3>Basic Test</h3>
-      <span class="badge basic-badge">पहाड़े • गिनती • Tense</span>
+      <span class="badge basic-badge">पहाड़े • गिनती • Tense • Voice</span>
     </div>
     <button class="btn-w" onclick="openBasic()">टॉपिक देखें →</button>
   </div>
@@ -529,7 +543,7 @@ function buildTests(title, base, totalTests = 5) {
     tg.innerHTML += `
       <div class="card">
         <h3>Test ${t}</h3>
-        <span class="${ok?'live':'soon'}">${ok ? '● उपलब्ध (Live)' : 'फ़ाइल: ' + f}</span>
+        <span class="${ok ? 'live' : 'soon'}">${ok ? '● उपलब्ध (Live)' : 'फ़ाइल: ' + f}</span>
         ${ok
           ? `<button class="btn-l" onclick="location.href='${f}'">Start Test →</button>`
           : `<button class="btn-s" onclick="alert('यह टेस्ट जल्द उपलब्ध होगा!')">Coming Soon</button>`
