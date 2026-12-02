@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NKS Coaching Center - Active & Passive Voice Part 1 (50 MCQs)</title>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #3949ab;
+            --accent: #ff6f00;
+            --success: #2e7d32;
+            --danger: #c62828;
+            --warning: #ef6c00;
+            --light: #f0f4f8;
+            --dark: #212121;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Sticky Header */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(135deg, #0d47a1, #1a237e);
+            color: white;
+            padding: 8px 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-left {
+            font-size: 0.8rem;
+            background: rgba(255,255,255,0.15);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        .header-center {
+            text-align: center;
+            flex-grow: 1;
+            min-width: 0;
+        }
+        .coaching-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #ffeb3b;
+            text-shadow: 0 0 8px rgba(255, 235, 59, 0.45), 1px 2px 4px rgba(0,0,0,0.6);
+            animation: titleGlowPulse 2.6s ease-in-out infinite;
+            will-change: transform, text-shadow;
+        }
+        @keyframes titleGlowPulse {
+            0%, 100% {
+                transform: scale(1);
+                text-shadow: 0 0 6px rgba(255, 235, 59, 0.35), 1px 2px 4px rgba(0,0,0,0.6);
+            }
+            50% {
+                transform: scale(1.025);
+                text-shadow: 0 0 14px rgba(255, 235, 59, 0.85), 1px 2px 6px rgba(0,0,0,0.75);
+            }
+        }
+        .sub-title {
+            font-size: 0.82rem;
+            color: #e3f2fd;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        .timer-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #00000080;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-top: 4px;
+            border: 2px solid #4fc3f7;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        /* Blinking Animation in last 10 seconds */
+        .timer-danger {
+            background: #b71c1c !important;
+            border-color: #ffeb3b !important;
+            color: #ffffff !important;
+            animation: blinker 0.6s linear infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0.2; transform: scale(1.06); }
+        }
+        /* Babasaheb Image + Tiny Sliding Quote Visual */
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            max-width: 92px;
+            flex-shrink: 0;
+        }
+        .babasaheb-frame {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 3px solid #ffeb3b;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            flex-shrink: 0;
+        }
+        .babasaheb-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .quote-ticker-visual {
+            width: 88px;
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 235, 59, 0.65);
+            border-radius: 999px;
+            padding: 1px 4px;
+        }
+        .quote-slide-track {
+            display: inline-block;
+            padding-left: 100%;
+            font-size: 0.56rem;
+            font-weight: 700;
+            color: #ffeb3b;
+            line-height: 1.25;
+            animation: slideQuoteLeft 11s linear infinite;
+        }
+        @keyframes slideQuoteLeft {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+        /* Progress Bar */
+        .progress-wrapper {
+            width: 100%;
+            background: #cfd8dc;
+            height: 6px;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00c853, #64dd17);
+            transition: width 0.3s ease;
+        }
+        /* Start Screen Overlay */
+        #start-screen {
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 71, 161, 0.96);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+        .start-card {
+            background: white;
+            color: var(--dark);
+            padding: 25px;
+            border-radius: 16px;
+            max-width: 550px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border-top: 6px solid #ff6f00;
+        }
+        .start-coaching-badge {
+            display: inline-block;
+            background: #1a237e;
+            color: #ffeb3b;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+        .start-card h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.22rem;
+        }
+        .best-record-banner {
+            background: #fff8e1;
+            border: 1px solid #ffd54f;
+            color: #e65100;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin: 10px 0;
+        }
+        .start-card ul {
+            text-align: left;
+            margin: 14px 0 20px 20px;
+            line-height: 1.65;
+            font-size: 0.92rem;
+        }
+        .btn-start {
+            background: linear-gradient(135deg, #ff6f00, #ff8f00);
+            color: white;
+            border: none;
+            padding: 12px 26px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.4);
+        }
+        /* Main Single Question Container */
+        .container {
+            max-width: 780px;
+            width: 100%;
+            margin: 15px auto;
+            padding: 0 12px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Live Score Strip */
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        /* Question Number Palette */
+        .question-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            justify-content: center;
+        }
+        .palette-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            border: 1px solid #bbb;
+            background: #f5f5f5;
+            font-weight: bold;
+            font-size: 0.78rem;
+            cursor: pointer;
+            position: relative;
+        }
+        .palette-btn.active { border: 2px solid #000; transform: scale(1.1); }
+        .palette-btn.p-correct { background: #2e7d32; color: white; border-color: #2e7d32; }
+        .palette-btn.p-wrong { background: #c62828; color: white; border-color: #c62828; }
+        .palette-btn.p-pending { background: #ffb300; color: black; border-color: #ff8f00; }
+        .palette-btn.p-review { outline: 2px solid #7b1fa2; box-shadow: 0 0 0 2px #e1bee7; }
+        /* Single Question Card */
+        .question-card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 6px solid var(--primary);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .q-header-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .q-header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .q-number-tag {
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: bold;
+        }
+        .q-type-tag {
+            background: #e3f2fd;
+            color: #0d47a1;
+            border: 1px solid #90caf9;
+            padding: 3px 10px;
+            border-radius: 14px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .q-status {
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            background: #e8eaf6;
+            color: var(--primary);
+        }
+        .btn-review {
+            font-size: 0.82rem;
+            padding: 5px 10px;
+            border-radius: 12px;
+            border: 1.5px solid #7b1fa2;
+            background: #f3e5f5;
+            color: #4a148c;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-review.marked {
+            background: #7b1fa2;
+            color: white;
+        }
+        .q-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .q-title {
+            font-size: 1.32rem;
+            font-weight: 700;
+            color: #111;
+        }
+        .btn-speak {
+            background: #e8eaf6;
+            color: var(--primary);
+            border: 2px solid var(--secondary);
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .btn-speak:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        @media (min-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .option-btn {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 12px 14px;
+            text-align: left;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+        .option-btn:hover:not(:disabled) {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+        .opt-label {
+            background: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        /* Fixed-Height Suspense Slot so Next button never shifts down */
+        .suspense-slot {
+            margin-top: 14px;
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+        }
+        .suspense-box {
+            width: 100%;
+            min-height: 50px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: #fff3e0;
+            border: 2px dashed #ff9800;
+            text-align: center;
+            font-weight: bold;
+            color: #e65100;
+            font-size: 0.96rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .suspense-placeholder {
+            width: 100%;
+            min-height: 50px;
+            visibility: hidden;
+        }
+        .opt-selected-pending {
+            background: #fff8e1 !important;
+            border-color: #ffb300 !important;
+        }
+        .opt-correct {
+            background: #e8f5e9 !important;
+            border-color: #2e7d32 !important;
+            color: #1b5e20 !important;
+            font-weight: bold;
+        }
+        .opt-correct .opt-label { background: #2e7d32 !important; }
+        .opt-wrong {
+            background: #ffebee !important;
+            border-color: #c62828 !important;
+            color: #b71c1c !important;
+            text-decoration: line-through;
+        }
+        .opt-wrong .opt-label { background: #c62828 !important; }
+        /* Back & Next Navigation Buttons */
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid #eee;
+            flex-shrink: 0;
+            width: 100%;
+        }
+        .nav-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 11px 10px;
+            font-size: 0.94rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .btn-back {
+            background: #546e7a;
+            color: white;
+        }
+        .btn-back:disabled {
+            background: #cfd8dc;
+            color: #90a4ae;
+            cursor: not-allowed;
+        }
+        .btn-next {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-submit {
+            background: var(--success);
+            color: white;
+        }
+        @media (max-width: 480px) {
+            .sticky-header {
+                padding: 6px 8px;
+                gap: 5px;
+            }
+            .header-left {
+                font-size: 0.7rem;
+                padding: 4px 6px;
+            }
+            .coaching-title {
+                font-size: 1rem;
+                letter-spacing: 0.4px;
+            }
+            .sub-title {
+                font-size: 0.66rem;
+            }
+            .timer-container {
+                font-size: 0.9rem;
+                padding: 3px 9px;
+            }
+            .babasaheb-frame {
+                width: 42px;
+                height: 42px;
+            }
+            .quote-ticker-visual {
+                width: 70px;
+            }
+            .question-card {
+                padding: 14px 12px;
+            }
+            .q-title {
+                font-size: 1.12rem;
+            }
+            .nav-controls {
+                gap: 6px;
+            }
+            .nav-btn {
+                padding: 10px 6px;
+                font-size: 0.78rem;
+                gap: 3px;
+            }
+        }
+        /* Full-Screen Result & Answer Key View */
+        #result-modal {
+            position: fixed;
+            inset: 0;
+            background: var(--light);
+            z-index: 3000;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .result-top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: linear-gradient(135deg, #0d47a1, #1a237e);
+            color: white;
+            padding: 10px 14px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+        }
+        .result-top-inner {
+            max-width: 780px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .main-view-tabs {
+            display: flex;
+            gap: 8px;
+            flex-grow: 1;
+            justify-content: center;
+        }
+        .main-tab-btn {
+            flex: 1;
+            max-width: 240px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.35);
+            background: rgba(255,255,255,0.12);
+            color: white;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .main-tab-btn.active {
+            background: #ffeb3b;
+            color: #1a237e;
+            border-color: #ffeb3b;
+        }
+        .btn-retry-small {
+            background: #ff6f00;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .result-page-body {
+            max-width: 780px;
+            width: 100%;
+            margin: 14px auto 30px;
+            padding: 0 12px;
+            flex-grow: 1;
+        }
+        /* Tab 1: Score Card */
+        .score-panel {
+            background: white;
+            padding: 24px 18px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border-top: 6px solid #1a237e;
+        }
+        .score-summary-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            margin: 16px 0;
+        }
+        .score-circle {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a237e, #3949ab);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            border: 5px solid #ffeb3b;
+        }
+        .score-circle.percent-circle {
+            background: linear-gradient(135deg, #00695c, #00897b);
+            border-color: #a7ffeb;
+        }
+        .score-circle.accuracy-circle {
+            background: linear-gradient(135deg, #4a148c, #7b1fa2);
+            border-color: #ea80fc;
+        }
+        .score-circle span { font-size: 0.76rem; font-weight: normal; margin-top: 2px; }
+        .result-details {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #f5f7fa;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 14px 0;
+            font-weight: bold;
+            font-size: 0.98rem;
+        }
+        .best-score-box {
+            background: #e8f5e9;
+            border: 1.5px solid #81c784;
+            color: #1b5e20;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-bottom: 16px;
+        }
+        /* Tab 2: Full-Screen Answer Key */
+        .answer-key-panel {
+            display: none;
+            background: white;
+            padding: 16px 14px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border-top: 6px solid #2e7d32;
+        }
+        .ak-header-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 7px;
+            margin-bottom: 14px;
+        }
+        .filter-btn {
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 2px solid #cfd8dc;
+            background: #ffffff;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .filter-btn.active-all { background: #1a237e; color: white; border-color: #1a237e; }
+        .filter-btn.active-correct { background: #2e7d32; color: white; border-color: #2e7d32; }
+        .filter-btn.active-wrong { background: #c62828; color: white; border-color: #c62828; }
+        .filter-btn.active-skipped { background: #ef6c00; color: white; border-color: #ef6c00; }
+        .filter-btn.active-weak { background: #4a148c; color: white; border-color: #4a148c; }
+        .ak-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .ak-item {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-left: 6px solid #757575;
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+        .ak-item.ak-correct { border-left-color: #2e7d32; background: #f1f8e9; }
+        .ak-item.ak-wrong { border-left-color: #c62828; background: #ffebee; }
+        .ak-item.ak-skipped { border-left-color: #ef6c00; background: #fff3e0; }
+        .ak-q-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .ak-q-text {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #111;
+        }
+        .ak-badge {
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+        .badge-correct { background: #2e7d32; color: white; }
+        .badge-wrong { background: #c62828; color: white; }
+        .badge-skipped { background: #ef6c00; color: white; }
+        .ak-ans-row {
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: #333;
+        }
+        .ak-note-text {
+            margin-top: 6px;
+            font-size: 0.86rem;
+            color: #0d47a1;
+            font-weight: 600;
+        }
+        .ak-actions-row {
+            margin-top: 8px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .btn-mini-speak {
+            background: #ffffff;
+            border: 1px solid #90a4ae;
+            color: #1a237e;
+            border-radius: 14px;
+            padding: 3px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="start-screen">
+        <div class="start-card">
+            <div class="start-coaching-badge">🏫 NKS Coaching Center</div>
+            <h2>📘 Active & Passive Voice: Part 1 (50 MCQs)</h2>
+            <p><strong>कुल प्रश्न:</strong> 50 | <strong>कुल समय:</strong> 12 मिनट</p>
+            <div id="start-best-record" class="best-record-banner" style="display: none;"></div>
+            <ul>
+                <li>इस टेस्ट में <strong>Assertive & Negative Sentences</strong> (सभी 8 Passive Tenses) के <strong>50 कठिन प्रश्न</strong> शामिल हैं (हर बार <strong>Random</strong> क्रम में)।</li>
+                <li>ऑप्शन चुनते ही <strong>3 सेकंड का सस्पेंस काउंटडाउन</strong> चलेगा; <strong>आखिरी 10 सेकंड</strong> में ब्लिंक और बीप साउंड आएगी।</li>
+                <li><strong>🔊 बोलें</strong> बटन से सही Passive वाक्य सुनें, <strong>🇮🇳 Review</strong> से चिह्नित करें, और Keyboard (<strong>A/B/C/D, ← / →</strong>) का उपयोग करें।</li>
+            </ul>
+            <button class="btn-start" onclick="startTest()">🚀 टेस्ट शुरू करें (Start Test)</button>
+        </div>
+    </div>
+    <!-- Sticky Header -->
+    <header class="sticky-header">
+        <div class="header-left" id="real-time-clock">
+            Loading...
+        </div>
+        <div class="header-center">
+            <div class="coaching-title">NKS Coaching Center</div>
+            <div class="sub-title">Active & Passive Voice - Part 1 (50 MCQs)</div>
+            <div class="timer-container" id="main-timer-box">
+                ⏱️ <span id="main-timer">12:00</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="babasaheb-frame" title="डॉ. भीमराव अंबेडकर">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Dr._Bhimrao_Ambedkar.jpg"
+                     alt="Babasaheb"
+                     onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%231a237e%22/><text x=%2250%22 y=%2255%22 font-size=%2216%22 fill=%22%23ffeb3b%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22bold%22>जय भीम</text></svg>'">
+            </div>
+            <div class="quote-ticker-visual" title="शिक्षा वह शेरनी का दूध है, जो जितना पिएगा, वह उतना ही दहाड़ेगा">
+                <div class="quote-slide-track">शिक्षा वह शेरनी का दूध है, जो जितना पिएगा, वह उतना ही दहाड़ेगा</div>
+            </div>
+        </div>
+    </header>
+    <!-- Progress Bar -->
+    <div class="progress-wrapper">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <!-- Main Container -->
+    <div class="container">
+        <div class="stats-bar">
+            <span>📝 हल: <span id="attempted-count">0</span>/50</span>
+            <span style="color: var(--success);">✅ सही: <span id="correct-count">0</span></span>
+            <span style="color: var(--danger);">❌ गलत: <span id="wrong-count">0</span></span>
+        </div>
+        <div class="question-palette" id="question-palette"></div>
+        <!-- Single Question Display Box -->
+        <div class="question-card" id="single-question-box">
+            <!-- JS द्वारा यहाँ एक बार में 1 प्रश्न लोड होगा -->
+        </div>
+    </div>
+    <!-- Full-Screen Result & Answer Key Modal -->
+    <div id="result-modal">
+        <div class="result-top-bar">
+            <div class="result-top-inner">
+                <div class="main-view-tabs">
+                    <button id="tab-btn-score" class="main-tab-btn active" onclick="switchResultView('score')">📊 Score & %</button>
+                    <button id="tab-btn-key" class="main-tab-btn" onclick="switchResultView('key')">📑 Answer Key</button>
+                </div>
+                <button class="btn-retry-small" onclick="restartTestRandomly()">🔄 फिर से दें</button>
+            </div>
+        </div>
+        <div class="result-page-body">
+            <!-- Tab 1: Score Card -->
+            <div id="score-panel" class="score-panel">
+                <div class="start-coaching-badge" style="font-size: 0.95rem;">🏫 NKS Coaching Center</div>
+                <h2 id="result-heading" style="color: var(--primary); margin-top: 6px;">🎉 टेस्ट पूरा हुआ!</h2>
+                <div class="score-summary-grid">
+                    <div class="score-circle">
+                        <div id="final-score">0/50</div>
+                        <span>अंक (Score)</span>
+                    </div>
+                    <div class="score-circle percent-circle">
+                        <div id="final-percentage">0%</div>
+                        <span>प्रतिशत (%)</span>
+                    </div>
+                    <div class="score-circle accuracy-circle">
+                        <div id="final-accuracy">0%</div>
+                        <span>सटीकता (Accuracy)</span>
+                    </div>
+                </div>
+                <div class="result-details">
+                    <span style="color: #1a237e;">📋 कुल: <span id="res-total">50</span></span>
+                    <span style="color: var(--success);">✅ सही: <span id="res-correct">0</span></span>
+                    <span style="color: var(--danger);">❌ गलत: <span id="res-wrong">0</span></span>
+                    <span style="color: var(--warning);">⏭️ छोड़े: <span id="res-skipped">0</span></span>
+                </div>
+                <div id="result-best-record" class="best-score-box"></div>
+                <p id="result-remark" style="margin-bottom: 18px; font-weight: 700; color: #1a237e;"></p>
+                <button class="btn-start" onclick="restartTestRandomly()">🔄 फिर से टेस्ट दें (Random)</button>
+            </div>
+            <!-- Tab 2: Full-Screen Answer Key -->
+            <div id="answer-key-panel" class="answer-key-panel">
+                <div class="ak-header-title">📑 संपूर्ण उत्तर कुंजी (Complete Answer Key)</div>
+                <div class="filter-tabs" id="ak-filter-tabs">
+                    <button class="filter-btn active-all" onclick="filterAnswerKey('all', this)">सभी (<span id="tab-all-count">50</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('correct', this)">✅ सही (<span id="tab-correct-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('wrong', this)">❌ गलत (<span id="tab-wrong-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('skipped', this)">⏭️ छोड़े (<span id="tab-skipped-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('weak', this)">⚠️ Weak Questions (<span id="tab-weak-count">0</span>)</button>
+                </div>
+                <div class="ak-list" id="answer-key-list"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const baseQuizData = [
+            // Present Indefinite & Negative (1 से 8)
+            { type: "Present Indefinite", speak: "A letter is written by him.", q: "Active: He writes a letter.", options: ["A letter was written by him.", "A letter is wrote by him.", "A letter is written by him.", "A letter has been written by him."], ans: 2, note: "Present Indefinite के Passive में 'is/am/are + V3 (written)' का प्रयोग होता है।" },
+            { type: "Present Indefinite", speak: "Mangoes are not liked by her.", q: "Active: She does not like mangoes.", options: ["Mangoes are not liked by her.", "Mangoes is not liked by her.", "Mangoes were not liked by her.", "Mangoes do not liked by her."], ans: 0, note: "'Mangoes' बहुवचन है, इसलिए 'are not liked' सही है।" },
+            { type: "Present Indefinite", speak: "English is spoken all over the world.", q: "Active: People speak English all over the world.", options: ["English is spoken all over the world by people.", "English was spoken all over the world.", "English is spoken all over the world.", "English is spoke all over the world."], ans: 2, note: "'People' जैसे अस्पष्ट कर्ता को 'by people' लिखकर नहीं दोहराया जाता।" },
+            { type: "Present Indefinite", speak: "He is known to me very well.", q: "Active: I know him very well.", options: ["He is known by me very well.", "He is known to me very well.", "He was known to me very well.", "He is knew to me very well."], ans: 1, note: "'Know' के साथ 'by' नहीं, बल्कि 'to' लगता है: 'known to me'।" },
+            { type: "Present Indefinite", speak: "The room is filled with smoke.", q: "Active: Smoke fills the room.", options: ["The room is filled by smoke.", "The room is filled in smoke.", "The room is filled with smoke.", "The room was filled with smoke."], ans: 2, note: "'Fill' के साथ 'by' की जगह 'with' लगता है: 'filled with smoke'।" },
+            { type: "Present Indefinite", speak: "A liar is not loved.", q: "Active: Nobody loves a liar.", options: ["A liar is not loved by nobody.", "A liar is loved by nobody.", "A liar is not loved.", "A liar was not loved."], ans: 2, note: "'Nobody' स्वयं नकारात्मक है, इसलिए Passive में 'is not loved' बनेगा और 'by nobody' नहीं लिखा जाता।" },
+            { type: "Present Indefinite", speak: "Delicious food is cooked by my mother.", q: "Active: My mother cooks delicious food.", options: ["Delicious food are cooked by my mother.", "Delicious food was cooked by my mother.", "Delicious food is cooked by my mother.", "Delicious food is being cooked by my mother."], ans: 2, note: "'Delicious food' एकवचन (Uncountable) है, इसलिए 'is cooked' सही है।" },
+            { type: "Present Indefinite", speak: "The poor are not helped by them.", q: "Active: They do not help the poor.", options: ["The poor is not helped by them.", "The poor are not helped by them.", "The poor were not helped by them.", "The poor do not helped by them."], ans: 1, note: "'The poor' का अर्थ 'सभी गरीब लोग' होता है जो बहुवचन (Plural) है, इसलिए 'are not helped' सही है।" },
+
+            // Present Continuous & Negative (9 से 15)
+            { type: "Present Continuous", speak: "A sweet song is being sung by her.", q: "Active: She is singing a sweet song.", options: ["A sweet song is sung by her.", "A sweet song is being sang by her.", "A sweet song is being sung by her.", "A sweet song was being sung by her."], ans: 2, note: "Present Continuous के Passive में 'is/am/are + being + V3 (sung)' आता है।" },
+            { type: "Present Continuous", speak: "Cricket is not being played by the boys.", q: "Active: The boys are not playing cricket.", options: ["Cricket is not played by the boys.", "Cricket are not being played by the boys.", "Cricket is being not played by the boys.", "Cricket is not being played by the boys."], ans: 3, note: "'not' हमेशा 'is' और 'being' के बीच आता है: 'is not being played'।" },
+            { type: "Present Continuous", speak: "A novel is being read by me.", q: "Active: I am reading a novel.", options: ["A novel is read by me.", "A novel am being read by me.", "A novel is being read by me.", "A novel was being read by me."], ans: 2, note: "'A novel' के साथ 'is being read' सही है।" },
+            { type: "Present Continuous", speak: "A new bridge is being built by them.", q: "Active: They are building a new bridge.", options: ["A new bridge is built by them.", "A new bridge is being built by them.", "A new bridge is being build by them.", "A new bridge was being built by them."], ans: 1, note: "'build' का V3 रूप 'built' होता है: 'is being built'।" },
+            { type: "Present Continuous", speak: "The plants are not being watered by him.", q: "Active: He is not watering the plants.", options: ["The plants is not being watered by him.", "The plants are being not watered by him.", "The plants are not being watered by him.", "The plants were not being watered by him."], ans: 2, note: "'The plants' बहुवचन है, इसलिए 'are not being watered' सही है।" },
+            { type: "Present Continuous", speak: "Flowers are being plucked by the gardener.", q: "Active: The gardener is plucking flowers.", options: ["Flowers is being plucked by the gardener.", "Flowers are plucked by the gardener.", "Flowers are being plucked by the gardener.", "Flowers were being plucked by the gardener."], ans: 2, note: "'Flowers' बहुवचन है, इसलिए 'are being plucked' सही है।" },
+            { type: "Present Continuous", speak: "Our time is not being wasted by us.", q: "Active: We are not wasting our time.", options: ["Our time are not being wasted by us.", "Our time is not wasted by us.", "Our time is not being wasted by us.", "Our time was not being wasted by us."], ans: 2, note: "'Our time' एकवचन है, इसलिए 'is not being wasted' सही है।" },
+
+            // Present Perfect & Negative (16 से 22)
+            { type: "Present Perfect", speak: "My watch has been stolen by him.", q: "Active: He has stolen my watch.", options: ["My watch have been stolen by him.", "My watch has stolen by him.", "My watch has been stolen by him.", "My watch was stolen by him."], ans: 2, note: "Present Perfect के Passive में 'has/have + been + V3 (stolen)' आता है।" },
+            { type: "Present Perfect", speak: "The work has not been completed by me.", q: "Active: I have not completed the work.", options: ["The work has been not completed by me.", "The work have not been completed by me.", "The work has not been completed by me.", "The work had not been completed by me."], ans: 2, note: "'not' हमेशा 'has' और 'been' के बीच आता है: 'has not been completed'।" },
+            { type: "Present Perfect", speak: "My pocket has been picked.", q: "Active: Someone has picked my pocket.", options: ["My pocket has been picked by someone.", "My pocket has been picked.", "My pocket have been picked.", "My pocket was picked."], ans: 1, note: "'Someone' जैसे अनिश्चित कर्ता को 'by someone' लिखना आवश्यक नहीं होता।" },
+            { type: "Present Perfect", speak: "The thieves have been caught by the police.", q: "Active: The police have caught the thieves.", options: ["The thieves has been caught by the police.", "The thieves have been caught by the police.", "The thieves have caught by the police.", "The thieves were caught by the police."], ans: 1, note: "'The thieves' बहुवचन है, इसलिए 'have been caught' सही है।" },
+            { type: "Present Perfect", speak: "No one has been cheated by her.", q: "Active: She has never cheated anyone.", options: ["Anyone has not been never cheated by her.", "No one has been cheated by her.", "No one have been cheated by her.", "No one was cheated by her."], ans: 1, note: "'never ... anyone' के स्थान पर 'No one has been cheated by her' सबसे शुद्ध रूप है।" },
+            { type: "Present Perfect", speak: "I have been surprised at your behavior.", q: "Active: Your behavior has surprised me.", options: ["I have been surprised by your behavior.", "I have been surprised at your behavior.", "I am surprised at your behavior.", "I had been surprised at your behavior."], ans: 1, note: "'Surprised' के साथ 'by' नहीं, बल्कि 'at' का प्रयोग होता है।" },
+            { type: "Present Perfect", speak: "We have not been invited by them.", q: "Active: They have not invited us.", options: ["We has not been invited by them.", "We have not been invited by them.", "We have been not invited by them.", "We were not invited by them."], ans: 1, note: "'We' के साथ 'have not been invited' सही है।" },
+
+            // Past Indefinite & Negative (23 से 30)
+            { type: "Past Indefinite", speak: "America was discovered by Columbus.", q: "Active: Columbus discovered America.", options: ["America is discovered by Columbus.", "America had been discovered by Columbus.", "America was discovered by Columbus.", "America were discovered by Columbus."], ans: 2, note: "Past Indefinite के Passive में 'was/were + V3 (discovered)' आता है।" },
+            { type: "Past Indefinite", speak: "I was not abused by him.", q: "Active: He did not abuse me.", options: ["I did not abused by him.", "I were not abused by him.", "I was not abused by him.", "I am not abused by him."], ans: 2, note: "Past Indefinite Negative के Passive में 'did not' हटकर 'was/were not + V3' लगता है।" },
+            { type: "Past Indefinite", speak: "A lion was killed by the hunter.", q: "Active: The hunter killed a lion.", options: ["A lion was killed by the hunter.", "A lion were killed by the hunter.", "A lion had been killed by the hunter.", "A lion is killed by the hunter."], ans: 0, note: "'A lion' एकवचन है, इसलिए 'was killed' सही है।" },
+            { type: "Past Indefinite", speak: "We were shocked at her death.", q: "Active: Her death shocked us.", options: ["We were shocked by her death.", "We were shocked at her death.", "We was shocked at her death.", "We are shocked at her death."], ans: 1, note: "'Shocked' के साथ 'at' लगता है: 'shocked at her death'।" },
+            { type: "Past Indefinite", speak: "The match was not won by them.", q: "Active: They did not win the match.", options: ["The match were not won by them.", "The match did not won by them.", "The match was not won by them.", "The match had not been won by them."], ans: 2, note: "'The match was not won by them' सही Passive है।" },
+            { type: "Past Indefinite", speak: "A pen was given to me by her. I was given a pen by her.", q: "Active: She gave me a pen.", options: ["A pen was given to me by her.", "I was given a pen by her.", "Both A and B are correct.", "I were given a pen by her."], ans: 2, note: "Double Object ('me' और 'a pen') वाले वाक्यों का Passive दोनों तरीकों से बन सकता है।" },
+            { type: "Past Indefinite", speak: "The old man was not helped.", q: "Active: Nobody helped the old man.", options: ["The old man was not helped by nobody.", "The old man was not helped.", "The old man were not helped.", "The old man is not helped."], ans: 1, note: "'Nobody' के कारण वाक्य नकारात्मक बनेगा: 'The old man was not helped'।" },
+            { type: "Past Indefinite", speak: "The naughty boys were punished by the teacher.", q: "Active: The teacher punished the naughty boys.", options: ["The naughty boys was punished by the teacher.", "The naughty boys were punished by the teacher.", "The naughty boys had been punished by the teacher.", "The naughty boys are punished by the teacher."], ans: 1, note: "'The naughty boys' बहुवचन है, इसलिए 'were punished' सही है।" },
+
+            // Past Continuous & Negative (31 से 36)
+            { type: "Past Continuous", speak: "A letter was being written by him.", q: "Active: He was writing a letter.", options: ["A letter was written by him.", "A letter was being wrote by him.", "A letter was being written by him.", "A letter were being written by him."], ans: 2, note: "Past Continuous के Passive में 'was/were + being + V3 (written)' आता है।" },
+            { type: "Past Continuous", speak: "The road was not being repaired by them.", q: "Active: They were not repairing the road.", options: ["The road were not being repaired by them.", "The road was being not repaired by them.", "The road was not being repaired by them.", "The road was not repaired by them."], ans: 2, note: "'The road' एकवचन है, इसलिए 'was not being repaired' सही है।" },
+            { type: "Past Continuous", speak: "Clothes were being washed by her.", q: "Active: She was washing clothes.", options: ["Clothes was being washed by her.", "Clothes were washed by her.", "Clothes were being washed by her.", "Clothes are being washed by her."], ans: 2, note: "'Clothes' बहुवचन है, इसलिए 'were being washed' सही है।" },
+            { type: "Past Continuous", speak: "A car was not being driven by me.", q: "Active: I was not driving a car.", options: ["A car were not being driven by me.", "A car was not being drove by me.", "A car was not being driven by me.", "A car was not driven by me."], ans: 2, note: "'drive' का V3 रूप 'driven' होता है: 'was not being driven'।" },
+            { type: "Past Continuous", speak: "The fields were being ploughed by the farmers.", q: "Active: The farmers were ploughing the fields.", options: ["The fields was being ploughed by the farmers.", "The fields were being ploughed by the farmers.", "The fields were ploughed by the farmers.", "The fields had been ploughed by the farmers."], ans: 1, note: "'The fields' बहुवचन है, इसलिए 'were being ploughed' सही है।" },
+            { type: "Past Continuous", speak: "A noise was not being made by us.", q: "Active: We were not making a noise.", options: ["A noise were not being made by us.", "A noise was being not made by us.", "A noise was not being made by us.", "A noise was not made by us."], ans: 2, note: "'A noise was not being made by us' सही है।" },
+
+            // Past Perfect & Negative (37 से 42)
+            { type: "Past Perfect", speak: "His work had already been done by him.", q: "Active: He had already done his work.", options: ["His work had already done by him.", "His work has already been done by him.", "His work had already been done by him.", "His work was already done by him."], ans: 2, note: "Past Perfect के Passive में 'had + been + V3' आता है: 'had already been done'।" },
+            { type: "Past Perfect", speak: "Food had not been cooked by her.", q: "Active: She had not cooked food.", options: ["Food had been not cooked by her.", "Food has not been cooked by her.", "Food had not been cooked by her.", "Food was not cooked by her."], ans: 2, note: "'not' हमेशा 'had' और 'been' के बीच आता है: 'had not been cooked'।" },
+            { type: "Past Perfect", speak: "The criminal had been arrested by the police.", q: "Active: The police had arrested the criminal.", options: ["The criminal had arrested by the police.", "The criminal had been arrested by the police.", "The criminal has been arrested by the police.", "The criminal was arrested by the police."], ans: 1, note: "'The criminal had been arrested by the police' सही है।" },
+            { type: "Past Perfect", speak: "The Taj Mahal had not been seen by us before.", q: "Active: We had not seen the Taj Mahal before.", options: ["The Taj Mahal had been not seen by us before.", "The Taj Mahal had not been saw by us before.", "The Taj Mahal had not been seen by us before.", "The Taj Mahal was not seen by us before."], ans: 2, note: "'see' का V3 रूप 'seen' होता है: 'had not been seen'।" },
+            { type: "Past Perfect", speak: "The tournament had been won by them.", q: "Active: They had won the tournament.", options: ["The tournament had won by them.", "The tournament has been won by them.", "The tournament had been won by them.", "The tournament was won by them."], ans: 2, note: "'The tournament had been won by them' सही है।" },
+            { type: "Past Perfect", speak: "Your letter had not been received by me.", q: "Active: I had not received your letter.", options: ["Your letter had been not received by me.", "Your letter has not been received by me.", "Your letter had not been received by me.", "Your letter was not received by me."], ans: 2, note: "'Your letter had not been received by me' सही है।" },
+
+            // Future Indefinite & Future Perfect (43 से 50)
+            { type: "Future Indefinite", speak: "You will be helped by me.", q: "Active: I shall help you.", options: ["You shall be helped by me.", "You will be helped by me.", "You will helped by me.", "You are helped by me."], ans: 1, note: "Future Indefinite के Passive में 'You' के साथ 'will be + V3 (helped)' आता है।" },
+            { type: "Future Indefinite", speak: "This house will not be bought by him.", q: "Active: He will not buy this house.", options: ["This house will be not bought by him.", "This house shall not be bought by him.", "This house will not be bought by him.", "This house is not bought by him."], ans: 2, note: "'This house will not be bought by him' सही है।" },
+            { type: "Future Indefinite", speak: "A grand party will be organized by them.", q: "Active: They will organize a grand party.", options: ["A grand party shall be organized by them.", "A grand party will organized by them.", "A grand party will be organized by them.", "A grand party will have been organized by them."], ans: 2, note: "'A grand party will be organized by them' सही है।" },
+            { type: "Future Indefinite", speak: "He will not be forgiven by her.", q: "Active: She will not forgive him.", options: ["He shall not be forgiven by her.", "He will be not forgiven by her.", "He will not be forgave by her.", "He will not be forgiven by her."], ans: 3, note: "'forgive' का V3 रूप 'forgiven' होता है: 'will not be forgiven'।" },
+            { type: "Future Perfect", speak: "The project will have been completed by him by tomorrow.", q: "Active: He will have completed the project by tomorrow.", options: ["The project will have completed by him by tomorrow.", "The project shall have been completed by him by tomorrow.", "The project will have been completed by him by tomorrow.", "The project will be completed by him by tomorrow."], ans: 2, note: "Future Perfect के Passive में 'will/shall + have been + V3' आता है।" },
+            { type: "Future Perfect", speak: "The work will not have been finished by us.", q: "Active: We shall not have finished the work.", options: ["The work shall not have been finished by us.", "The work will have not been finished by us.", "The work will not has been finished by us.", "The work will not have been finished by us."], ans: 3, note: "'The work' के साथ 'will not have been finished' सही है।" },
+            { type: "Future Perfect", speak: "The thief will have been caught by the police.", q: "Active: The police will have caught the thief.", options: ["The thief will have caught by the police.", "The thief shall have been caught by the police.", "The thief will have been caught by the police.", "The thief will be caught by the police."], ans: 2, note: "'The thief will have been caught by the police' सही है।" },
+            { type: "Future Perfect", speak: "The bridge will not have been built by them by next year.", q: "Active: They will not have built the bridge by next year.", options: ["The bridge will have not been built by them by next year.", "The bridge shall not have been built by them by next year.", "The bridge will not have been build by them by next year.", "The bridge will not have been built by them by next year."], ans: 3, note: "'The bridge will not have been built by them by next year' सही है।" }
+        ];
+
+        const labels = ["A", "B", "C", "D"];
+        const BEST_SCORE_KEY = "nks_voice_part1_assertive_50_best_v1";
+        let quizData = [];
+        let userStates = [];
+        let currentIndex = 0;
+        let totalTime = 12 * 60; // 12 minutes (720 seconds)
+        let mainTimerInterval;
+        let activeSubTimers = [];
+        let isTestFinished = false;
+
+        // Speak English Sentence via Web Speech API
+        function speakSentence(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'en-US';
+                utter.rate = 0.92;
+                window.speechSynthesis.speak(utter);
+            }
+        }
+
+        // Load & Display Best Score from localStorage
+        function getBestScoreData() {
+            try {
+                return JSON.parse(localStorage.getItem(BEST_SCORE_KEY)) || null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function saveAndDisplayBestScore(score, total, pct) {
+            const prev = getBestScoreData();
+            let best = prev;
+            let isNewRecord = false;
+            if (!prev || score > prev.score) {
+                best = { score, total, pct, date: new Date().toLocaleDateString('hi-IN') };
+                localStorage.setItem(BEST_SCORE_KEY, JSON.stringify(best));
+                isNewRecord = true;
+            }
+            const startBanner = document.getElementById('start-best-record');
+            const resBanner = document.getElementById('result-best-record');
+            const text = `🏆 सर्वश्रेष्ठ स्कोर: ${best.score}/${best.total} (${best.pct}%)`;
+            if (startBanner) {
+                startBanner.textContent = text;
+                startBanner.style.display = 'block';
+            }
+            if (resBanner) {
+                resBanner.textContent = isNewRecord
+                    ? `🎉 नया रिकॉर्ड! ${text}`
+                    : text;
+            }
+        }
+
+        // Function to shuffle questions & options randomly
+        function prepareRandomizedQuiz() {
+            const cloned = baseQuizData.map(item => {
+                const correctText = item.options[item.ans];
+                const shuffledOpts = [...item.options];
+                for (let i = shuffledOpts.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffledOpts[i], shuffledOpts[j]] = [shuffledOpts[j], shuffledOpts[i]];
+                }
+                return {
+                    type: item.type,
+                    speak: item.speak,
+                    q: item.q,
+                    options: shuffledOpts,
+                    ans: shuffledOpts.indexOf(correctText),
+                    note: item.note || ""
+                };
+            });
+            for (let i = cloned.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+            }
+            quizData = cloned;
+            userStates = quizData.map(() => ({
+                status: 'unanswered',
+                selected: null,
+                countdown: 3,
+                markedReview: false
+            }));
+        }
+
+        // Web Audio API Sound Effects
+        let audioCtx;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playBeep(freq, duration, type = 'sine', vol = 0.25, delay = 0) {
+            if (!audioCtx) return;
+            const startTime = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, startTime);
+            gain.gain.setValueAtTime(vol, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(startTime);
+            osc.stop(startTime + duration);
+        }
+
+        function playTickSound() { playBeep(950, 0.12, 'square', 0.25); }
+        function playSuspenseTick() { playBeep(600, 0.06, 'sine', 0.12); }
+        function playCorrectSound() {
+            playBeep(523.25, 0.15, 'triangle', 0.25, 0);
+            playBeep(659.25, 0.25, 'triangle', 0.25, 0.12);
+        }
+        function playWrongSound() {
+            playBeep(220, 0.25, 'sawtooth', 0.2, 0);
+            playBeep(160, 0.35, 'sawtooth', 0.2, 0.18);
+        }
+        function playTimeUpSound() {
+            initAudio();
+            playBeep(784, 0.18, 'sawtooth', 0.28, 0);
+            playBeep(659.25, 0.18, 'sawtooth', 0.28, 0.20);
+            playBeep(523.25, 0.22, 'sawtooth', 0.28, 0.40);
+            playBeep(392, 0.45, 'square', 0.30, 0.65);
+        }
+
+        // Real-Time Clock
+        function updateRealTimeClock() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('hi-IN', { day: '2-digit', month: 'short' });
+            const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            document.getElementById('real-time-clock').innerHTML = `📅 ${dateStr}<br>🕒 ${timeStr}`;
+        }
+        setInterval(updateRealTimeClock, 1000);
+        updateRealTimeClock();
+
+        function toggleReviewMark(idx) {
+            userStates[idx].markedReview = !userStates[idx].markedReview;
+            renderCurrentQuestion();
+        }
+
+        function renderPalette() {
+            const p = document.getElementById('question-palette');
+            p.innerHTML = '';
+            quizData.forEach((_, idx) => {
+                const st = userStates[idx];
+                let cls = 'palette-btn';
+                if (idx === currentIndex) cls += ' active';
+                if (st.status === 'pending') cls += ' p-pending';
+                else if (st.status === 'revealed') {
+                    cls += (st.selected === quizData[idx].ans) ? ' p-correct' : ' p-wrong';
+                }
+                if (st.markedReview) cls += ' p-review';
+                p.innerHTML += `<button class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+            });
+        }
+
+        function jumpToQuestion(idx) {
+            currentIndex = idx;
+            renderCurrentQuestion();
+        }
+
+        // Render ONLY ONE Question at a time
+        function renderCurrentQuestion() {
+            const box = document.getElementById('single-question-box');
+            const item = quizData[currentIndex];
+            const state = userStates[currentIndex];
+            let statusText = "अनसुलझा (Pending)";
+            let statusStyle = "background:#e8eaf6; color:#1a237e;";
+            let borderTopColor = "#1a237e";
+            if (state.status === 'pending') {
+                statusText = "जाँच हो रही है...";
+                statusStyle = "background:#fff3e0; color:#e65100;";
+                borderTopColor = "#ff9800";
+            } else if (state.status === 'revealed') {
+                if (state.selected === item.ans) {
+                    statusText = "✅ सही (Correct)";
+                    statusStyle = "background:#e8f5e9; color:#2e7d32;";
+                    borderTopColor = "#2e7d32";
+                } else {
+                    statusText = "❌ गलत (Wrong)";
+                    statusStyle = "background:#ffebee; color:#c62828;";
+                    borderTopColor = "#c62828";
+                }
+            }
+            box.style.borderTopColor = borderTopColor;
+
+            // Options HTML
+            let optionsHTML = '';
+            const isLocked = (state.status !== 'unanswered' || isTestFinished);
+            item.options.forEach((optText, oIdx) => {
+                let btnClass = 'option-btn';
+                if (state.status === 'pending' && state.selected === oIdx) {
+                    btnClass += ' opt-selected-pending';
+                } else if (state.status === 'revealed') {
+                    if (oIdx === item.ans) btnClass += ' opt-correct';
+                    else if (oIdx === state.selected) btnClass += ' opt-wrong';
+                }
+                optionsHTML += `
+                    <button class="${btnClass}" ${isLocked ? 'disabled' : ''} onclick="selectOption(${currentIndex}, ${oIdx})">
+                        <span class="opt-label">${labels[oIdx]}</span>
+                        <span>${optText}</span>
+                    </button>
+                `;
+            });
+
+            // Fixed-height slot prevents Next button from shifting vertically
+            let suspenseContentHTML = '<div class="suspense-placeholder"></div>';
+            const noteSuffix = item.note ? ` <span>(नोट: ${item.note})</span>` : '';
+            if (state.status === 'pending') {
+                suspenseContentHTML = `
+                    <div class="suspense-box">
+                        ⏳ उत्तर की जाँच हो रही है... <strong>${state.countdown}</strong> सेकंड रुकें!
+                    </div>
+                `;
+            } else if (state.status === 'revealed') {
+                if (state.selected === item.ans) {
+                    suspenseContentHTML = `
+                        <div class="suspense-box" style="background:#e8f5e9; border-color:#2e7d32; color:#1b5e20;">
+                            🎉 शाबाश! आपका उत्तर (${labels[state.selected]}) बिल्कुल सही है!${noteSuffix}
+                        </div>
+                    `;
+                } else {
+                    suspenseContentHTML = `
+                        <div class="suspense-box" style="background:#ffebee; border-color:#c62828; color:#b71c1c;">
+                            ❌ गलत! आपने (${labels[state.selected]}) चुना। सही उत्तर <strong>(${labels[item.ans]}) ${item.options[item.ans]}</strong> है।${noteSuffix}
+                        </div>
+                    `;
+                }
+            }
+
+            // Back & Next Buttons
+            const isFirst = (currentIndex === 0);
+            const isLast = (currentIndex === quizData.length - 1);
+            const nextOrSubmitBtn = isLast
+                ? `<button class="nav-btn btn-submit" onclick="finishTest()">🏁 सबमिट</button>`
+                : `<button class="nav-btn btn-next" onclick="nextQuestion()">अगला ➡️</button>`;
+            const reviewBtnClass = state.markedReview ? 'btn-review marked' : 'btn-review';
+            const reviewBtnLabel = state.markedReview ? '🇮🇳 Marked' : '🇮🇳 Review';
+            const safeSpeak = item.speak.replace(/'/g, "\\'");
+
+            box.innerHTML = `
+                <div>
+                    <div class="q-header">
+                        <div class="q-header-left">
+                            <span class="q-number-tag">प्रश्न ${currentIndex + 1} / ${quizData.length}</span>
+                            <span class="q-type-tag">${item.type}</span>
+                        </div>
+                        <div class="q-header-right">
+                            <button type="button" class="${reviewBtnClass}" onclick="toggleReviewMark(${currentIndex})">${reviewBtnLabel}</button>
+                            <span class="q-status" style="${statusStyle}">${statusText}</span>
+                        </div>
+                    </div>
+                    <div class="q-title-row">
+                        <div class="q-title">${item.q}</div>
+                        <button type="button" class="btn-speak" onclick="speakSentence('${safeSpeak}')">🔊 बोलें</button>
+                    </div>
+                    <div class="options-grid">
+                        ${optionsHTML}
+                    </div>
+                    <div class="suspense-slot">
+                        ${suspenseContentHTML}
+                    </div>
+                </div>
+                <div class="nav-controls">
+                    <button class="nav-btn btn-back" ${isFirst ? 'disabled' : ''} onclick="prevQuestion()">⬅️ पिछला</button>
+                    <button class="nav-btn btn-submit" onclick="finishTest()">🏁 Finish</button>
+                    ${nextOrSubmitBtn}
+                </div>
+            `;
+            renderPalette();
+        }
+
+        function nextQuestion() {
+            if (currentIndex < quizData.length - 1) {
+                currentIndex++;
+                renderCurrentQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCurrentQuestion();
+            }
+        }
+
+        // Keyboard Shortcuts (A-D to answer, Left/Right to navigate)
+        document.addEventListener('keydown', (e) => {
+            if (isTestFinished) return;
+            const startScreen = document.getElementById('start-screen');
+            if (startScreen && startScreen.style.display !== 'none') return;
+            const key = e.key.toUpperCase();
+            const optMap = { A: 0, B: 1, C: 2, D: 3 };
+            if (key in optMap) {
+                const st = userStates[currentIndex];
+                if (st && st.status === 'unanswered') {
+                    selectOption(currentIndex, optMap[key]);
+                }
+            } else if (e.key === 'ArrowRight') {
+                nextQuestion();
+            } else if (e.key === 'ArrowLeft') {
+                prevQuestion();
+            }
+        });
+
+        // Start Test
+        function startTest() {
+            initAudio();
+            prepareRandomizedQuiz();
+            currentIndex = 0;
+            totalTime = 12 * 60; // 12 Minutes (720 Seconds)
+            isTestFinished = false;
+            document.getElementById('main-timer').textContent = "12:00";
+            document.getElementById('main-timer-box').classList.remove('timer-danger');
+            document.getElementById('start-screen').style.display = 'none';
+            updateStats();
+            renderCurrentQuestion();
+            startMainTimer();
+        }
+
+        // Restart Test with fresh random order
+        function restartTestRandomly() {
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('result-modal').style.display = 'none';
+            startTest();
+        }
+
+        // 12-Minute Sticky Timer with Last 10-Second Beep & Blink
+        function startMainTimer() {
+            clearInterval(mainTimerInterval);
+            const timerDisplay = document.getElementById('main-timer');
+            const timerBox = document.getElementById('main-timer-box');
+            mainTimerInterval = setInterval(() => {
+                if (isTestFinished) {
+                    clearInterval(mainTimerInterval);
+                    return;
+                }
+                totalTime--;
+                let mins = Math.floor(totalTime / 60);
+                let secs = totalTime % 60;
+                timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                if (totalTime <= 10 && totalTime > 0) {
+                    timerBox.classList.add('timer-danger');
+                    playTickSound();
+                }
+                if (totalTime <= 0) {
+                    clearInterval(mainTimerInterval);
+                    timerDisplay.textContent = "00:00";
+                    finishTest(true);
+                }
+            }, 1000);
+        }
+
+        // Handle Option Selection + 3-Second Suspense Countdown
+        function selectOption(qIdx, selectedIdx) {
+            const state = userStates[qIdx];
+            if (state.status !== 'unanswered' || isTestFinished) return;
+            state.status = 'pending';
+            state.selected = selectedIdx;
+            state.countdown = 3;
+            playSuspenseTick();
+            if (currentIndex === qIdx) renderCurrentQuestion();
+
+            const subTimer = setInterval(() => {
+                if (isTestFinished) {
+                    clearInterval(subTimer);
+                    return;
+                }
+                state.countdown--;
+                if (state.countdown > 0) {
+                    playSuspenseTick();
+                    if (currentIndex === qIdx) renderCurrentQuestion();
+                } else {
+                    clearInterval(subTimer);
+                    state.status = 'revealed';
+                    if (state.selected === quizData[qIdx].ans) playCorrectSound();
+                    else playWrongSound();
+                    updateStats();
+                    if (currentIndex === qIdx) renderCurrentQuestion();
+                    else renderPalette();
+                }
+            }, 1000);
+            activeSubTimers.push(subTimer);
+        }
+
+        // Update Live Score & Progress Bar
+        function updateStats() {
+            let attempted = 0, correct = 0, wrong = 0;
+            userStates.forEach((st, idx) => {
+                if (st.status === 'revealed') {
+                    attempted++;
+                    if (st.selected === quizData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+            document.getElementById('attempted-count').textContent = attempted;
+            document.getElementById('correct-count').textContent = correct;
+            document.getElementById('wrong-count').textContent = wrong;
+            const percent = (attempted / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+        }
+
+        // Switch between Score Tab and Answer Key Tab
+        function switchResultView(viewName) {
+            const scoreBtn = document.getElementById('tab-btn-score');
+            const keyBtn = document.getElementById('tab-btn-key');
+            const scorePanel = document.getElementById('score-panel');
+            const keyPanel = document.getElementById('answer-key-panel');
+            if (viewName === 'score') {
+                scoreBtn.classList.add('active');
+                keyBtn.classList.remove('active');
+                scorePanel.style.display = 'block';
+                keyPanel.style.display = 'none';
+            } else {
+                keyBtn.classList.add('active');
+                scoreBtn.classList.remove('active');
+                scorePanel.style.display = 'none';
+                keyPanel.style.display = 'block';
+            }
+            document.getElementById('result-modal').scrollTop = 0;
+        }
+
+        // Render Answer Key with Filter Support (All, Correct, Wrong, Skipped, Weak)
+        function renderAnswerKey(filterType = 'all') {
+            const listEl = document.getElementById('answer-key-list');
+            listEl.innerHTML = '';
+            let shownCount = 0;
+            quizData.forEach((item, idx) => {
+                const st = userStates[idx];
+                let category = 'skipped';
+                if (st.status !== 'unanswered' && st.selected !== null) {
+                    category = (st.selected === item.ans) ? 'correct' : 'wrong';
+                }
+                const isWeak = (category === 'wrong' || category === 'skipped');
+                if (filterType === 'weak') {
+                    if (!isWeak) return;
+                } else if (filterType !== 'all' && filterType !== category) {
+                    return;
+                }
+                shownCount++;
+                let cardClass = 'ak-item ';
+                let badgeHTML = '';
+                let userAnsHTML = '';
+                if (category === 'correct') {
+                    cardClass += 'ak-correct';
+                    badgeHTML = `<span class="ak-badge badge-correct">✅ सही (Correct)</span>`;
+                    userAnsHTML = `<div><strong>आपका उत्तर:</strong> (${labels[st.selected]}) ${item.options[st.selected]}</div>`;
+                } else if (category === 'wrong') {
+                    cardClass += 'ak-wrong';
+                    badgeHTML = `<span class="ak-badge badge-wrong">❌ गलत (Wrong)</span>`;
+                    userAnsHTML = `
+                        <div style="color:#c62828;"><strong>आपका उत्तर:</strong> (${labels[st.selected]}) ${item.options[st.selected]}</div>
+                        <div style="color:#2e7d32;"><strong>सही उत्तर:</strong> (${labels[item.ans]}) ${item.options[item.ans]}</div>
+                    `;
+                } else {
+                    cardClass += 'ak-skipped';
+                    badgeHTML = `<span class="ak-badge badge-skipped">⏭️ छोड़ा गया (Skipped)</span>`;
+                    userAnsHTML = `
+                        <div style="color:#ef6c00;"><strong>आपका उत्तर:</strong> कोई विकल्प नहीं चुना गया</div>
+                        <div style="color:#2e7d32;"><strong>सही उत्तर:</strong> (${labels[item.ans]}) ${item.options[item.ans]}</div>
+                    `;
+                }
+                const noteHTML = item.note ? `<div class="ak-note-text">💡 नोट: ${item.note}</div>` : '';
+                const safeSpeak = item.speak.replace(/'/g, "\\'");
+                listEl.innerHTML += `
+                    <div class="${cardClass}">
+                        <div class="ak-q-top">
+                            <div class="ak-q-text">प्र. ${idx + 1} [${item.type}]: ${item.q}</div>
+                            ${badgeHTML}
+                        </div>
+                        <div class="ak-ans-row">${userAnsHTML}${noteHTML}</div>
+                        <div class="ak-actions-row">
+                            <button type="button" class="btn-mini-speak" onclick="speakSentence('${safeSpeak}')">🔊 सुनें (${item.speak})</button>
+                        </div>
+                    </div>
+                `;
+            });
+            if (shownCount === 0) {
+                listEl.innerHTML = `<div style="text-align:center; padding:24px; color:#666; font-weight:600;">इस श्रेणी में कोई प्रश्न नहीं है।</div>`;
+            }
+        }
+
+        // Filter Tab Click Handler
+        function filterAnswerKey(type, btnEl) {
+            const buttons = document.querySelectorAll('#ak-filter-tabs .filter-btn');
+            buttons.forEach(b => b.className = 'filter-btn');
+            btnEl.classList.add(`active-${type}`);
+            renderAnswerKey(type);
+        }
+
+        // Finish Test
+        function finishTest(timeUp = false) {
+            isTestFinished = true;
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            if (timeUp) {
+                playTimeUpSound();
+            }
+            let attempted = 0, correct = 0, wrong = 0;
+            userStates.forEach((st, idx) => {
+                if (st.status !== 'unanswered' && st.selected !== null) {
+                    attempted++;
+                    if (st.selected === quizData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+            const skipped = quizData.length - attempted;
+            const weakCount = wrong + skipped;
+            const percentage = Number(((correct / quizData.length) * 100).toFixed(1));
+            const pctDisplay = `${percentage}`.replace(/\.0$/, '') + '%';
+            const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
+            const accDisplay = `${accuracy}`.replace(/\.0$/, '') + '%';
+
+            document.getElementById('result-heading').textContent = timeUp ? "⏰ समय समाप्त! (Time's Up!)" : "🎉 टेस्ट पूरा हुआ!";
+            document.getElementById('final-score').textContent = `${correct}/${quizData.length}`;
+            document.getElementById('final-percentage').textContent = pctDisplay;
+            document.getElementById('final-accuracy').textContent = accDisplay;
+            document.getElementById('res-total').textContent = quizData.length;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-skipped').textContent = skipped;
+            document.getElementById('tab-all-count').textContent = quizData.length;
+            document.getElementById('tab-correct-count').textContent = correct;
+            document.getElementById('tab-wrong-count').textContent = wrong;
+            document.getElementById('tab-skipped-count').textContent = skipped;
+            document.getElementById('tab-weak-count').textContent = weakCount;
+
+            saveAndDisplayBestScore(correct, quizData.length, pctDisplay.replace('%', ''));
+
+            let remark = "";
+            if (correct >= 42) remark = "🌟 शानदार! 50 में से बहुत बेहतरीन स्कोर है।";
+            else if (correct >= 30) remark = "👍 बहुत बढ़िया! थोड़ा और अभ्यास करें।";
+            else remark = "📚 Weak Questions टैब से छूटे या गलत वाक्यों का रोज़ अभ्यास करें।";
+            document.getElementById('result-remark').textContent = remark;
+
+            const tabs = document.querySelectorAll('#ak-filter-tabs .filter-btn');
+            tabs.forEach(b => b.className = 'filter-btn');
+            tabs[0].classList.add('active-all');
+            renderAnswerKey('all');
+            switchResultView('score');
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+
+        // Show saved best score on start screen if available
+        (function initStartBanner() {
+            const best = getBestScoreData();
+            if (best) {
+                const el = document.getElementById('start-best-record');
+                if (el) {
+                    el.textContent = `🏆 पिछला सर्वश्रेष्ठ स्कोर: ${best.score}/${best.total} (${best.pct}%)`;
+                    el.style.display = 'block';
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
