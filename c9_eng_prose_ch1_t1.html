@@ -90,9 +90,18 @@
         @keyframes blinker {
             50% { opacity: 0.2; transform: scale(1.06); }
         }
+        /* Babasaheb Image + Tiny Sliding Quote Visual */
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            max-width: 92px;
+            flex-shrink: 0;
+        }
         .babasaheb-frame {
-            width: 54px;
-            height: 54px;
+            width: 52px;
+            height: 52px;
             border-radius: 50%;
             border: 3px solid #ffeb3b;
             overflow: hidden;
@@ -104,6 +113,28 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+        }
+        .quote-ticker-visual {
+            width: 88px;
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 235, 59, 0.65);
+            border-radius: 999px;
+            padding: 1px 4px;
+        }
+        .quote-slide-track {
+            display: inline-block;
+            padding-left: 100%;
+            font-size: 0.56rem;
+            font-weight: 700;
+            color: #ffeb3b;
+            line-height: 1.25;
+            animation: slideQuoteLeft 11s linear infinite;
+        }
+        @keyframes slideQuoteLeft {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
         }
         /* Progress Bar */
         .progress-wrapper {
@@ -234,7 +265,6 @@
         .palette-btn.p-wrong { background: #c62828; color: white; border-color: #c62828; }
         .palette-btn.p-pending { background: #ffb300; color: black; border-color: #ff8f00; }
         .palette-btn.p-review { outline: 2px solid #7b1fa2; box-shadow: 0 0 0 2px #e1bee7; }
-
         /* Single Question Card */
         .question-card {
             background: white;
@@ -338,7 +368,7 @@
             text-align: left;
             font-size: 1.05rem;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -364,18 +394,32 @@
             font-weight: bold;
             flex-shrink: 0;
         }
-        /* 3-Second Suspense Countdown Box */
+        /* Fixed-Height Suspense Slot so Next button never shifts down */
+        .suspense-slot {
+            margin-top: 14px;
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+        }
         .suspense-box {
-            margin-top: 15px;
-            padding: 12px;
+            width: 100%;
+            min-height: 50px;
+            padding: 10px 12px;
             border-radius: 8px;
             background: #fff3e0;
             border: 2px dashed #ff9800;
             text-align: center;
             font-weight: bold;
             color: #e65100;
-            font-size: 1.05rem;
-            display: none;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .suspense-placeholder {
+            width: 100%;
+            min-height: 50px;
+            visibility: hidden;
         }
         .opt-selected-pending {
             background: #fff8e1 !important;
@@ -401,21 +445,24 @@
             justify-content: space-between;
             align-items: center;
             gap: 10px;
-            margin-top: 20px;
-            padding-top: 15px;
+            margin-top: 14px;
+            padding-top: 14px;
             border-top: 1px solid #eee;
+            flex-shrink: 0;
         }
         .nav-btn {
-            padding: 12px 20px;
-            font-size: 1rem;
+            padding: 12px 18px;
+            font-size: 0.98rem;
             font-weight: bold;
             border: none;
             border-radius: 10px;
             cursor: pointer;
             transition: 0.2s;
-            display: flex;
+            display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
+            white-space: nowrap;
         }
         .btn-back {
             background: #546e7a;
@@ -434,7 +481,36 @@
             background: var(--success);
             color: white;
         }
-
+        @media (max-width: 480px) {
+            .sticky-header {
+                padding: 6px 8px;
+                gap: 5px;
+            }
+            .coaching-title {
+                font-size: 1.05rem;
+            }
+            .sub-title {
+                font-size: 0.76rem;
+            }
+            .timer-container {
+                font-size: 0.95rem;
+                padding: 3px 10px;
+            }
+            .babasaheb-frame {
+                width: 44px;
+                height: 44px;
+            }
+            .quote-ticker-visual {
+                width: 74px;
+            }
+            .q-title {
+                font-size: 1.2rem;
+            }
+            .nav-btn {
+                padding: 10px 12px;
+                font-size: 0.88rem;
+            }
+        }
         /* Full-Screen Result & Answer Key View */
         #result-modal {
             position: fixed;
@@ -497,7 +573,6 @@
             font-size: 0.9rem;
             cursor: pointer;
         }
-
         .result-page-body {
             max-width: 780px;
             width: 100%;
@@ -505,7 +580,6 @@
             padding: 0 12px;
             flex-grow: 1;
         }
-
         /* Tab 1: Score Card */
         .score-panel {
             background: white;
@@ -568,7 +642,6 @@
             font-size: 0.92rem;
             margin-bottom: 16px;
         }
-
         /* Tab 2: Full-Screen Answer Key */
         .answer-key-panel {
             display: none;
@@ -607,7 +680,6 @@
         .filter-btn.active-wrong { background: #c62828; color: white; border-color: #c62828; }
         .filter-btn.active-skipped { background: #ef6c00; color: white; border-color: #ef6c00; }
         .filter-btn.active-weak { background: #4a148c; color: white; border-color: #4a148c; }
-
         .ak-list {
             display: flex;
             flex-direction: column;
@@ -679,7 +751,7 @@
             <ul>
                 <li>इस टेस्ट में सभी <strong>20 महत्वपूर्ण शब्दों</strong> के प्रश्न शामिल हैं (हर बार <strong>Random</strong> क्रम में)।</li>
                 <li>ऑप्शन चुनते ही <strong>3 सेकंड का सस्पेंस काउंटडाउन</strong> चलेगा; <strong>आखिरी 10 सेकंड</strong> में ब्लिंक और बीप आएगी।</li>
-                <li><strong>🔊 उच्चारण</strong> बटन से शब्द सुन सकते हैं, और <strong>🚩 Review</strong> से किसी प्रश्न को चिह्नित कर सकते हैं।</li>
+                <li><strong>🔊 उच्चारण</strong> बटन से शब्द सुन सकते हैं, और <strong>🇮🇳 Review</strong> से किसी प्रश्न को चिह्नित कर सकते हैं।</li>
                 <li>Keyboard शॉर्टकट: <strong>A/B/C/D</strong> से उत्तर चुनें, <strong>← / →</strong> से प्रश्न बदलें।</li>
             </ul>
             <button class="btn-start" onclick="startTest()">🚀 टेस्ट शुरू करें (Start Test)</button>
@@ -698,10 +770,15 @@
                 ⏱️ <span id="main-timer">02:00</span>
             </div>
         </div>
-        <div class="babasaheb-frame" title="डॉ. भीमराव अंबेडकर">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Dr._Bhimrao_Ambedkar.jpg" 
-                 alt="Babasaheb"
-                 onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%231a237e%22/><text x=%2250%22 y=%2255%22 font-size=%2216%22 fill=%22%23ffeb3b%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22bold%22>जय भीम</text></svg>'">
+        <div class="header-right">
+            <div class="babasaheb-frame" title="डॉ. भीमराव अंबेडकर">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Dr._Bhimrao_Ambedkar.jpg"
+                     alt="Babasaheb"
+                     onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%231a237e%22/><text x=%2250%22 y=%2255%22 font-size=%2216%22 fill=%22%23ffeb3b%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22bold%22>जय भीम</text></svg>'">
+            </div>
+            <div class="quote-ticker-visual" title="शिक्षा वह शेरनी का दूध है, जो जितना पिएगा, वह उतना ही दहाड़ेगा">
+                <div class="quote-slide-track">शिक्षा वह शेरनी का दूध है, जो जितना पिएगा, वह उतना ही दहाड़ेगा</div>
+            </div>
         </div>
     </header>
 
@@ -718,7 +795,7 @@
             <span style="color: var(--danger);">❌ गलत: <span id="wrong-count">0</span></span>
         </div>
         <div class="question-palette" id="question-palette"></div>
-        
+
         <!-- Single Question Display Box -->
         <div class="question-card" id="single-question-box">
             <!-- JS द्वारा यहाँ एक बार में 1 प्रश्न लोड होगा -->
@@ -736,13 +813,12 @@
                 <button class="btn-retry-small" onclick="restartTestRandomly()">🔄 फिर से दें</button>
             </div>
         </div>
-
         <div class="result-page-body">
             <!-- Tab 1: Score Card -->
             <div id="score-panel" class="score-panel">
                 <div class="start-coaching-badge" style="font-size: 0.95rem;">🏫 NKS Coaching Center</div>
                 <h2 id="result-heading" style="color: var(--primary); margin-top: 6px;">🎉 टेस्ट पूरा हुआ!</h2>
-                
+
                 <div class="score-summary-grid">
                     <div class="score-circle">
                         <div id="final-score">0/20</div>
@@ -757,14 +833,12 @@
                         <span>सटीकता (Accuracy)</span>
                     </div>
                 </div>
-
                 <div class="result-details">
                     <span style="color: #1a237e;">📋 कुल: <span id="res-total">20</span></span>
                     <span style="color: var(--success);">✅ सही: <span id="res-correct">0</span></span>
                     <span style="color: var(--danger);">❌ गलत: <span id="res-wrong">0</span></span>
                     <span style="color: var(--warning);">⏭️ छोड़े: <span id="res-skipped">0</span></span>
                 </div>
-
                 <div id="result-best-record" class="best-score-box"></div>
                 <p id="result-remark" style="margin-bottom: 18px; font-weight: 700; color: #1a237e;"></p>
                 <button class="btn-start" onclick="restartTestRandomly()">🔄 फिर से टेस्ट दें (Random)</button>
@@ -804,11 +878,10 @@
             { word: "Old", q: "'Old' (ओल्ड) का सही अर्थ क्या है?", options: ["नया", "ताज़ा", "पुरानी", "सुंदर"], ans: 2 },
             { word: "Grandfather", q: "'Grandfather' (ग्रैंडफादर) का सही हिंदी अर्थ क्या है?", options: ["पिताजी", "चाचा / मामा", "बड़ा भाई", "दादा / नाना"], ans: 3 },
             { word: "Once", q: "'Once' (वन्स) का सही अर्थ क्या है?", options: ["एक बार", "बार-बार", "दो बार", "अंतिम बार"], ans: 0 },
-            { word: "Said", q: "'Said' (सेड) का सही हिंदी अर्थ क्या है?", options: ["सुना", "कहा", "देखा", "पूछा"], ans: 1 },
+            { word: "Said", q: "'Said' (सेड) का सही अर्थ क्या है?", options: ["सुना", "कहा", "देखा", "पूछा"], ans: 1 },
             { word: "Little", q: "'Little' (लिटल) का सही अर्थ क्या है?", options: ["बड़ा", "मोटा", "छोटा", "लंबा"], ans: 2 },
-            { word: "Boy", q: "'Boy' (बॉय) का सही हिंदी अर्थ क्या है?", options: ["लड़की", "आदमी", "औरत", "लड़का"], ans: 3 }
+            { word: "Boy", q: "'Boy' (बॉय) का सही अर्थ क्या है?", options: ["लड़की", "आदमी", "औरत", "लड़का"], ans: 3 }
         ];
-
         const labels = ["A", "B", "C", "D"];
         const BEST_SCORE_KEY = "nks_vocab_20_best_v1";
         let quizData = [];
@@ -843,17 +916,14 @@
             const prev = getBestScoreData();
             let best = prev;
             let isNewRecord = false;
-
             if (!prev || score > prev.score) {
                 best = { score, total, pct, date: new Date().toLocaleDateString('hi-IN') };
                 localStorage.setItem(BEST_SCORE_KEY, JSON.stringify(best));
                 isNewRecord = true;
             }
-
             const startBanner = document.getElementById('start-best-record');
             const resBanner = document.getElementById('result-best-record');
             const text = `🏆 सर्वश्रेष्ठ स्कोर: ${best.score}/${best.total} (${best.pct}%)`;
-
             if (startBanner) {
                 startBanner.textContent = text;
                 startBanner.style.display = 'block';
@@ -881,12 +951,10 @@
                     ans: shuffledOpts.indexOf(correctText)
                 };
             });
-
             for (let i = cloned.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
                 [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
             }
-
             quizData = cloned;
             userStates = quizData.map(() => ({
                 status: 'unanswered',
@@ -906,28 +974,39 @@
                 audioCtx.resume();
             }
         }
-        function playBeep(freq, duration, type = 'sine', vol = 0.25) {
+
+        function playBeep(freq, duration, type = 'sine', vol = 0.25, delay = 0) {
             if (!audioCtx) return;
+            const startTime = audioCtx.currentTime + delay;
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
             osc.type = type;
-            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            osc.frequency.setValueAtTime(freq, startTime);
+            gain.gain.setValueAtTime(vol, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
             osc.connect(gain);
             gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + duration);
+            osc.start(startTime);
+            osc.stop(startTime + duration);
         }
+
         function playTickSound() { playBeep(950, 0.12, 'square', 0.25); }
         function playSuspenseTick() { playBeep(600, 0.06, 'sine', 0.12); }
         function playCorrectSound() {
-            playBeep(523.25, 0.15, 'triangle', 0.25);
-            setTimeout(() => playBeep(659.25, 0.25, 'triangle', 0.25), 120);
+            playBeep(523.25, 0.15, 'triangle', 0.25, 0);
+            playBeep(659.25, 0.25, 'triangle', 0.25, 0.12);
         }
         function playWrongSound() {
-            playBeep(220, 0.25, 'sawtooth', 0.2);
-            setTimeout(() => playBeep(160, 0.35, 'sawtooth', 0.2), 180);
+            playBeep(220, 0.25, 'sawtooth', 0.2, 0);
+            playBeep(160, 0.35, 'sawtooth', 0.2, 0.18);
+        }
+        // Dedicated Time-Up / Auto-Submit Sound for finishTest(true)
+        function playTimeUpSound() {
+            initAudio();
+            playBeep(784, 0.18, 'sawtooth', 0.28, 0);
+            playBeep(659.25, 0.18, 'sawtooth', 0.28, 0.20);
+            playBeep(523.25, 0.22, 'sawtooth', 0.28, 0.40);
+            playBeep(392, 0.45, 'square', 0.30, 0.65);
         }
 
         // Real-Time Clock
@@ -1011,21 +1090,27 @@
                 `;
             });
 
-            // 3-Second Suspense / Result Message Box
-            let suspenseDisplay = 'none';
-            let suspenseStyle = '';
-            let suspenseHTML = '';
+            // Fixed-height slot prevents Next button from shifting vertically
+            let suspenseContentHTML = '<div class="suspense-placeholder"></div>';
             if (state.status === 'pending') {
-                suspenseDisplay = 'block';
-                suspenseHTML = `⏳ उत्तर की जाँच हो रही है... <strong>${state.countdown}</strong> सेकंड रुकें!`;
+                suspenseContentHTML = `
+                    <div class="suspense-box">
+                        ⏳ उत्तर की जाँच हो रही है... <strong>${state.countdown}</strong> सेकंड रुकें!
+                    </div>
+                `;
             } else if (state.status === 'revealed') {
-                suspenseDisplay = 'block';
                 if (state.selected === item.ans) {
-                    suspenseStyle = 'background:#e8f5e9; border-color:#2e7d32; color:#1b5e20;';
-                    suspenseHTML = `🎉 शाबाश! आपका उत्तर (${labels[state.selected]}) बिल्कुल सही है!`;
+                    suspenseContentHTML = `
+                        <div class="suspense-box" style="background:#e8f5e9; border-color:#2e7d32; color:#1b5e20;">
+                            🎉 शाबाश! आपका उत्तर (${labels[state.selected]}) बिल्कुल सही है!
+                        </div>
+                    `;
                 } else {
-                    suspenseStyle = 'background:#ffebee; border-color:#c62828; color:#b71c1c;';
-                    suspenseHTML = `❌ गलत! आपने (${labels[state.selected]}) चुना। सही उत्तर <strong>(${labels[item.ans]}) ${item.options[item.ans]}</strong> है।`;
+                    suspenseContentHTML = `
+                        <div class="suspense-box" style="background:#ffebee; border-color:#c62828; color:#b71c1c;">
+                            ❌ गलत! आपने (${labels[state.selected]}) चुना। सही उत्तर <strong>(${labels[item.ans]}) ${item.options[item.ans]}</strong> है।
+                        </div>
+                    `;
                 }
             }
 
@@ -1035,9 +1120,8 @@
             const nextOrSubmitBtn = isLast
                 ? `<button class="nav-btn btn-submit" onclick="finishTest()">🏁 सबमिट करें (Submit)</button>`
                 : `<button class="nav-btn btn-next" onclick="nextQuestion()">अगला (Next) ➡️</button>`;
-
             const reviewBtnClass = state.markedReview ? 'btn-review marked' : 'btn-review';
-            const reviewBtnLabel = state.markedReview ? '🚩 Marked' : '🚩 Review';
+            const reviewBtnLabel = state.markedReview ? '🇮🇳 Marked' : '🇮🇳 Review';
 
             box.innerHTML = `
                 <div>
@@ -1055,8 +1139,8 @@
                     <div class="options-grid">
                         ${optionsHTML}
                     </div>
-                    <div class="suspense-box" style="display:${suspenseDisplay}; ${suspenseStyle}">
-                        ${suspenseHTML}
+                    <div class="suspense-slot">
+                        ${suspenseContentHTML}
                     </div>
                 </div>
                 <div class="nav-controls">
@@ -1087,7 +1171,6 @@
             if (isTestFinished) return;
             const startScreen = document.getElementById('start-screen');
             if (startScreen && startScreen.style.display !== 'none') return;
-
             const key = e.key.toUpperCase();
             const optMap = { A: 0, B: 1, C: 2, D: 3 };
             if (key in optMap) {
@@ -1132,7 +1215,6 @@
             clearInterval(mainTimerInterval);
             const timerDisplay = document.getElementById('main-timer');
             const timerBox = document.getElementById('main-timer-box');
-
             mainTimerInterval = setInterval(() => {
                 if (isTestFinished) {
                     clearInterval(mainTimerInterval);
@@ -1142,12 +1224,10 @@
                 let mins = Math.floor(totalTime / 60);
                 let secs = totalTime % 60;
                 timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-
                 if (totalTime <= 10 && totalTime > 0) {
                     timerBox.classList.add('timer-danger');
                     playTickSound();
                 }
-
                 if (totalTime <= 0) {
                     clearInterval(mainTimerInterval);
                     timerDisplay.textContent = "00:00";
@@ -1160,13 +1240,11 @@
         function selectOption(qIdx, selectedIdx) {
             const state = userStates[qIdx];
             if (state.status !== 'unanswered' || isTestFinished) return;
-
             state.status = 'pending';
             state.selected = selectedIdx;
             state.countdown = 3;
             playSuspenseTick();
             if (currentIndex === qIdx) renderCurrentQuestion();
-
             const subTimer = setInterval(() => {
                 if (isTestFinished) {
                     clearInterval(subTimer);
@@ -1212,7 +1290,6 @@
             const keyBtn = document.getElementById('tab-btn-key');
             const scorePanel = document.getElementById('score-panel');
             const keyPanel = document.getElementById('answer-key-panel');
-
             if (viewName === 'score') {
                 scoreBtn.classList.add('active');
                 keyBtn.classList.remove('active');
@@ -1232,14 +1309,12 @@
             const listEl = document.getElementById('answer-key-list');
             listEl.innerHTML = '';
             let shownCount = 0;
-
             quizData.forEach((item, idx) => {
                 const st = userStates[idx];
                 let category = 'skipped';
                 if (st.status !== 'unanswered' && st.selected !== null) {
                     category = (st.selected === item.ans) ? 'correct' : 'wrong';
                 }
-
                 const isWeak = (category === 'wrong' || category === 'skipped');
                 if (filterType === 'weak') {
                     if (!isWeak) return;
@@ -1247,11 +1322,9 @@
                     return;
                 }
                 shownCount++;
-
                 let cardClass = 'ak-item ';
                 let badgeHTML = '';
                 let userAnsHTML = '';
-
                 if (category === 'correct') {
                     cardClass += 'ak-correct';
                     badgeHTML = `<span class="ak-badge badge-correct">✅ सही (Correct)</span>`;
@@ -1271,7 +1344,6 @@
                         <div style="color:#2e7d32;"><strong>सही उत्तर:</strong> (${labels[item.ans]}) ${item.options[item.ans]}</div>
                     `;
                 }
-
                 listEl.innerHTML += `
                     <div class="${cardClass}">
                         <div class="ak-q-top">
@@ -1285,7 +1357,6 @@
                     </div>
                 `;
             });
-
             if (shownCount === 0) {
                 listEl.innerHTML = `<div style="text-align:center; padding:24px; color:#666; font-weight:600;">इस श्रेणी में कोई प्रश्न नहीं है।</div>`;
             }
@@ -1306,6 +1377,10 @@
             activeSubTimers.forEach(t => clearInterval(t));
             activeSubTimers = [];
 
+            if (timeUp) {
+                playTimeUpSound();
+            }
+
             let attempted = 0, correct = 0, wrong = 0;
             userStates.forEach((st, idx) => {
                 if (st.status !== 'unanswered' && st.selected !== null) {
@@ -1325,12 +1400,11 @@
             document.getElementById('final-score').textContent = `${correct}/${quizData.length}`;
             document.getElementById('final-percentage').textContent = pctDisplay;
             document.getElementById('final-accuracy').textContent = accDisplay;
-            
+
             document.getElementById('res-total').textContent = quizData.length;
             document.getElementById('res-correct').textContent = correct;
             document.getElementById('res-wrong').textContent = wrong;
             document.getElementById('res-skipped').textContent = skipped;
-
             document.getElementById('tab-all-count').textContent = quizData.length;
             document.getElementById('tab-correct-count').textContent = correct;
             document.getElementById('tab-wrong-count').textContent = wrong;
@@ -1343,14 +1417,12 @@
             if (correct >= 18) remark = "🌟 शानदार! 20 में से बहुत बेहतरीन स्कोर है।";
             else if (correct >= 13) remark = "👍 बहुत बढ़िया! थोड़ा और अभ्यास करें।";
             else remark = "📚 Weak Words टैब से छूटे या गलत शब्दों का रोज़ अभ्यास करें।";
-
             document.getElementById('result-remark').textContent = remark;
 
             const tabs = document.querySelectorAll('#ak-filter-tabs .filter-btn');
             tabs.forEach(b => b.className = 'filter-btn');
             tabs[0].classList.add('active-all');
             renderAnswerKey('all');
-
             switchResultView('score');
             document.getElementById('result-modal').style.display = 'flex';
         }
