@@ -133,7 +133,7 @@
             color: var(--dark);
             padding: 25px;
             border-radius: 16px;
-            max-width: 480px;
+            max-width: 500px;
             width: 100%;
             text-align: center;
             box-shadow: 0 10px 30px rgba(0,0,0,0.4);
@@ -155,11 +155,21 @@
             margin-bottom: 10px;
             font-size: 1.4rem;
         }
+        .best-record-banner {
+            background: #fff8e1;
+            border: 1px solid #ffd54f;
+            color: #e65100;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin: 10px 0;
+        }
         .start-card ul {
             text-align: left;
-            margin: 15px 0 22px 20px;
-            line-height: 1.7;
-            font-size: 0.95rem;
+            margin: 14px 0 20px 20px;
+            line-height: 1.65;
+            font-size: 0.93rem;
         }
         .btn-start {
             background: linear-gradient(135deg, #ff6f00, #ff8f00);
@@ -186,6 +196,8 @@
         .stats-bar {
             display: flex;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
             background: white;
             padding: 10px 15px;
             border-radius: 10px;
@@ -215,11 +227,14 @@
             font-weight: bold;
             font-size: 0.85rem;
             cursor: pointer;
+            position: relative;
         }
         .palette-btn.active { border: 2px solid #000; transform: scale(1.1); }
         .palette-btn.p-correct { background: #2e7d32; color: white; border-color: #2e7d32; }
         .palette-btn.p-wrong { background: #c62828; color: white; border-color: #c62828; }
         .palette-btn.p-pending { background: #ffb300; color: black; border-color: #ff8f00; }
+        .palette-btn.p-review { outline: 2px solid #7b1fa2; box-shadow: 0 0 0 2px #e1bee7; }
+
         /* Single Question Card */
         .question-card {
             background: white;
@@ -236,9 +251,16 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
             border-bottom: 1px solid #eee;
             padding-bottom: 10px;
             margin-bottom: 15px;
+        }
+        .q-header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
         .q-number-tag {
             background: var(--primary);
@@ -256,11 +278,47 @@
             background: #e8eaf6;
             color: var(--primary);
         }
+        .btn-review {
+            font-size: 0.82rem;
+            padding: 5px 10px;
+            border-radius: 12px;
+            border: 1.5px solid #7b1fa2;
+            background: #f3e5f5;
+            color: #4a148c;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-review.marked {
+            background: #7b1fa2;
+            color: white;
+        }
+        .q-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
         .q-title {
-            font-size: 1.5rem;
+            font-size: 1.45rem;
             font-weight: 700;
             color: #111;
-            margin-bottom: 18px;
+        }
+        .btn-speak {
+            background: #e8eaf6;
+            color: var(--primary);
+            border: 2px solid var(--secondary);
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .btn-speak:hover {
+            background: var(--primary);
+            color: white;
         }
         .options-grid {
             display: grid;
@@ -348,8 +406,8 @@
             border-top: 1px solid #eee;
         }
         .nav-btn {
-            padding: 12px 22px;
-            font-size: 1.05rem;
+            padding: 12px 20px;
+            font-size: 1rem;
             font-weight: bold;
             border: none;
             border-radius: 10px;
@@ -462,12 +520,12 @@
             flex-wrap: wrap;
             justify-content: center;
             align-items: center;
-            gap: 20px;
+            gap: 18px;
             margin: 16px 0;
         }
         .score-circle {
-            width: 118px;
-            height: 118px;
+            width: 112px;
+            height: 112px;
             border-radius: 50%;
             background: linear-gradient(135deg, #1a237e, #3949ab);
             color: white;
@@ -475,7 +533,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            font-size: 1.7rem;
+            font-size: 1.6rem;
             font-weight: bold;
             border: 5px solid #ffeb3b;
         }
@@ -483,7 +541,11 @@
             background: linear-gradient(135deg, #00695c, #00897b);
             border-color: #a7ffeb;
         }
-        .score-circle span { font-size: 0.8rem; font-weight: normal; margin-top: 2px; }
+        .score-circle.accuracy-circle {
+            background: linear-gradient(135deg, #4a148c, #7b1fa2);
+            border-color: #ea80fc;
+        }
+        .score-circle span { font-size: 0.76rem; font-weight: normal; margin-top: 2px; }
         .result-details {
             display: flex;
             justify-content: space-around;
@@ -492,9 +554,19 @@
             background: #f5f7fa;
             padding: 12px;
             border-radius: 10px;
-            margin: 14px 0 18px;
+            margin: 14px 0;
             font-weight: bold;
-            font-size: 1rem;
+            font-size: 0.98rem;
+        }
+        .best-score-box {
+            background: #e8f5e9;
+            border: 1.5px solid #81c784;
+            color: #1b5e20;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-bottom: 16px;
         }
 
         /* Tab 2: Full-Screen Answer Key */
@@ -526,7 +598,7 @@
             border: 2px solid #cfd8dc;
             background: #ffffff;
             font-weight: 700;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             cursor: pointer;
             transition: 0.2s;
         }
@@ -534,6 +606,7 @@
         .filter-btn.active-correct { background: #2e7d32; color: white; border-color: #2e7d32; }
         .filter-btn.active-wrong { background: #c62828; color: white; border-color: #c62828; }
         .filter-btn.active-skipped { background: #ef6c00; color: white; border-color: #ef6c00; }
+        .filter-btn.active-weak { background: #4a148c; color: white; border-color: #4a148c; }
 
         .ak-list {
             display: flex;
@@ -577,6 +650,22 @@
             line-height: 1.5;
             color: #333;
         }
+        .ak-actions-row {
+            margin-top: 8px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .btn-mini-speak {
+            background: #ffffff;
+            border: 1px solid #90a4ae;
+            color: #1a237e;
+            border-radius: 14px;
+            padding: 3px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
@@ -586,11 +675,12 @@
             <div class="start-coaching-badge">🏫 NKS Coaching Center</div>
             <h2>📘 English Vocabulary Test (20 Words)</h2>
             <p><strong>कुल प्रश्न:</strong> 20 | <strong>कुल समय:</strong> 2 मिनट</p>
+            <div id="start-best-record" class="best-record-banner" style="display: none;"></div>
             <ul>
-                <li>इस टेस्ट में सभी <strong>20 महत्वपूर्ण शब्दों</strong> के प्रश्न शामिल हैं।</li>
-                <li>ऑप्शन चुनते ही <strong>3 सेकंड का सस्पेंस काउंटडाउन</strong> चलेगा, फिर सही/गलत पता चलेगा।</li>
-                <li><strong>आखिरी 10 सेकंड</strong> बचते ही ऊपर टाइमर लाल होकर ब्लिंक करेगा और बीप की आवाज़ आएगी।</li>
-                <li>सबमिट करने के बाद <strong>Score Card</strong> और पूरी <strong>Answer Key</strong> के अलग-अलग टैब मिलेंगे।</li>
+                <li>इस टेस्ट में सभी <strong>20 महत्वपूर्ण शब्दों</strong> के प्रश्न शामिल हैं (हर बार <strong>Random</strong> क्रम में)।</li>
+                <li>ऑप्शन चुनते ही <strong>3 सेकंड का सस्पेंस काउंटडाउन</strong> चलेगा; <strong>आखिरी 10 सेकंड</strong> में ब्लिंक और बीप आएगी।</li>
+                <li><strong>🔊 उच्चारण</strong> बटन से शब्द सुन सकते हैं, और <strong>🚩 Review</strong> से किसी प्रश्न को चिह्नित कर सकते हैं।</li>
+                <li>Keyboard शॉर्टकट: <strong>A/B/C/D</strong> से उत्तर चुनें, <strong>← / →</strong> से प्रश्न बदलें।</li>
             </ul>
             <button class="btn-start" onclick="startTest()">🚀 टेस्ट शुरू करें (Start Test)</button>
         </div>
@@ -648,7 +738,7 @@
         </div>
 
         <div class="result-page-body">
-            <!-- Tab 1: Score & Percentage -->
+            <!-- Tab 1: Score Card -->
             <div id="score-panel" class="score-panel">
                 <div class="start-coaching-badge" style="font-size: 0.95rem;">🏫 NKS Coaching Center</div>
                 <h2 id="result-heading" style="color: var(--primary); margin-top: 6px;">🎉 टेस्ट पूरा हुआ!</h2>
@@ -662,6 +752,10 @@
                         <div id="final-percentage">0%</div>
                         <span>प्रतिशत (%)</span>
                     </div>
+                    <div class="score-circle accuracy-circle">
+                        <div id="final-accuracy">0%</div>
+                        <span>सटीकता (Accuracy)</span>
+                    </div>
                 </div>
 
                 <div class="result-details">
@@ -671,8 +765,9 @@
                     <span style="color: var(--warning);">⏭️ छोड़े: <span id="res-skipped">0</span></span>
                 </div>
 
+                <div id="result-best-record" class="best-score-box"></div>
                 <p id="result-remark" style="margin-bottom: 18px; font-weight: 700; color: #1a237e;"></p>
-                <button class="btn-start" onclick="switchResultView('key')">📑 पूरी Answer Key देखें ➡️</button>
+                <button class="btn-start" onclick="restartTestRandomly()">🔄 फिर से टेस्ट दें (Random)</button>
             </div>
 
             <!-- Tab 2: Full-Screen Answer Key -->
@@ -683,6 +778,7 @@
                     <button class="filter-btn" onclick="filterAnswerKey('correct', this)">✅ सही (<span id="tab-correct-count">0</span>)</button>
                     <button class="filter-btn" onclick="filterAnswerKey('wrong', this)">❌ गलत (<span id="tab-wrong-count">0</span>)</button>
                     <button class="filter-btn" onclick="filterAnswerKey('skipped', this)">⏭️ छोड़े (<span id="tab-skipped-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('weak', this)">⚠️ Weak Words (<span id="tab-weak-count">0</span>)</button>
                 </div>
                 <div class="ak-list" id="answer-key-list"></div>
             </div>
@@ -691,29 +787,30 @@
 
     <script>
         const baseQuizData = [
-            { q: "'Margie' (मार्जी) का सही अर्थ क्या है?", options: ["एक लड़की का नाम", "एक लड़के का नाम", "एक शहर का नाम", "एक किताब का नाम"], ans: 0 },
-            { q: "'Even' (ईवन) का सही हिंदी अर्थ क्या है?", options: ["हमेशा", "यहाँ तक कि", "कभी नहीं", "अचानक"], ans: 1 },
-            { q: "'Write' (राइट) का सही अर्थ क्या है?", options: ["पढ़ना", "बोलना", "लिखना", "सुनना"], ans: 2 },
-            { q: "'About' (अबाउट) का सही हिंदी अर्थ क्या है?", options: ["के बाहर", "के अंदर", "के ऊपर", "के बारे में"], ans: 3 },
-            { q: "'That' (दैट) का सही अर्थ क्या है?", options: ["वह / उस बात को", "यह / इस बात को", "कब / किस समय", "कहाँ / किस जगह"], ans: 0 },
-            { q: "'Night' (नाइट) का सही हिंदी अर्थ क्या है?", options: ["दिन", "रात", "सुबह", "शाम"], ans: 1 },
-            { q: "'Diary' (डायरी) का सही अर्थ क्या है?", options: ["समाचार पत्र", "कहानी की किताब", "निजी डायरी", "शब्दकोश"], ans: 2 },
-            { q: "'Page' (पेज) का सही हिंदी अर्थ क्या है?", options: ["कवर", "कलम", "अक्षर", "पृष्ठ"], ans: 3 },
-            { q: "'Headed' (हेडिड) का सही अर्थ क्या है?", options: ["शीर्षक वाला", "नीचे लिखा हुआ", "मिटाया हुआ", "फटा हुआ"], ans: 0 },
-            { q: "'Today' (टुडे) का सही हिंदी अर्थ क्या है?", options: ["कल (बीता हुआ)", "आज", "परसों", "आने वाला कल"], ans: 1 },
-            { q: "'Found' (फाउंड) का सही अर्थ क्या है?", options: ["खो दिया", "भूल गया", "पाया / मिला", "भेज दिया"], ans: 2 },
-            { q: "'Real' (रियल) का सही हिंदी अर्थ क्या है?", options: ["नकली", "सपना", "जादुई", "असली"], ans: 3 },
-            { q: "'Book' (बुक) का सही अर्थ क्या है?", options: ["किताब", "बस्ता", "कागज़", "मेज़"], ans: 0 },
-            { q: "'Very' (वेरी) का सही हिंदी अर्थ क्या है?", options: ["थोड़ा", "बहुत", "कम", "बिल्कुल नहीं"], ans: 1 },
-            { q: "'Old' (ओल्ड) का सही अर्थ क्या है?", options: ["नया", "ताज़ा", "पुरानी", "सुंदर"], ans: 2 },
-            { q: "'Grandfather' (ग्रैंडफादर) का सही हिंदी अर्थ क्या है?", options: ["पिताजी", "चाचा / मामा", "बड़ा भाई", "दादा / नाना"], ans: 3 },
-            { q: "'Once' (वन्स) का सही अर्थ क्या है?", options: ["एक बार", "बार-बार", "दो बार", "अंतिम बार"], ans: 0 },
-            { q: "'Said' (सेड) का सही हिंदी अर्थ क्या है?", options: ["सुना", "कहा", "देखा", "पूछा"], ans: 1 },
-            { q: "'Little' (लिटल) का सही अर्थ क्या है?", options: ["बड़ा", "मोटा", "छोटा", "लंबा"], ans: 2 },
-            { q: "'Boy' (बॉय) का सही हिंदी अर्थ क्या है?", options: ["लड़की", "आदमी", "औरत", "लड़का"], ans: 3 }
+            { word: "Margie", q: "'Margie' (मार्जी) का सही अर्थ क्या है?", options: ["एक लड़की का नाम", "एक लड़के का नाम", "एक शहर का नाम", "एक किताब का नाम"], ans: 0 },
+            { word: "Even", q: "'Even' (ईवन) का सही हिंदी अर्थ क्या है?", options: ["हमेशा", "यहाँ तक कि", "कभी नहीं", "अचानक"], ans: 1 },
+            { word: "Write", q: "'Write' (राइट) का सही अर्थ क्या है?", options: ["पढ़ना", "बोलना", "लिखना", "सुनना"], ans: 2 },
+            { word: "About", q: "'About' (अबाउट) का सही हिंदी अर्थ क्या है?", options: ["के बाहर", "के अंदर", "के ऊपर", "के बारे में"], ans: 3 },
+            { word: "That", q: "'That' (दैट) का सही अर्थ क्या है?", options: ["वह / उस बात को", "यह / इस बात को", "कब / किस समय", "कहाँ / किस जगह"], ans: 0 },
+            { word: "Night", q: "'Night' (नाइट) का सही हिंदी अर्थ क्या है?", options: ["दिन", "रात", "सुबह", "शाम"], ans: 1 },
+            { word: "Diary", q: "'Diary' (डायरी) का सही अर्थ क्या है?", options: ["समाचार पत्र", "कहानी की किताब", "निजी डायरी", "शब्दकोश"], ans: 2 },
+            { word: "Page", q: "'Page' (पेज) का सही हिंदी अर्थ क्या है?", options: ["कवर", "कलम", "अक्षर", "पृष्ठ"], ans: 3 },
+            { word: "Headed", q: "'Headed' (हेडिड) का सही अर्थ क्या है?", options: ["शीर्षक वाला", "नीचे लिखा हुआ", "मिटाया हुआ", "फटा हुआ"], ans: 0 },
+            { word: "Today", q: "'Today' (टुडे) का सही हिंदी अर्थ क्या है?", options: ["कल (बीता हुआ)", "आज", "परसों", "आने वाला कल"], ans: 1 },
+            { word: "Found", q: "'Found' (फाउंड) का सही अर्थ क्या है?", options: ["खो दिया", "भूल गया", "पाया / मिला", "भेज दिया"], ans: 2 },
+            { word: "Real", q: "'Real' (रियल) का सही हिंदी अर्थ क्या है?", options: ["नकली", "सपना", "जादुई", "असली"], ans: 3 },
+            { word: "Book", q: "'Book' (बुक) का सही अर्थ क्या है?", options: ["किताब", "बस्ता", "कागज़", "मेज़"], ans: 0 },
+            { word: "Very", q: "'Very' (वेरी) का सही हिंदी अर्थ क्या है?", options: ["थोड़ा", "बहुत", "कम", "बिल्कुल नहीं"], ans: 1 },
+            { word: "Old", q: "'Old' (ओल्ड) का सही अर्थ क्या है?", options: ["नया", "ताज़ा", "पुरानी", "सुंदर"], ans: 2 },
+            { word: "Grandfather", q: "'Grandfather' (ग्रैंडफादर) का सही हिंदी अर्थ क्या है?", options: ["पिताजी", "चाचा / मामा", "बड़ा भाई", "दादा / नाना"], ans: 3 },
+            { word: "Once", q: "'Once' (वन्स) का सही अर्थ क्या है?", options: ["एक बार", "बार-बार", "दो बार", "अंतिम बार"], ans: 0 },
+            { word: "Said", q: "'Said' (सेड) का सही हिंदी अर्थ क्या है?", options: ["सुना", "कहा", "देखा", "पूछा"], ans: 1 },
+            { word: "Little", q: "'Little' (लिटल) का सही अर्थ क्या है?", options: ["बड़ा", "मोटा", "छोटा", "लंबा"], ans: 2 },
+            { word: "Boy", q: "'Boy' (बॉय) का सही हिंदी अर्थ क्या है?", options: ["लड़की", "आदमी", "औरत", "लड़का"], ans: 3 }
         ];
 
         const labels = ["A", "B", "C", "D"];
+        const BEST_SCORE_KEY = "nks_vocab_20_best_v1";
         let quizData = [];
         let userStates = [];
         let currentIndex = 0;
@@ -721,6 +818,52 @@
         let mainTimerInterval;
         let activeSubTimers = [];
         let isTestFinished = false;
+
+        // Speak English Word via Web Speech API
+        function speakWord(wordText) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(wordText);
+                utter.lang = 'en-US';
+                utter.rate = 0.92;
+                window.speechSynthesis.speak(utter);
+            }
+        }
+
+        // Load & Display Best Score from localStorage
+        function getBestScoreData() {
+            try {
+                return JSON.parse(localStorage.getItem(BEST_SCORE_KEY)) || null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function saveAndDisplayBestScore(score, total, pct) {
+            const prev = getBestScoreData();
+            let best = prev;
+            let isNewRecord = false;
+
+            if (!prev || score > prev.score) {
+                best = { score, total, pct, date: new Date().toLocaleDateString('hi-IN') };
+                localStorage.setItem(BEST_SCORE_KEY, JSON.stringify(best));
+                isNewRecord = true;
+            }
+
+            const startBanner = document.getElementById('start-best-record');
+            const resBanner = document.getElementById('result-best-record');
+            const text = `🏆 सर्वश्रेष्ठ स्कोर: ${best.score}/${best.total} (${best.pct}%)`;
+
+            if (startBanner) {
+                startBanner.textContent = text;
+                startBanner.style.display = 'block';
+            }
+            if (resBanner) {
+                resBanner.textContent = isNewRecord
+                    ? `🎉 नया रिकॉर्ड! ${text}`
+                    : text;
+            }
+        }
 
         // Function to shuffle questions & options randomly
         function prepareRandomizedQuiz() {
@@ -732,6 +875,7 @@
                     [shuffledOpts[i], shuffledOpts[j]] = [shuffledOpts[j], shuffledOpts[i]];
                 }
                 return {
+                    word: item.word,
                     q: item.q,
                     options: shuffledOpts,
                     ans: shuffledOpts.indexOf(correctText)
@@ -747,7 +891,8 @@
             userStates = quizData.map(() => ({
                 status: 'unanswered',
                 selected: null,
-                countdown: 3
+                countdown: 3,
+                markedReview: false
             }));
         }
 
@@ -795,6 +940,11 @@
         setInterval(updateRealTimeClock, 1000);
         updateRealTimeClock();
 
+        function toggleReviewMark(idx) {
+            userStates[idx].markedReview = !userStates[idx].markedReview;
+            renderCurrentQuestion();
+        }
+
         function renderPalette() {
             const p = document.getElementById('question-palette');
             p.innerHTML = '';
@@ -806,6 +956,7 @@
                 else if (st.status === 'revealed') {
                     cls += (st.selected === quizData[idx].ans) ? ' p-correct' : ' p-wrong';
                 }
+                if (st.markedReview) cls += ' p-review';
                 p.innerHTML += `<button class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
             });
         }
@@ -885,13 +1036,22 @@
                 ? `<button class="nav-btn btn-submit" onclick="finishTest()">🏁 सबमिट करें (Submit)</button>`
                 : `<button class="nav-btn btn-next" onclick="nextQuestion()">अगला (Next) ➡️</button>`;
 
+            const reviewBtnClass = state.markedReview ? 'btn-review marked' : 'btn-review';
+            const reviewBtnLabel = state.markedReview ? '🚩 Marked' : '🚩 Review';
+
             box.innerHTML = `
                 <div>
                     <div class="q-header">
                         <span class="q-number-tag">प्रश्न ${currentIndex + 1} / ${quizData.length}</span>
-                        <span class="q-status" style="${statusStyle}">${statusText}</span>
+                        <div class="q-header-right">
+                            <button type="button" class="${reviewBtnClass}" onclick="toggleReviewMark(${currentIndex})">${reviewBtnLabel}</button>
+                            <span class="q-status" style="${statusStyle}">${statusText}</span>
+                        </div>
                     </div>
-                    <div class="q-title">${item.q}</div>
+                    <div class="q-title-row">
+                        <div class="q-title">${item.q}</div>
+                        <button type="button" class="btn-speak" onclick="speakWord('${item.word}')">🔊 बोलें</button>
+                    </div>
                     <div class="options-grid">
                         ${optionsHTML}
                     </div>
@@ -922,6 +1082,26 @@
             }
         }
 
+        // Keyboard Shortcuts (A-D to answer, Left/Right to navigate)
+        document.addEventListener('keydown', (e) => {
+            if (isTestFinished) return;
+            const startScreen = document.getElementById('start-screen');
+            if (startScreen && startScreen.style.display !== 'none') return;
+
+            const key = e.key.toUpperCase();
+            const optMap = { A: 0, B: 1, C: 2, D: 3 };
+            if (key in optMap) {
+                const st = userStates[currentIndex];
+                if (st && st.status === 'unanswered') {
+                    selectOption(currentIndex, optMap[key]);
+                }
+            } else if (e.key === 'ArrowRight') {
+                nextQuestion();
+            } else if (e.key === 'ArrowLeft') {
+                prevQuestion();
+            }
+        });
+
         // Start Test
         function startTest() {
             initAudio();
@@ -942,6 +1122,7 @@
             clearInterval(mainTimerInterval);
             activeSubTimers.forEach(t => clearInterval(t));
             activeSubTimers = [];
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
             document.getElementById('result-modal').style.display = 'none';
             startTest();
         }
@@ -1046,7 +1227,7 @@
             document.getElementById('result-modal').scrollTop = 0;
         }
 
-        // Render Answer Key with Filter Support
+        // Render Answer Key with Filter Support (All, Correct, Wrong, Skipped, Weak)
         function renderAnswerKey(filterType = 'all') {
             const listEl = document.getElementById('answer-key-list');
             listEl.innerHTML = '';
@@ -1059,7 +1240,12 @@
                     category = (st.selected === item.ans) ? 'correct' : 'wrong';
                 }
 
-                if (filterType !== 'all' && filterType !== category) return;
+                const isWeak = (category === 'wrong' || category === 'skipped');
+                if (filterType === 'weak') {
+                    if (!isWeak) return;
+                } else if (filterType !== 'all' && filterType !== category) {
+                    return;
+                }
                 shownCount++;
 
                 let cardClass = 'ak-item ';
@@ -1093,6 +1279,9 @@
                             ${badgeHTML}
                         </div>
                         <div class="ak-ans-row">${userAnsHTML}</div>
+                        <div class="ak-actions-row">
+                            <button type="button" class="btn-mini-speak" onclick="speakWord('${item.word}')">🔊 ${item.word}</button>
+                        </div>
                     </div>
                 `;
             });
@@ -1126,11 +1315,16 @@
                 }
             });
             const skipped = quizData.length - attempted;
-            const percentage = ((correct / quizData.length) * 100).toFixed(1).replace(/\.0$/, '');
+            const weakCount = wrong + skipped;
+            const percentage = Number(((correct / quizData.length) * 100).toFixed(1));
+            const pctDisplay = `${percentage}`.replace(/\.0$/, '') + '%';
+            const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
+            const accDisplay = `${accuracy}`.replace(/\.0$/, '') + '%';
 
             document.getElementById('result-heading').textContent = timeUp ? "⏰ समय समाप्त! (Time's Up!)" : "🎉 टेस्ट पूरा हुआ!";
             document.getElementById('final-score').textContent = `${correct}/${quizData.length}`;
-            document.getElementById('final-percentage').textContent = `${percentage}%`;
+            document.getElementById('final-percentage').textContent = pctDisplay;
+            document.getElementById('final-accuracy').textContent = accDisplay;
             
             document.getElementById('res-total').textContent = quizData.length;
             document.getElementById('res-correct').textContent = correct;
@@ -1141,11 +1335,14 @@
             document.getElementById('tab-correct-count').textContent = correct;
             document.getElementById('tab-wrong-count').textContent = wrong;
             document.getElementById('tab-skipped-count').textContent = skipped;
+            document.getElementById('tab-weak-count').textContent = weakCount;
+
+            saveAndDisplayBestScore(correct, quizData.length, pctDisplay.replace('%', ''));
 
             let remark = "";
             if (correct >= 18) remark = "🌟 शानदार! 20 में से बहुत बेहतरीन स्कोर है।";
             else if (correct >= 13) remark = "👍 बहुत बढ़िया! थोड़ा और अभ्यास करें।";
-            else remark = "📚 सभी 20 शब्दों के हिंदी अर्थ का रोज़ अभ्यास करें।";
+            else remark = "📚 Weak Words टैब से छूटे या गलत शब्दों का रोज़ अभ्यास करें।";
 
             document.getElementById('result-remark').textContent = remark;
 
@@ -1157,6 +1354,18 @@
             switchResultView('score');
             document.getElementById('result-modal').style.display = 'flex';
         }
+
+        // Show saved best score on start screen if available
+        (function initStartBanner() {
+            const best = getBestScoreData();
+            if (best) {
+                const el = document.getElementById('start-best-record');
+                if (el) {
+                    el.textContent = `🏆 पिछला सर्वश्रेष्ठ स्कोर: ${best.score}/${best.total} (${best.pct}%)`;
+                    el.style.display = 'block';
+                }
+            }
+        })();
     </script>
 </body>
 </html>
