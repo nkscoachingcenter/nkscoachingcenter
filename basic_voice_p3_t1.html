@@ -76,7 +76,7 @@
 
             color: white;
 
-            padding: 10px 16px;
+            padding: 9px 14px;
 
             box-shadow: 0 5px 18px rgba(0, 0, 0, 0.35);
 
@@ -88,7 +88,7 @@
 
             align-items: center;
 
-            gap: 10px;
+            gap: 8px;
 
             overflow: hidden;
 
@@ -136,9 +136,21 @@
 
         }
 
+        .header-left-group {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 5px;
+
+            flex-shrink: 0;
+
+        }
+
         .header-left {
 
-            font-size: 0.8rem;
+            font-size: 0.76rem;
 
             background: rgba(255, 255, 255, 0.14);
 
@@ -146,17 +158,53 @@
 
             border: 1px solid rgba(255, 255, 255, 0.25);
 
-            padding: 6px 10px;
+            padding: 4px 9px;
 
-            border-radius: 10px;
+            border-radius: 8px;
 
             font-weight: 700;
 
-            line-height: 1.35;
-
-            flex-shrink: 0;
+            line-height: 1.3;
 
             box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+
+        }
+
+        /* Top Click-Sound Toggle Button */
+
+        .btn-sfx-toggle {
+
+            background: #2e7d32;
+
+            color: #ffffff;
+
+            border: 1.5px solid #a5d6a7;
+
+            border-radius: 8px;
+
+            padding: 4px 8px;
+
+            font-size: 0.74rem;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+
+            white-space: nowrap;
+
+        }
+
+        .btn-sfx-toggle.muted {
+
+            background: #c62828;
+
+            border-color: #ef9a9a;
+
+            color: #ffebee;
 
         }
 
@@ -206,7 +254,7 @@
 
             padding-left: 100%;
 
-            font-size: 1.42rem;
+            font-size: 1.4rem;
 
             font-weight: 900;
 
@@ -226,13 +274,13 @@
 
         .sub-title {
 
-            font-size: 0.84rem;
+            font-size: 0.82rem;
 
             color: #e3f2fd;
 
             font-weight: 700;
 
-            margin-top: 4px;
+            margin-top: 3px;
 
             letter-spacing: 0.3px;
 
@@ -248,15 +296,15 @@
 
             background: rgba(0, 0, 0, 0.55);
 
-            padding: 4px 15px;
+            padding: 4px 14px;
 
             border-radius: 20px;
 
-            margin-top: 5px;
+            margin-top: 4px;
 
             border: 2px solid #4fc3f7;
 
-            font-size: 1.08rem;
+            font-size: 1.05rem;
 
             font-weight: bold;
 
@@ -304,9 +352,9 @@
 
         .babasaheb-frame {
 
-            width: 52px;
+            width: 50px;
 
-            height: 52px;
+            height: 50px;
 
             border-radius: 50%;
 
@@ -410,7 +458,7 @@
 
         }
 
-        /* Floating Audio Settings Panel (Speed Sidebar + Male/Female Voice) */
+        /* Advanced Indian Voice & Audio Settings Panel */
 
         .audio-control-bar {
 
@@ -420,11 +468,23 @@
 
             border-radius: 12px;
 
-            padding: 8px 12px;
+            padding: 9px 12px;
 
             margin-bottom: 10px;
 
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 8px;
+
+            font-size: 0.84rem;
+
+        }
+
+        .audio-row {
 
             display: flex;
 
@@ -434,9 +494,7 @@
 
             justify-content: space-between;
 
-            gap: 10px;
-
-            font-size: 0.85rem;
+            gap: 8px;
 
         }
 
@@ -446,7 +504,7 @@
 
             align-items: center;
 
-            gap: 8px;
+            gap: 6px;
 
             flex-wrap: wrap;
 
@@ -476,7 +534,7 @@
 
             font-weight: 700;
 
-            font-size: 0.8rem;
+            font-size: 0.78rem;
 
             padding: 4px 10px;
 
@@ -498,17 +556,39 @@
 
         }
 
+        .char-select {
+
+            background: #f5f7fa;
+
+            border: 1.5px solid #9fa8da;
+
+            border-radius: 16px;
+
+            padding: 4px 10px;
+
+            font-size: 0.78rem;
+
+            font-weight: 700;
+
+            color: #1a237e;
+
+            cursor: pointer;
+
+            outline: none;
+
+        }
+
         .speed-slider-wrap {
 
             display: flex;
 
             align-items: center;
 
-            gap: 6px;
+            gap: 5px;
 
             background: #f5f7fa;
 
-            padding: 4px 10px;
+            padding: 4px 9px;
 
             border-radius: 20px;
 
@@ -518,7 +598,7 @@
 
         .speed-slider-wrap input[type="range"] {
 
-            width: 95px;
+            width: 82px;
 
             accent-color: #1a237e;
 
@@ -532,15 +612,15 @@
 
             color: #fff;
 
-            font-size: 0.76rem;
+            font-size: 0.74rem;
 
             font-weight: 800;
 
-            padding: 2px 7px;
+            padding: 2px 6px;
 
             border-radius: 10px;
 
-            min-width: 38px;
+            min-width: 36px;
 
             text-align: center;
 
@@ -558,7 +638,7 @@
 
             border-radius: 16px;
 
-            font-size: 0.78rem;
+            font-size: 0.76rem;
 
             font-weight: 700;
 
@@ -592,7 +672,9 @@
 
             align-items: center;
 
-            padding: 15px;
+            padding: 12px;
+
+            overflow-y: auto;
 
         }
 
@@ -602,11 +684,11 @@
 
             color: var(--dark);
 
-            padding: 25px;
+            padding: 20px 22px;
 
             border-radius: 16px;
 
-            max-width: 560px;
+            max-width: 600px;
 
             width: 100%;
 
@@ -615,6 +697,8 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.4);
 
             border-top: 6px solid #ff6f00;
+
+            margin: auto;
 
         }
 
@@ -626,17 +710,17 @@
 
             color: #ffeb3b;
 
-            padding: 6px 16px;
+            padding: 5px 15px;
 
             border-radius: 20px;
 
             font-weight: 800;
 
-            font-size: 1.1rem;
+            font-size: 1.05rem;
 
             letter-spacing: 0.5px;
 
-            margin-bottom: 10px;
+            margin-bottom: 8px;
 
         }
 
@@ -644,9 +728,9 @@
 
             color: var(--primary);
 
-            margin-bottom: 10px;
+            margin-bottom: 6px;
 
-            font-size: 1.22rem;
+            font-size: 1.18rem;
 
         }
 
@@ -658,15 +742,15 @@
 
             color: #e65100;
 
-            padding: 8px 12px;
+            padding: 6px 12px;
 
             border-radius: 10px;
 
             font-weight: 700;
 
-            font-size: 0.9rem;
+            font-size: 0.88rem;
 
-            margin: 10px 0;
+            margin: 8px 0;
 
         }
 
@@ -674,11 +758,97 @@
 
             text-align: left;
 
-            margin: 14px 0 20px 20px;
+            margin: 10px 0 12px 18px;
 
-            line-height: 1.65;
+            line-height: 1.55;
 
-            font-size: 0.92rem;
+            font-size: 0.88rem;
+
+        }
+
+        /* Laptop Keyboard Shortcut Box on Start Screen */
+
+        .shortcut-guide-box {
+
+            background: #e8eaf6;
+
+            border: 1.5px solid #9fa8da;
+
+            border-radius: 12px;
+
+            padding: 10px 12px;
+
+            margin-bottom: 16px;
+
+            text-align: left;
+
+        }
+
+        .shortcut-guide-title {
+
+            font-size: 0.9rem;
+
+            font-weight: 800;
+
+            color: #1a237e;
+
+            margin-bottom: 8px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+        }
+
+        .shortcut-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+
+            gap: 6px 12px;
+
+            font-size: 0.82rem;
+
+            color: #212121;
+
+        }
+
+        .shortcut-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+        }
+
+        .kbd-key {
+
+            display: inline-block;
+
+            background: #ffffff;
+
+            border: 1.5px solid #7986cb;
+
+            border-bottom-width: 3px;
+
+            border-radius: 5px;
+
+            padding: 1px 7px;
+
+            font-family: monospace;
+
+            font-weight: 900;
+
+            font-size: 0.82rem;
+
+            color: #1a237e;
+
+            box-shadow: 0 1px 2px rgba(0,0,0,0.12);
 
         }
 
@@ -692,7 +862,7 @@
 
             padding: 12px 26px;
 
-            font-size: 1.05rem;
+            font-size: 1.04rem;
 
             font-weight: bold;
 
@@ -1288,27 +1458,35 @@
 
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 520px) {
 
             .sticky-header {
 
                 padding: 7px 8px;
 
-                gap: 6px;
+                gap: 5px;
 
             }
 
             .header-left {
 
-                font-size: 0.68rem;
+                font-size: 0.65rem;
 
-                padding: 4px 6px;
+                padding: 3px 5px;
+
+            }
+
+            .btn-sfx-toggle {
+
+                font-size: 0.66rem;
+
+                padding: 3px 6px;
 
             }
 
             .coaching-ticker-box {
 
-                max-width: 195px;
+                max-width: 185px;
 
                 padding: 2px 5px;
 
@@ -1316,21 +1494,21 @@
 
             .coaching-slide-track {
 
-                font-size: 1.05rem;
+                font-size: 1rem;
 
-                letter-spacing: 0.6px;
+                letter-spacing: 0.5px;
 
             }
 
             .sub-title {
 
-                font-size: 0.66rem;
+                font-size: 0.64rem;
 
             }
 
             .timer-container {
 
-                font-size: 0.9rem;
+                font-size: 0.88rem;
 
                 padding: 3px 9px;
 
@@ -1338,15 +1516,15 @@
 
             .babasaheb-frame {
 
-                width: 42px;
+                width: 40px;
 
-                height: 42px;
+                height: 40px;
 
             }
 
             .quote-ticker-visual {
 
-                width: 72px;
+                width: 70px;
 
             }
 
@@ -1906,7 +2084,7 @@
 
             <p><strong>विषय:</strong> Imperative Sentences (आज्ञासूचक वाक्य)</p>
 
-            <p style="margin-top: 4px;"><strong>कुल प्रश्न:</strong> 50 | <strong>कुल समय:</strong> 12 मिनट</p>
+            <p style="margin-top: 3px;"><strong>कुल प्रश्न:</strong> 50 | <strong>कुल समय:</strong> 12 मिनट</p>
 
             <div id="start-best-record" class="best-record-banner" style="display: none;"></div>
 
@@ -1914,13 +2092,45 @@
 
                 <li>इसमें <strong>Order, Request, Advice, Negative Commands, Let वाले वाक्य</strong> तथा <strong>Intransitive Verbs</strong> के 50 कठिन MCQs हैं (हर बार <strong>Random</strong> क्रम में)।</li>
 
-                <li>ऑप्शन चुनते ही <strong>3 सेकंड का सस्पेंस काउंटडाउन</strong> चलेगा; <strong>आखिरी 10 सेकंड</strong> में ब्लिंक और बीप साउंड आएगी।</li>
+                <li>ऑप्शन चुनते ही <strong>3 सेकंड का सस्पेंस काउंटडाउन</strong> चलेगा; <strong>आखिरी 10 सेकंड</strong> में ब्लिंक और बीप साउंड हमेशा बजेगी (भले ही ऊपर से क्लिक साउंड बंद हो)।</li>
 
-                <li>टेस्ट के दौरान <strong>🔊 प्रश्न सुनें</strong> से केवल प्रश्न पढ़ें, तथा सबमिट करने के बाद Answer Key में <strong>प्रश्न</strong> और <strong>सही उत्तर</strong> अलग-अलग सुनें।</li>
+                <li>टेस्ट के दौरान <strong>🔊 प्रश्न सुनें</strong> से केवल प्रश्न पढ़ें, तथा सबमिट के बाद Answer Key में <strong>प्रश्न</strong> और <strong>सही उत्तर</strong> अलग-अलग सुनें।</li>
 
-                <li>आप ऊपर दिए गए ऑडियो बार से <strong>आवाज़ की स्पीड (Speed)</strong> और <strong>👨 लड़का / 👩 लड़की की आवाज़</strong> बदल सकते हैं।</li>
+                <li>आप ऊपर से <strong>🇮🇳 Indian Boy / Indian Girl</strong>, <strong>Character</strong>, <strong>Pitch</strong> और <strong>Speed</strong> बदल सकते हैं।</li>
 
             </ul>
+
+
+
+            <!-- Laptop / Computer Keyboard Shortcut Keys Box -->
+
+            <div class="shortcut-guide-box">
+
+                <div class="shortcut-guide-title">⌨️ लैपटॉप / कंप्यूटर कीबोर्ड शॉर्टकट (Keyboard Shortcuts):</div>
+
+                <div class="shortcut-grid">
+
+                    <div class="shortcut-item"><span class="kbd-key">A</span> Option A चुनने के लिए</div>
+
+                    <div class="shortcut-item"><span class="kbd-key">B</span> Option B चुनने के लिए</div>
+
+                    <div class="shortcut-item"><span class="kbd-key">C</span> Option C चुनने के लिए</div>
+
+                    <div class="shortcut-item"><span class="kbd-key">D</span> Option D चुनने के लिए</div>
+
+                    <div class="shortcut-item"><span class="kbd-key">→</span> अगला प्रश्न (Next Question)</div>
+
+                    <div class="shortcut-item"><span class="kbd-key">←</span> पिछला प्रश्न (Previous Question)</div>
+
+                    <div class="shortcut-item"><span class="kbd-key">S</span> प्रश्न का ऑडियो सुनने के लिए</div>
+
+                    <div class="shortcut-item"><span class="kbd-key">R</span> Review मार्क लगाने/हटाने के लिए</div>
+
+                </div>
+
+            </div>
+
+
 
             <button class="btn-start" onclick="startTest()">🚀 टेस्ट शुरू करें (Start Test)</button>
 
@@ -1934,9 +2144,19 @@
 
     <header class="sticky-header">
 
-        <div class="header-left" id="real-time-clock">
+        <div class="header-left-group">
 
-            Loading...
+            <div class="header-left" id="real-time-clock">
+
+                Loading...
+
+            </div>
+
+            <button type="button" class="btn-sfx-toggle" id="btn-sfx-toggle" onclick="toggleClickSound()" title="ऑप्शन क्लिक साउंड ON/OFF करें (आखिरी 10 सेकंड की बीप हमेशा चालू रहेगी)">
+
+                🔔 Click Sound: ON
+
+            </button>
 
         </div>
 
@@ -1996,37 +2216,75 @@
 
     <div class="container">
 
-        <!-- Audio Speed Sidebar & Male/Female Voice Control -->
+        <!-- Indian Voice, Character, Pitch & Speed Sidebar Controls -->
 
         <div class="audio-control-bar">
 
-            <div class="audio-group">
+            <div class="audio-row">
 
-                <strong>🎙️ आवाज़:</strong>
+                <div class="audio-group">
 
-                <div class="voice-toggle-group">
+                    <strong>🇮🇳 आवाज़:</strong>
 
-                    <button type="button" class="voice-gender-btn active" id="btn-voice-male" onclick="setVoiceGender('male')">👨 लड़का (Male)</button>
+                    <div class="voice-toggle-group">
 
-                    <button type="button" class="voice-gender-btn" id="btn-voice-female" onclick="setVoiceGender('female')">👩 लड़की (Female)</button>
+                        <button type="button" class="voice-gender-btn active" id="btn-voice-male" onclick="setVoiceGender('male')">👦 Indian Boy</button>
+
+                        <button type="button" class="voice-gender-btn" id="btn-voice-female" onclick="setVoiceGender('female')">👧 Indian Girl</button>
+
+                    </div>
+
+                </div>
+
+                <div class="audio-group">
+
+                    <label for="voice-character-select" style="font-weight:700; font-size:0.78rem;">🎭 Character:</label>
+
+                    <select id="voice-character-select" class="char-select" onchange="setVoiceCharacter(this.value)">
+
+                        <option value="student">🎒 Indian Student (Normal)</option>
+
+                        <option value="teacher">👨‍🏫 Indian Teacher (Clear & Calm)</option>
+
+                        <option value="kid">🧒 Young Boy/Girl (Sweet)</option>
+
+                        <option value="news">🎙️ News Anchor ( Crisp )</option>
+
+                    </select>
 
                 </div>
 
             </div>
 
-            <div class="audio-group">
+            <div class="audio-row">
 
-                <div class="speed-slider-wrap">
+                <div class="audio-group">
 
-                    <span>🐢</span>
+                    <div class="speed-slider-wrap">
 
-                    <label for="audio-speed-slider" style="font-weight:700; font-size:0.8rem;">स्पीड:</label>
+                        <span>🐢</span>
 
-                    <input type="range" id="audio-speed-slider" min="0.5" max="1.6" step="0.1" value="0.9" oninput="updateAudioSpeed(this.value)">
+                        <label for="audio-speed-slider" style="font-weight:700; font-size:0.78rem;">Speed:</label>
 
-                    <span>🐇</span>
+                        <input type="range" id="audio-speed-slider" min="0.5" max="1.6" step="0.1" value="0.9" oninput="updateAudioSpeed(this.value)">
 
-                    <span class="speed-badge" id="audio-speed-val">0.9x</span>
+                        <span>🐇</span>
+
+                        <span class="speed-badge" id="audio-speed-val">0.9x</span>
+
+                    </div>
+
+                    <div class="speed-slider-wrap">
+
+                        <span>🎵</span>
+
+                        <label for="audio-pitch-slider" style="font-weight:700; font-size:0.78rem;">Pitch:</label>
+
+                        <input type="range" id="audio-pitch-slider" min="0.6" max="1.6" step="0.05" value="0.88" oninput="updateAudioPitch(this.value)">
+
+                        <span class="speed-badge" id="audio-pitch-val">0.88</span>
+
+                    </div>
 
                 </div>
 
@@ -2160,33 +2418,71 @@
 
                 <div class="audio-control-bar" style="margin-bottom: 12px;">
 
-                    <div class="audio-group">
+                    <div class="audio-row">
 
-                        <strong>🎙️ आवाज़:</strong>
+                        <div class="audio-group">
 
-                        <div class="voice-toggle-group">
+                            <strong>🇮🇳 आवाज़:</strong>
 
-                            <button type="button" class="voice-gender-btn active" id="ak-btn-voice-male" onclick="setVoiceGender('male')">👨 लड़का (Male)</button>
+                            <div class="voice-toggle-group">
 
-                            <button type="button" class="voice-gender-btn" id="ak-btn-voice-female" onclick="setVoiceGender('female')">👩 लड़की (Female)</button>
+                                <button type="button" class="voice-gender-btn active" id="ak-btn-voice-male" onclick="setVoiceGender('male')">👦 Indian Boy</button>
+
+                                <button type="button" class="voice-gender-btn" id="ak-btn-voice-female" onclick="setVoiceGender('female')">👧 Indian Girl</button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="audio-group">
+
+                            <label for="ak-voice-character-select" style="font-weight:700; font-size:0.78rem;">🎭 Character:</label>
+
+                            <select id="ak-voice-character-select" class="char-select" onchange="setVoiceCharacter(this.value)">
+
+                                <option value="student">🎒 Indian Student (Normal)</option>
+
+                                <option value="teacher">👨‍🏫 Indian Teacher (Clear & Calm)</option>
+
+                                <option value="kid">🧒 Young Boy/Girl (Sweet)</option>
+
+                                <option value="news">🎙️ News Anchor ( Crisp )</option>
+
+                            </select>
 
                         </div>
 
                     </div>
 
-                    <div class="audio-group">
+                    <div class="audio-row">
 
-                        <div class="speed-slider-wrap">
+                        <div class="audio-group">
 
-                            <span>🐢</span>
+                            <div class="speed-slider-wrap">
 
-                            <label for="ak-audio-speed-slider" style="font-weight:700; font-size:0.8rem;">स्पीड:</label>
+                                <span>🐢</span>
 
-                            <input type="range" id="ak-audio-speed-slider" min="0.5" max="1.6" step="0.1" value="0.9" oninput="updateAudioSpeed(this.value)">
+                                <label for="ak-audio-speed-slider" style="font-weight:700; font-size:0.78rem;">Speed:</label>
 
-                            <span>🐇</span>
+                                <input type="range" id="ak-audio-speed-slider" min="0.5" max="1.6" step="0.1" value="0.9" oninput="updateAudioSpeed(this.value)">
 
-                            <span class="speed-badge" id="ak-audio-speed-val">0.9x</span>
+                                <span>🐇</span>
+
+                                <span class="speed-badge" id="ak-audio-speed-val">0.9x</span>
+
+                            </div>
+
+                            <div class="speed-slider-wrap">
+
+                                <span>🎵</span>
+
+                                <label for="ak-audio-pitch-slider" style="font-weight:700; font-size:0.78rem;">Pitch:</label>
+
+                                <input type="range" id="ak-audio-pitch-slider" min="0.6" max="1.6" step="0.05" value="0.88" oninput="updateAudioPitch(this.value)">
+
+                                <span class="speed-badge" id="ak-audio-pitch-val">0.88</span>
+
+                            </div>
 
                         </div>
 
@@ -2368,11 +2664,37 @@
 
 
 
-        // Audio Settings (Speed & Male/Female Voice)
+        // Click Sound Toggle (Last 10-second timer beep is ALWAYS ON regardless of this setting)
+
+        let isClickSoundOn = true;
+
+        function toggleClickSound() {
+
+            isClickSoundOn = !isClickSoundOn;
+
+            const btn = document.getElementById('btn-sfx-toggle');
+
+            if (btn) {
+
+                btn.textContent = isClickSoundOn ? '🔔 Click Sound: ON' : '🔕 Click Sound: OFF';
+
+                btn.classList.toggle('muted', !isClickSoundOn);
+
+            }
+
+        }
+
+
+
+        // Indian Boy / Indian Girl Smart Voice Engine (Character, Pitch, Speed)
 
         let speechRate = 0.9;
 
-        let voiceGender = 'male'; // 'male' or 'female'
+        let speechPitch = 0.88;
+
+        let voiceGender = 'male'; // 'male' (Indian Boy) or 'female' (Indian Girl)
+
+        let voiceCharacter = 'student';
 
         let availableVoices = [];
 
@@ -2426,6 +2748,70 @@
 
             }
 
+            // Automatically adjust pitch to match Indian Boy vs Indian Girl + Character
+
+            applyCharacterPreset(voiceCharacter);
+
+        }
+
+
+
+        function setVoiceCharacter(charType) {
+
+            voiceCharacter = charType;
+
+            const c1 = document.getElementById('voice-character-select');
+
+            const c2 = document.getElementById('ak-voice-character-select');
+
+            if (c1) c1.value = charType;
+
+            if (c2) c2.value = charType;
+
+            applyCharacterPreset(charType);
+
+        }
+
+
+
+        function applyCharacterPreset(charType) {
+
+            let newPitch = (voiceGender === 'female') ? 1.18 : 0.88;
+
+            let newRate = 0.9;
+
+
+
+            if (charType === 'student') {
+
+                newPitch = (voiceGender === 'female') ? 1.18 : 0.90;
+
+                newRate = 0.95;
+
+            } else if (charType === 'teacher') {
+
+                newPitch = (voiceGender === 'female') ? 1.08 : 0.82;
+
+                newRate = 0.85;
+
+            } else if (charType === 'kid') {
+
+                newPitch = (voiceGender === 'female') ? 1.38 : 1.12;
+
+                newRate = 1.0;
+
+            } else if (charType === 'news') {
+
+                newPitch = (voiceGender === 'female') ? 1.12 : 0.85;
+
+                newRate = 1.05;
+
+            }
+
+            updateAudioPitch(newPitch);
+
+            updateAudioSpeed(newRate);
+
         }
 
 
@@ -2454,6 +2840,30 @@
 
 
 
+        function updateAudioPitch(val) {
+
+            speechPitch = parseFloat(val);
+
+            const p1 = document.getElementById('audio-pitch-slider');
+
+            const pv1 = document.getElementById('audio-pitch-val');
+
+            const p2 = document.getElementById('ak-audio-pitch-slider');
+
+            const pv2 = document.getElementById('ak-audio-pitch-val');
+
+            if (p1) p1.value = speechPitch;
+
+            if (pv1) pv1.textContent = speechPitch.toFixed(2);
+
+            if (p2) p2.value = speechPitch;
+
+            if (pv2) pv2.textContent = speechPitch.toFixed(2);
+
+        }
+
+
+
         function stopSpeech() {
 
             if ('speechSynthesis' in window) {
@@ -2466,35 +2876,79 @@
 
 
 
-        function getSelectedVoice() {
+        // Smart Indian Voice Matcher (Prioritizes en-IN / hi-IN Indian Boy & Indian Girl voices)
+
+        function getSelectedIndianVoice() {
 
             if (!availableVoices.length) loadVoicesList();
 
-            const enVoices = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+            if (!availableVoices.length) return null;
+
+
+
+            const indianFemaleHints = ['aditi', 'raveena', 'neerja', 'lekha', 'heera', 'kalpana', 'priya', 'swara', 'india female', 'hindi female'];
+
+            const indianMaleHints = ['rishi', 'prabhat', 'ravi', 'hemant', 'madhur', 'india male', 'hindi male'];
+
+            const generalFemaleHints = ['female', 'woman', 'zira', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'veena', 'aria', 'jenny', 'natasha', 'susan'];
+
+            const generalMaleHints = ['male', 'man', 'david', 'mark', 'daniel', 'alex', 'fred', 'george', 'guy', 'ryan', 'christopher'];
+
+
+
+            // 1. Filter Indian English (en-IN) or Hindi (hi-IN) voices first
+
+            const indianVoices = availableVoices.filter(v => {
+
+                const lang = (v.lang || '').toLowerCase();
+
+                const name = (v.name || '').toLowerCase();
+
+                return lang.includes('en-in') || lang.includes('hi-in') || name.includes('india') || name.includes('hindi');
+
+            });
+
+
+
+            if (indianVoices.length > 0) {
+
+                if (voiceGender === 'female') {
+
+                    const fMatch = indianVoices.find(v => indianFemaleHints.some(h => v.name.toLowerCase().includes(h)) || generalFemaleHints.some(h => v.name.toLowerCase().includes(h)));
+
+                    if (fMatch) return fMatch;
+
+                } else {
+
+                    const mMatch = indianVoices.find(v => indianMaleHints.some(h => v.name.toLowerCase().includes(h)) || generalMaleHints.some(h => v.name.toLowerCase().includes(h)));
+
+                    if (mMatch) return mMatch;
+
+                }
+
+                return indianVoices[0];
+
+            }
+
+
+
+            // 2. Fallback to English voices if device has no Indian voice installed
+
+            const enVoices = availableVoices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
 
             const pool = enVoices.length ? enVoices : availableVoices;
 
-            if (!pool.length) return null;
-
-
-
-            const femaleKeywords = ['female', 'woman', 'zira', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'veena', 'aria', 'jenny', 'natasha', 'susan', 'heera', 'google uk english female'];
-
-            const maleKeywords = ['male', 'man', 'david', 'mark', 'daniel', 'alex', 'fred', 'george', 'ravi', 'guy', 'ryan', 'christopher', 'google uk english male'];
-
-
-
             if (voiceGender === 'female') {
 
-                const match = pool.find(v => femaleKeywords.some(k => v.name.toLowerCase().includes(k)));
+                const fMatch = pool.find(v => generalFemaleHints.some(h => v.name.toLowerCase().includes(h)));
 
-                return match || pool[pool.length > 1 ? 1 : 0];
+                return fMatch || pool[pool.length > 1 ? 1 : 0];
 
             } else {
 
-                const match = pool.find(v => maleKeywords.some(k => v.name.toLowerCase().includes(k)));
+                const mMatch = pool.find(v => generalMaleHints.some(h => v.name.toLowerCase().includes(h)));
 
-                return match || pool[0];
+                return mMatch || pool[0];
 
             }
 
@@ -2502,7 +2956,7 @@
 
 
 
-        // Speak English Sentence with Selected Speed & Male/Female Pitch/Voice
+        // Speak English Sentence with Indian Accent, Speed, Pitch & Character
 
         function speakSentence(text) {
 
@@ -2512,21 +2966,23 @@
 
                 const utter = new SpeechSynthesisUtterance(text);
 
-                utter.lang = 'en-US';
-
-                utter.rate = speechRate;
-
-                const chosenVoice = getSelectedVoice();
+                const chosenVoice = getSelectedIndianVoice();
 
                 if (chosenVoice) {
 
                     utter.voice = chosenVoice;
 
+                    utter.lang = chosenVoice.lang || 'en-IN';
+
+                } else {
+
+                    utter.lang = 'en-IN';
+
                 }
 
-                // Pitch adjustment to ensure clear male vs female distinction across all browsers
+                utter.rate = speechRate;
 
-                utter.pitch = (voiceGender === 'female') ? 1.22 : 0.85;
+                utter.pitch = speechPitch;
 
                 window.speechSynthesis.speak(utter);
 
@@ -2712,11 +3168,29 @@
 
         }
 
-        function playTickSound() { playBeep(950, 0.12, 'square', 0.25); }
+        // Last 10-second warning beep: ALWAYS plays regardless of isClickSoundOn
 
-        function playSuspenseTick() { playBeep(600, 0.06, 'sine', 0.12); }
+        function playTickSound() {
+
+            initAudio();
+
+            playBeep(950, 0.12, 'square', 0.28);
+
+        }
+
+        // Option click / suspense / answer sounds respect isClickSoundOn
+
+        function playSuspenseTick() {
+
+            if (!isClickSoundOn) return;
+
+            playBeep(600, 0.06, 'sine', 0.12);
+
+        }
 
         function playCorrectSound() {
+
+            if (!isClickSoundOn) return;
 
             playBeep(523.25, 0.15, 'triangle', 0.25, 0);
 
@@ -2725,6 +3199,8 @@
         }
 
         function playWrongSound() {
+
+            if (!isClickSoundOn) return;
 
             playBeep(220, 0.25, 'sawtooth', 0.2, 0);
 
@@ -3008,7 +3484,7 @@
 
                         <div class="q-title">${item.q}</div>
 
-                        <button type="button" class="btn-speak" onclick="speakSentence('${safeQuestionSpeak}')" title="केवल प्रश्न का ऑडियो सुनें">🔊 प्रश्न सुनें</button>
+                        <button type="button" class="btn-speak" onclick="speakSentence('${safeQuestionSpeak}')" title="केवल प्रश्न का ऑडियो सुनें (Shortcut: S)">🔊 प्रश्न सुनें</button>
 
                     </div>
 
@@ -3076,7 +3552,7 @@
 
 
 
-        // Keyboard Shortcuts (A-D to answer, Left/Right to navigate)
+        // Keyboard Shortcuts (A-D to answer, Left/Right to navigate, S to speak question, R to review)
 
         document.addEventListener('keydown', (e) => {
 
@@ -3107,6 +3583,18 @@
             } else if (e.key === 'ArrowLeft') {
 
                 prevQuestion();
+
+            } else if (key === 'S') {
+
+                if (quizData[currentIndex]) {
+
+                    speakSentence(quizData[currentIndex].qSpeak);
+
+                }
+
+            } else if (key === 'R') {
+
+                toggleReviewMark(currentIndex);
 
             }
 
