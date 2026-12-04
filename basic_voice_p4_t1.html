@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NKS Coaching Center - Optative Sentences Voice (50 MCQs)</title>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #3949ab;
+            --accent: #ff6f00;
+            --success: #2e7d32;
+            --danger: #c62828;
+            --warning: #ef6c00;
+            --light: #f0f4f8;
+            --dark: #212121;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Sticky Header */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(135deg, #0d47a1, #1a237e);
+            color: white;
+            padding: 8px 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-left {
+            font-size: 0.8rem;
+            background: rgba(255,255,255,0.15);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            line-height: 1.3;
+            flex-shrink: 0;
+        }
+        .header-center {
+            text-align: center;
+            flex-grow: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        /* Sliding Transition for NKS Coaching Center (Same as Quote Ticker) */
+        .coaching-ticker-visual {
+            width: 100%;
+            max-width: 280px;
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1.5px solid rgba(255, 235, 59, 0.75);
+            border-radius: 999px;
+            padding: 3px 10px;
+            margin-bottom: 3px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .coaching-slide-track {
+            display: inline-block;
+            padding-left: 100%;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #ffeb3b;
+            text-shadow: 0 0 8px rgba(255, 235, 59, 0.45), 1px 2px 4px rgba(0,0,0,0.6);
+            line-height: 1.25;
+            animation: slideTextLeft 9s linear infinite;
+            will-change: transform;
+        }
+        @keyframes slideTextLeft {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+        .sub-title {
+            font-size: 0.82rem;
+            color: #e3f2fd;
+            font-weight: 600;
+            margin-top: 1px;
+        }
+        .timer-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #00000080;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-top: 4px;
+            border: 2px solid #4fc3f7;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        /* Blinking Animation in last 10 seconds */
+        .timer-danger {
+            background: #b71c1c !important;
+            border-color: #ffeb3b !important;
+            color: #ffffff !important;
+            animation: blinker 0.6s linear infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0.2; transform: scale(1.06); }
+        }
+        /* Babasaheb Image + Tiny Sliding Quote Visual */
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            max-width: 92px;
+            flex-shrink: 0;
+        }
+        .babasaheb-frame {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 3px solid #ffeb3b;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            flex-shrink: 0;
+        }
+        .babasaheb-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .quote-ticker-visual {
+            width: 88px;
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 235, 59, 0.65);
+            border-radius: 999px;
+            padding: 1px 4px;
+        }
+        .quote-slide-track {
+            display: inline-block;
+            padding-left: 100%;
+            font-size: 0.56rem;
+            font-weight: 700;
+            color: #ffeb3b;
+            line-height: 1.25;
+            animation: slideTextLeft 11s linear infinite;
+        }
+        /* Progress Bar */
+        .progress-wrapper {
+            width: 100%;
+            background: #cfd8dc;
+            height: 6px;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00c853, #64dd17);
+            transition: width 0.3s ease;
+        }
+        /* Start Screen Overlay */
+        #start-screen {
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 71, 161, 0.96);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+        .start-card {
+            background: white;
+            color: var(--dark);
+            padding: 25px;
+            border-radius: 16px;
+            max-width: 550px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border-top: 6px solid #ff6f00;
+        }
+        .start-coaching-badge {
+            display: inline-block;
+            background: #1a237e;
+            color: #ffeb3b;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+        .start-card h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.22rem;
+        }
+        .best-record-banner {
+            background: #fff8e1;
+            border: 1px solid #ffd54f;
+            color: #e65100;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin: 10px 0;
+        }
+        .start-card ul {
+            text-align: left;
+            margin: 14px 0 20px 20px;
+            line-height: 1.65;
+            font-size: 0.92rem;
+        }
+        .btn-start {
+            background: linear-gradient(135deg, #ff6f00, #ff8f00);
+            color: white;
+            border: none;
+            padding: 12px 26px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.4);
+        }
+        /* Main Single Question Container */
+        .container {
+            max-width: 780px;
+            width: 100%;
+            margin: 15px auto;
+            padding: 0 12px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Live Score Strip */
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        /* Question Number Palette */
+        .question-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            justify-content: center;
+        }
+        .palette-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            border: 1px solid #bbb;
+            background: #f5f5f5;
+            font-weight: bold;
+            font-size: 0.78rem;
+            cursor: pointer;
+            position: relative;
+        }
+        .palette-btn.active { border: 2px solid #000; transform: scale(1.1); }
+        .palette-btn.p-correct { background: #2e7d32; color: white; border-color: #2e7d32; }
+        .palette-btn.p-wrong { background: #c62828; color: white; border-color: #c62828; }
+        .palette-btn.p-pending { background: #ffb300; color: black; border-color: #ff8f00; }
+        .palette-btn.p-review { outline: 2px solid #7b1fa2; box-shadow: 0 0 0 2px #e1bee7; }
+        /* Single Question Card */
+        .question-card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 6px solid var(--primary);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .q-header-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .q-header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .q-number-tag {
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: bold;
+        }
+        .q-type-tag {
+            background: #e3f2fd;
+            color: #0d47a1;
+            border: 1px solid #90caf9;
+            padding: 3px 10px;
+            border-radius: 14px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .q-status {
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            background: #e8eaf6;
+            color: var(--primary);
+        }
+        .btn-review {
+            font-size: 0.82rem;
+            padding: 5px 10px;
+            border-radius: 12px;
+            border: 1.5px solid #7b1fa2;
+            background: #f3e5f5;
+            color: #4a148c;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-review.marked {
+            background: #7b1fa2;
+            color: white;
+        }
+        .q-title-row {
+            margin-bottom: 18px;
+        }
+        .q-title {
+            font-size: 1.32rem;
+            font-weight: 700;
+            color: #111;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        @media (min-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .option-btn {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 10px 12px;
+            text-align: left;
+            font-size: 0.96rem;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-weight: 600;
+        }
+        .option-btn:hover:not(.opt-locked) {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+        .option-btn.opt-locked {
+            cursor: default;
+        }
+        .opt-main-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-grow: 1;
+        }
+        .opt-label {
+            background: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        /* Option-only Speaker Button */
+        .btn-opt-speak {
+            background: #e8eaf6;
+            color: var(--primary);
+            border: 1.5px solid var(--secondary);
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: 0.15s;
+        }
+        .btn-opt-speak:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.08);
+        }
+        /* Fixed-Height Suspense Slot so Next button never shifts down */
+        .suspense-slot {
+            margin-top: 14px;
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+        }
+        .suspense-box {
+            width: 100%;
+            min-height: 50px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: #fff3e0;
+            border: 2px dashed #ff9800;
+            text-align: center;
+            font-weight: bold;
+            color: #e65100;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .suspense-placeholder {
+            width: 100%;
+            min-height: 50px;
+            visibility: hidden;
+        }
+        .opt-selected-pending {
+            background: #fff8e1 !important;
+            border-color: #ffb300 !important;
+        }
+        .opt-correct {
+            background: #e8f5e9 !important;
+            border-color: #2e7d32 !important;
+            color: #1b5e20 !important;
+            font-weight: bold;
+        }
+        .opt-correct .opt-label { background: #2e7d32 !important; }
+        .opt-wrong {
+            background: #ffebee !important;
+            border-color: #c62828 !important;
+            color: #b71c1c !important;
+        }
+        .opt-wrong .opt-text-strike {
+            text-decoration: line-through;
+        }
+        .opt-wrong .opt-label { background: #c62828 !important; }
+        /* Back & Next Navigation Buttons */
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid #eee;
+            flex-shrink: 0;
+            width: 100%;
+        }
+        .nav-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 11px 10px;
+            font-size: 0.94rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .btn-back {
+            background: #546e7a;
+            color: white;
+        }
+        .btn-back:disabled {
+            background: #cfd8dc;
+            color: #90a4ae;
+            cursor: not-allowed;
+        }
+        .btn-next {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-submit {
+            background: var(--success);
+            color: white;
+        }
+        @media (max-width: 480px) {
+            .sticky-header {
+                padding: 6px 8px;
+                gap: 5px;
+            }
+            .header-left {
+                font-size: 0.7rem;
+                padding: 4px 6px;
+            }
+            .coaching-ticker-visual {
+                max-width: 165px;
+                padding: 2px 6px;
+            }
+            .coaching-slide-track {
+                font-size: 0.9rem;
+                letter-spacing: 0.4px;
+            }
+            .sub-title {
+                font-size: 0.66rem;
+            }
+            .timer-container {
+                font-size: 0.9rem;
+                padding: 3px 9px;
+            }
+            .babasaheb-frame {
+                width: 42px;
+                height: 42px;
+            }
+            .quote-ticker-visual {
+                width: 70px;
+            }
+            .question-card {
+                padding: 14px 12px;
+            }
+            .q-title {
+                font-size: 1.12rem;
+            }
+            .nav-controls {
+                gap: 6px;
+            }
+            .nav-btn {
+                padding: 10px 6px;
+                font-size: 0.78rem;
+                gap: 3px;
+            }
+        }
+        /* Full-Screen Result & Answer Key View */
+        #result-modal {
+            position: fixed;
+            inset: 0;
+            background: var(--light);
+            z-index: 3000;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .result-top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: linear-gradient(135deg, #0d47a1, #1a237e);
+            color: white;
+            padding: 10px 14px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+        }
+        .result-top-inner {
+            max-width: 780px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .main-view-tabs {
+            display: flex;
+            gap: 8px;
+            flex-grow: 1;
+            justify-content: center;
+        }
+        .main-tab-btn {
+            flex: 1;
+            max-width: 240px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.35);
+            background: rgba(255,255,255,0.12);
+            color: white;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .main-tab-btn.active {
+            background: #ffeb3b;
+            color: #1a237e;
+            border-color: #ffeb3b;
+        }
+        .btn-retry-small {
+            background: #ff6f00;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .result-page-body {
+            max-width: 780px;
+            width: 100%;
+            margin: 14px auto 30px;
+            padding: 0 12px;
+            flex-grow: 1;
+        }
+        /* Tab 1: Score Card */
+        .score-panel {
+            background: white;
+            padding: 24px 18px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border-top: 6px solid #1a237e;
+        }
+        .score-summary-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            margin: 16px 0;
+        }
+        .score-circle {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a237e, #3949ab);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            border: 5px solid #ffeb3b;
+        }
+        .score-circle.percent-circle {
+            background: linear-gradient(135deg, #00695c, #00897b);
+            border-color: #a7ffeb;
+        }
+        .score-circle.accuracy-circle {
+            background: linear-gradient(135deg, #4a148c, #7b1fa2);
+            border-color: #ea80fc;
+        }
+        .score-circle span { font-size: 0.76rem; font-weight: normal; margin-top: 2px; }
+        .result-details {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #f5f7fa;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 14px 0;
+            font-weight: bold;
+            font-size: 0.98rem;
+        }
+        .best-score-box {
+            background: #e8f5e9;
+            border: 1.5px solid #81c784;
+            color: #1b5e20;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-bottom: 16px;
+        }
+        /* Tab 2: Full-Screen Answer Key */
+        .answer-key-panel {
+            display: none;
+            background: white;
+            padding: 16px 14px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border-top: 6px solid #2e7d32;
+        }
+        .ak-header-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 7px;
+            margin-bottom: 14px;
+        }
+        .filter-btn {
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 2px solid #cfd8dc;
+            background: #ffffff;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .filter-btn.active-all { background: #1a237e; color: white; border-color: #1a237e; }
+        .filter-btn.active-correct { background: #2e7d32; color: white; border-color: #2e7d32; }
+        .filter-btn.active-wrong { background: #c62828; color: white; border-color: #c62828; }
+        .filter-btn.active-skipped { background: #ef6c00; color: white; border-color: #ef6c00; }
+        .filter-btn.active-weak { background: #4a148c; color: white; border-color: #4a148c; }
+        .ak-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .ak-item {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-left: 6px solid #757575;
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+        .ak-item.ak-correct { border-left-color: #2e7d32; background: #f1f8e9; }
+        .ak-item.ak-wrong { border-left-color: #c62828; background: #ffebee; }
+        .ak-item.ak-skipped { border-left-color: #ef6c00; background: #fff3e0; }
+        .ak-q-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .ak-q-text {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #111;
+        }
+        .ak-badge {
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+        .badge-correct { background: #2e7d32; color: white; }
+        .badge-wrong { background: #c62828; color: white; }
+        .badge-skipped { background: #ef6c00; color: white; }
+        .ak-ans-row {
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: #333;
+        }
+        .ak-note-text {
+            margin-top: 6px;
+            font-size: 0.86rem;
+            color: #0d47a1;
+            font-weight: 600;
+        }
+        .ak-actions-row {
+            margin-top: 9px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .btn-mini-speak {
+            background: #ffffff;
+            border: 1.5px solid #90a4ae;
+            color: #1a237e;
+            border-radius: 16px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .btn-mini-speak:hover {
+            background: #1a237e;
+            color: #ffffff;
+            border-color: #1a237e;
+        }
+        .btn-mini-speak.user-opt-btn {
+            border-color: #ef9a9a;
+            color: #b71c1c;
+        }
+        .btn-mini-speak.user-opt-btn:hover {
+            background: #c62828;
+            color: #ffffff;
+            border-color: #c62828;
+        }
+        .btn-mini-speak.correct-ans-btn {
+            border-color: #81c784;
+            color: #1b5e20;
+        }
+        .btn-mini-speak.correct-ans-btn:hover {
+            background: #2e7d32;
+            color: #ffffff;
+            border-color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="start-screen">
+        <div class="start-card">
+            <div class="start-coaching-badge">🏫 NKS Coaching Center</div>
+            <h2>📘 खंड A: Optative Sentences (50 कठिन MCQs)</h2>
+            <p><strong>कुल प्रश्न:</strong> 50 | <strong>कुल समय:</strong> 12 मिनट</p>
+            <div id="start-best-record" class="best-record-banner" style="display: none;"></div>
+            <ul>
+                <li>इस टेस्ट में <strong>Optative Sentences (इच्छासूचक वाक्य)</strong> के Active से Passive Voice के <strong>50 कठिन प्रश्न</strong> शामिल हैं (हर बार <strong>Random</strong> क्रम में)।</li>
+                <li>हर विकल्प के साथ <strong>🔊 स्पीकर बटन</strong> दिया गया है जिससे आप उस विकल्प का उच्चारण सुन सकते हैं; चुनते ही <strong>3 सेकंड का सस्पेंस काउंटडाउन</strong> चलेगा।</li>
+                <li><strong>आखिरी 10 सेकंड</strong> में ब्लिंक और बीप साउंड आएगी, <strong>🇮🇳 Review</strong> से प्रश्न चिह्नित करें, और Keyboard (<strong>A/B/C/D, ← / →</strong>) का उपयोग करें।</li>
+            </ul>
+            <button class="btn-start" onclick="startTest()">🚀 टेस्ट शुरू करें (Start Test)</button>
+        </div>
+    </div>
+    <!-- Sticky Header -->
+    <header class="sticky-header">
+        <div class="header-left" id="real-time-clock">
+            Loading...
+        </div>
+        <div class="header-center">
+            <div class="coaching-ticker-visual" title="NKS Coaching Center">
+                <div class="coaching-slide-track">NKS Coaching Center</div>
+            </div>
+            <div class="sub-title">खंड A: Optative Sentences (50 MCQs)</div>
+            <div class="timer-container" id="main-timer-box">
+                ⏱️ <span id="main-timer">12:00</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="babasaheb-frame" title="डॉ. भीमराव अंबेडकर">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Dr._Bhimrao_Ambedkar.jpg"
+                     alt="Babasaheb"
+                     onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%231a237e%22/><text x=%2250%22 y=%2255%22 font-size=%2216%22 fill=%22%23ffeb3b%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22bold%22>जय भीम</text></svg>'">
+            </div>
+            <div class="quote-ticker-visual" title="शिक्षा वह शेरनी का दूध है, जो जितना पिएगा, वह उतना ही दहाड़ेगा">
+                <div class="quote-slide-track">शिक्षा वह शेरनी का दूध है, जो जितना पिएगा, वह उतना ही दहाड़ेगा</div>
+            </div>
+        </div>
+    </header>
+    <!-- Progress Bar -->
+    <div class="progress-wrapper">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <!-- Main Container -->
+    <div class="container">
+        <div class="stats-bar">
+            <span>📝 हल: <span id="attempted-count">0</span>/50</span>
+            <span style="color: var(--success);">✅ सही: <span id="correct-count">0</span></span>
+            <span style="color: var(--danger);">❌ गलत: <span id="wrong-count">0</span></span>
+        </div>
+        <div class="question-palette" id="question-palette"></div>
+        <!-- Single Question Display Box -->
+        <div class="question-card" id="single-question-box">
+            <!-- JS द्वारा यहाँ एक बार में 1 प्रश्न लोड होगा -->
+        </div>
+    </div>
+    <!-- Full-Screen Result & Answer Key Modal -->
+    <div id="result-modal">
+        <div class="result-top-bar">
+            <div class="result-top-inner">
+                <div class="main-view-tabs">
+                    <button id="tab-btn-score" class="main-tab-btn active" onclick="switchResultView('score')">📊 Score & %</button>
+                    <button id="tab-btn-key" class="main-tab-btn" onclick="switchResultView('key')">📑 Answer Key</button>
+                </div>
+                <button class="btn-retry-small" onclick="restartTestRandomly()">🔄 फिर से दें</button>
+            </div>
+        </div>
+        <div class="result-page-body">
+            <!-- Tab 1: Score Card -->
+            <div id="score-panel" class="score-panel">
+                <div class="start-coaching-badge" style="font-size: 0.95rem;">🏫 NKS Coaching Center</div>
+                <h2 id="result-heading" style="color: var(--primary); margin-top: 6px;">🎉 टेस्ट पूरा हुआ!</h2>
+                <div class="score-summary-grid">
+                    <div class="score-circle">
+                        <div id="final-score">0/50</div>
+                        <span>अंक (Score)</span>
+                    </div>
+                    <div class="score-circle percent-circle">
+                        <div id="final-percentage">0%</div>
+                        <span>प्रतिशत (%)</span>
+                    </div>
+                    <div class="score-circle accuracy-circle">
+                        <div id="final-accuracy">0%</div>
+                        <span>सटीकता (Accuracy)</span>
+                    </div>
+                </div>
+                <div class="result-details">
+                    <span style="color: #1a237e;">📋 कुल: <span id="res-total">50</span></span>
+                    <span style="color: var(--success);">✅ सही: <span id="res-correct">0</span></span>
+                    <span style="color: var(--danger);">❌ गलत: <span id="res-wrong">0</span></span>
+                    <span style="color: var(--warning);">⏭️ छोड़े: <span id="res-skipped">0</span></span>
+                </div>
+                <div id="result-best-record" class="best-score-box"></div>
+                <p id="result-remark" style="margin-bottom: 18px; font-weight: 700; color: #1a237e;"></p>
+                <button class="btn-start" onclick="restartTestRandomly()">🔄 फिर से टेस्ट दें (Random)</button>
+            </div>
+            <!-- Tab 2: Full-Screen Answer Key -->
+            <div id="answer-key-panel" class="answer-key-panel">
+                <div class="ak-header-title">📑 संपूर्ण उत्तर कुंजी (Complete Answer Key)</div>
+                <div class="filter-tabs" id="ak-filter-tabs">
+                    <button class="filter-btn active-all" onclick="filterAnswerKey('all', this)">सभी (<span id="tab-all-count">50</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('correct', this)">✅ सही (<span id="tab-correct-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('wrong', this)">❌ गलत (<span id="tab-wrong-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('skipped', this)">⏭️ छोड़े (<span id="tab-skipped-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('weak', this)">⚠️ Weak Questions (<span id="tab-weak-count">0</span>)</button>
+                </div>
+                <div class="ak-list" id="answer-key-list"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const baseQuizData = [
+            { type: "Optative Sentence", q: "1. Active: May God bless you!", options: ["May you blessed by God!", "May you be blessed by God!", "You may blessed by God!", "May God be blessed you!"], ans: 1, note: "Optative Sentence में 'May + Object + be + V3 (blessed) + by + Subject!' का प्रयोग होता है।" },
+            { type: "Optative Sentence", q: "2. Active: May you live long!", options: ["It is wished that you may live long.", "May you be lived long!", "You may be lived long!", "Let you live long!"], ans: 0, note: "'live' अकर्मक क्रिया (Intransitive Verb) है, इसलिए इसका Passive 'It is wished that...' से बनता है।" },
+            { type: "Optative Sentence", q: "3. Active: May God help the poor!", options: ["May the poor helped by God!", "May the poor be helped by God!", "The poor may be helped by God!", "Both B and C are correct."], ans: 1, note: "Optative विस्मयादिबोधक वाक्य में 'May' वाक्य के प्रारंभ में ही रहता है: 'May the poor be helped by God!'" },
+            { type: "Optative Sentence", q: "4. Active: May she pass the examination!", options: ["May the examination be passed by her!", "May the examination passed by her!", "The examination may passed by her!", "May she be passed the examination!"], ans: 0, note: "'May + the examination + be + passed + by her!' सही संरचना है।" },
+            { type: "Optative Sentence", q: "5. Active: May God grant you a long life!", options: ["May a long life granted to you by God!", "May you be granted a long life by God!", "May a long life be granted to you by God!", "Both B and C are correct."], ans: 3, note: "Double Object ('you' और 'a long life') होने के कारण दोनों Passive रूप सही हैं।" },
+            { type: "Optative Sentence", q: "6. Active: May our team win the match!", options: ["May the match won by our team!", "May the match be won by our team!", "May the match be win by our team!", "The match may won by our team!"], ans: 1, note: "'win' का V3 रूप 'won' होता है: 'May the match be won by our team!'" },
+            { type: "Optative Sentence", q: "7. Active: May God forgive him!", options: ["May he be forgave by God!", "May him be forgiven by God!", "May he be forgiven by God!", "He may forgiven by God!"], ans: 2, note: "'him' का Subject रूप 'he' और 'forgive' का V3 'forgiven' होता है।" },
+            { type: "Optative Sentence", q: "8. Active: May you achieve great success!", options: ["May great success achieved by you!", "May great success be achieved by you!", "Great success may achieved by you!", "May you be achieved great success!"], ans: 1, note: "'May great success be achieved by you!' सही Passive है।" },
+            { type: "Optative Sentence", q: "9. Active: Long live the King!", options: ["It is prayed that the King may live long.", "May the King be lived long!", "The King is wished to live long.", "Both A and C are correct."], ans: 3, note: "'Long live...' अकर्मक वाक्य का Passive 'It is prayed that...' या 'is wished to live long' दोनों से बन सकता है।" },
+            { type: "Optative Sentence", q: "10. Active: May God punish the wicked!", options: ["May the wicked punished by God!", "May the wicked be punished by God!", "The wicked may punished by God!", "May the wicked be punish by God!"], ans: 1, note: "'May the wicked be punished by God!' सही संरचना है।" },
+            { type: "Optative Sentence", q: "11. Active: May you never tell a lie!", options: ["May a lie be never told by you!", "May a lie never be told by you!", "A lie may never told by you!", "May a lie never be tell by you!"], ans: 1, note: "'never' का प्रयोग हमेशा 'be' से पहले होता है: 'never be told'।" },
+            { type: "Optative Sentence", q: "12. Active: May God save our country!", options: ["May our country saved by God!", "May our country be save by God!", "May our country be saved by God!", "Our country may saved by God!"], ans: 2, note: "'May our country be saved by God!' सही Passive है।" },
+            { type: "Optative Sentence", q: "13. Active: May he recover soon!", options: ["It is prayed that he may recover soon.", "May he be recovered soon!", "He may be recovered soon!", "Let him recover soon!"], ans: 0, note: "'recover' अकर्मक क्रिया है, इसलिए 'It is prayed that he may recover soon.' सही है।" },
+            { type: "Optative Sentence", q: "14. Active: May you get a good job!", options: ["May a good job got by you!", "May a good job be got by you!", "A good job may got by you!", "May you be got a good job!"], ans: 1, note: "'May a good job be got by you!' सही संरचना है।" },
+            { type: "Optative Sentence", q: "15. Active: May God fulfill all your dreams!", options: ["May all your dreams fulfilled by God!", "May all your dreams be fulfill by God!", "May all your dreams be fulfilled by God!", "All your dreams may fulfilled by God!"], ans: 2, note: "'May all your dreams be fulfilled by God!' सही Passive है।" },
+            { type: "Optative Sentence", q: "16. Active: Would that I were a bird!", options: ["It is wished that I were a bird.", "I wish I were a bird.", "It was wished that I were a bird.", "A bird is wished to be me."], ans: 0, note: "काल्पनिक इच्छा ('Would that...') का Passive 'It is wished that...' से बनता है।" },
+            { type: "Optative Sentence", q: "17. Active: May peace prevail in the world!", options: ["It is prayed that peace may prevail in the world.", "May peace be prevailed in the world!", "Peace may be prevailed in the world!", "Let peace prevail in the world!"], ans: 0, note: "'prevail' अकर्मक क्रिया है, इसलिए 'It is prayed that...' का प्रयोग होगा।" },
+            { type: "Optative Sentence", q: "18. Active: May God cure you of this disease!", options: ["May you cured of this disease by God!", "May you be cured from this disease by God!", "May you be cured of this disease by God!", "You may cured of this disease by God!"], ans: 2, note: "'Cure' के साथ हमेशा Preposition 'of' लगता है: 'cured of this disease'।" },
+            { type: "Optative Sentence", q: "19. Active: May she win the first prize!", options: ["May the first prize won by her!", "May the first prize be won by her!", "May the first prize be win by her!", "The first prize may won by her!"], ans: 1, note: "'May the first prize be won by her!' सही संरचना है।" },
+            { type: "Optative Sentence", q: "20. Active: May God protect you from all dangers!", options: ["May you protected from all dangers by God!", "May you be protected from all dangers by God!", "You may protected from all dangers by God!", "May you be protect from all dangers by God!"], ans: 1, note: "'May you be protected from all dangers by God!' सही है।" },
+            { type: "Optative Sentence", q: "21. Active: May our friendship last forever!", options: ["It is wished that our friendship may last forever.", "May our friendship be lasted forever!", "Our friendship may be lasted forever!", "Let our friendship last forever!"], ans: 0, note: "'last' (टिकना) अकर्मक क्रिया है, इसलिए 'It is wished that...' सही है।" },
+            { type: "Optative Sentence", q: "22. Active: May they never face any trouble!", options: ["May no trouble ever be faced by them!", "May any trouble never be faced by them!", "Both A and B are correct.", "No trouble may ever faced by them!"], ans: 2, note: "'never ... any' को 'no ... ever' या 'any ... never' दोनों रूपों में लिखा जा सकता है।" },
+            { type: "Optative Sentence", q: "23. Active: May God show you the right path!", options: ["May the right path shown to you by God!", "May you be shown the right path by God!", "May the right path be shown to you by God!", "Both B and C are correct."], ans: 3, note: "Double Object होने के कारण दोनों Passive रूप व्याकरणिक रूप से सही हैं।" },
+            { type: "Optative Sentence", q: "24. Active: May you overcome all obstacles!", options: ["May all obstacles overcame by you!", "May all obstacles be overcome by you!", "All obstacles may overcome by you!", "May all obstacles be overcame by you!"], ans: 1, note: "'overcome' का V3 रूप भी 'overcome' ही होता है ('overcame' V2 है)।" },
+            { type: "Optative Sentence", q: "25. Active: May God reward you for your kindness!", options: ["May you rewarded for your kindness by God!", "May you be rewarded for your kindness by God!", "You may rewarded for your kindness by God!", "May you be reward for your kindness by God!"], ans: 1, note: "'May you be rewarded for your kindness by God!' सही Passive है।" },
+            { type: "Optative Sentence", q: "26. Active: May the soul of the deceased rest in peace!", options: ["It is prayed that the soul of the deceased may rest in peace.", "May the soul of the deceased be rested in peace!", "The soul of the deceased may be rested in peace!", "Let the soul rest in peace!"], ans: 0, note: "'rest' अकर्मक क्रिया है, इसलिए 'It is prayed that...' से Passive बनेगा।" },
+            { type: "Optative Sentence", q: "27. Active: May he realize his mistake soon!", options: ["May his mistake realized by him soon!", "May his mistake be realize by him soon!", "May his mistake be realized by him soon!", "His mistake may realized by him soon!"], ans: 2, note: "'May his mistake be realized by him soon!' सही संरचना है।" },
+            { type: "Optative Sentence", q: "28. Active: May you find true happiness!", options: ["May true happiness found by you!", "May true happiness be founded by you!", "May true happiness be found by you!", "True happiness may found by you!"], ans: 2, note: "'find' (पाना) का V3 'found' होता है ('founded' का अर्थ स्थापना करना होता है)।" },
+            { type: "Optative Sentence", q: "29. Active: May God guide us in every step!", options: ["May we guided in every step by God!", "May us be guided in every step by God!", "May we be guided in every step by God!", "We may guided in every step by God!"], ans: 2, note: "'us' का Subject रूप 'we' होता है: 'May we be guided in every step by God!'" },
+            { type: "Optative Sentence", q: "30. Active: May the truth always triumph!", options: ["It is wished that the truth may always triumph.", "May the truth be always triumphed!", "The truth may always be triumphed!", "Let the truth triumph!"], ans: 0, note: "'triumph' (विजयी होना) अकर्मक क्रिया है, इसलिए 'It is wished that...' सही है।" },
+            { type: "Optative Sentence", q: "31. Active: May you complete your mission safely!", options: ["May your mission completed safely by you!", "May your mission be complete safely by you!", "May your mission be completed safely by you!", "Your mission may completed safely by you!"], ans: 2, note: "'May your mission be completed safely by you!' सही है।" },
+            { type: "Optative Sentence", q: "32. Active: May God destroy the enemies of peace!", options: ["May the enemies of peace destroyed by God!", "May the enemies of peace be destroy by God!", "May the enemies of peace be destroyed by God!", "The enemies of peace may destroyed by God!"], ans: 2, note: "'May the enemies of peace be destroyed by God!' सही Passive है।" },
+            { type: "Optative Sentence", q: "33. Active: O that I were young again!", options: ["It is strongly wished that I were young again.", "I was wished to be young again.", "Young is wished to be me again.", "Let me be young again!"], ans: 0, note: "'O that...' तीव्र इच्छा प्रकट करता है, जिसका Passive 'It is strongly wished that...' से बनता है।" },
+            { type: "Optative Sentence", q: "34. Active: May you enjoy good health!", options: ["May good health enjoyed by you!", "May good health be enjoy by you!", "May good health be enjoyed by you!", "Good health may enjoyed by you!"], ans: 2, note: "'May good health be enjoyed by you!' सही संरचना है।" },
+            { type: "Optative Sentence", q: "35. Active: May God give you strength!", options: ["May strength given to you by God!", "May you be given strength by God!", "May strength be given to you by God!", "Both B and C are correct."], ans: 3, note: "Double Object ('you' और 'strength') होने के कारण B और C दोनों सही हैं।" },
+            { type: "Optative Sentence", q: "36. Active: May she not suffer any loss!", options: ["May no loss suffered by her!", "May no loss be suffered by her!", "May any loss not be suffered by her!", "Both B and C are correct."], ans: 3, note: "नकारात्मक रूप में 'no loss be suffered' और 'any loss not be suffered' दोनों सही हैं।" },
+            { type: "Optative Sentence", q: "37. Active: May the doctors save his life!", options: ["May his life saved by the doctors!", "May his life be save by the doctors!", "May his life be saved by the doctors!", "His life may saved by the doctors!"], ans: 2, note: "'May his life be saved by the doctors!' सही Passive है।" },
+            { type: "Optative Sentence", q: "38. Active: May you prosper in life!", options: ["It is wished that you may prosper in life.", "May you be prospered in life!", "You may be prospered in life!", "Let you prosper in life!"], ans: 0, note: "'prosper' (उन्नति करना) अकर्मक क्रिया है, इसलिए 'It is wished that...' सही है।" },
+            { type: "Optative Sentence", q: "39. Active: May God hear our prayers!", options: ["May our prayers heard by God!", "May our prayers be hear by God!", "May our prayers be heard by God!", "Our prayers may heard by God!"], ans: 2, note: "'hear' का V3 रूप 'heard' होता है: 'May our prayers be heard by God!'" },
+            { type: "Optative Sentence", q: "40. Active: May he never forget his roots!", options: ["May his roots never be forgot by him!", "May his roots be never forgotten by him!", "May his roots never be forgotten by him!", "His roots may never forgotten by him!"], ans: 2, note: "'forget' का V3 'forgotten' होता है और 'never' हमेशा 'be' से पहले आता है।" },
+            { type: "Optative Sentence", q: "41. Active: May God bless this couple!", options: ["May this couple blessed by God!", "May this couple be bless by God!", "May this couple be blessed by God!", "This couple may blessed by God!"], ans: 2, note: "'May this couple be blessed by God!' सही Passive है।" },
+            { type: "Optative Sentence", q: "42. Active: May you win every battle of life!", options: ["May every battle of life won by you!", "May every battle of life be win by you!", "May every battle of life be won by you!", "Every battle of life may won by you!"], ans: 2, note: "'May every battle of life be won by you!' सही संरचना है।" },
+            { type: "Optative Sentence", q: "43. Active: May the sun shine brightly on you!", options: ["It is wished that the sun may shine brightly on you.", "May the sun be shone brightly on you!", "You may be shone brightly by the sun!", "Let the sun shine brightly on you!"], ans: 0, note: "'shine' अकर्मक क्रिया है, इसलिए 'It is wished that...' सही है।" },
+            { type: "Optative Sentence", q: "44. Active: May God keep you safe!", options: ["May you kept safe by God!", "May you be keep safe by God!", "May you be kept safe by God!", "You may kept safe by God!"], ans: 2, note: "'keep' का V3 रूप 'kept' होता है: 'May you be kept safe by God!'" },
+            { type: "Optative Sentence", q: "45. Active: May they achieve their goal!", options: ["May their goal achieved by them!", "May their goal be achieve by them!", "May their goal be achieved by them!", "Their goal may achieved by them!"], ans: 2, note: "'May their goal be achieved by them!' सही Passive है।" },
+            { type: "Optative Sentence", q: "46. Active: May God enlighten your mind!", options: ["May your mind enlightened by God!", "May your mind be enlighten by God!", "May your mind be enlightened by God!", "Your mind may enlightened by God!"], ans: 2, note: "'May your mind be enlightened by God!' सही संरचना है।" },
+            { type: "Optative Sentence", q: "47. Active: May you live a hundred years!", options: ["It is wished that you may live a hundred years.", "May a hundred years be lived by you!", "Both A and B are possible.", "A hundred years may lived by you!"], ans: 2, note: "'a hundred years' को Cognate Object मानने पर B भी संभव है और अकर्मक मानने पर A भी सही है।" },
+            { type: "Optative Sentence", q: "48. Active: May God pardon all our sins!", options: ["May all our sins pardoned by God!", "May all our sins be pardon by God!", "May all our sins be pardoned by God!", "All our sins may pardoned by God!"], ans: 2, note: "'May all our sins be pardoned by God!' सही Passive है।" },
+            { type: "Optative Sentence", q: "49. Active: May she receive all the happiness!", options: ["May all the happiness received by her!", "May all the happiness be receive by her!", "May all the happiness be received by her!", "All the happiness may received by her!"], ans: 2, note: "'May all the happiness be received by her!' सही संरचना है।" },
+            { type: "Optative Sentence", q: "50. Active: May our nation progress rapidly!", options: ["It is prayed that our nation may progress rapidly.", "May our nation be progressed rapidly!", "Our nation may be progressed rapidly!", "Let our nation progress rapidly!"], ans: 0, note: "'progress' अकर्मक क्रिया है, इसलिए 'It is prayed that our nation may progress rapidly.' सही है।" }
+        ];
+
+        const labels = ["A", "B", "C", "D"];
+        const BEST_SCORE_KEY = "nks_voice_optative_50_best_v1";
+        let quizData = [];
+        let userStates = [];
+        let currentIndex = 0;
+        let totalTime = 12 * 60; // 12 minutes (720 seconds)
+        let mainTimerInterval;
+        let activeSubTimers = [];
+        let isTestFinished = false;
+
+        // Speak English Option via Web Speech API
+        function speakSentence(text, event) {
+            if (event) {
+                event.stopPropagation();
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'en-US';
+                utter.rate = 0.92;
+                window.speechSynthesis.speak(utter);
+            }
+        }
+
+        // Load & Display Best Score from localStorage
+        function getBestScoreData() {
+            try {
+                return JSON.parse(localStorage.getItem(BEST_SCORE_KEY)) || null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function saveAndDisplayBestScore(score, total, pct) {
+            const prev = getBestScoreData();
+            let best = prev;
+            let isNewRecord = false;
+            if (!prev || score > prev.score) {
+                best = { score, total, pct, date: new Date().toLocaleDateString('hi-IN') };
+                localStorage.setItem(BEST_SCORE_KEY, JSON.stringify(best));
+                isNewRecord = true;
+            }
+            const startBanner = document.getElementById('start-best-record');
+            const resBanner = document.getElementById('result-best-record');
+            const text = `🏆 सर्वश्रेष्ठ स्कोर: ${best.score}/${best.total} (${best.pct}%)`;
+            if (startBanner) {
+                startBanner.textContent = text;
+                startBanner.style.display = 'block';
+            }
+            if (resBanner) {
+                resBanner.textContent = isNewRecord
+                    ? `🎉 नया रिकॉर्ड! ${text}`
+                    : text;
+            }
+        }
+
+        // Function to shuffle questions & options randomly
+        function prepareRandomizedQuiz() {
+            const cloned = baseQuizData.map(item => {
+                const correctText = item.options[item.ans];
+                const shuffledOpts = [...item.options];
+                for (let i = shuffledOpts.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffledOpts[i], shuffledOpts[j]] = [shuffledOpts[j], shuffledOpts[i]];
+                }
+                return {
+                    type: item.type,
+                    q: item.q,
+                    options: shuffledOpts,
+                    ans: shuffledOpts.indexOf(correctText),
+                    note: item.note || ""
+                };
+            });
+            for (let i = cloned.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+            }
+            quizData = cloned;
+            userStates = quizData.map(() => ({
+                status: 'unanswered',
+                selected: null,
+                countdown: 3,
+                markedReview: false
+            }));
+        }
+
+        // Web Audio API Sound Effects
+        let audioCtx;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+        function playBeep(freq, duration, type = 'sine', vol = 0.25, delay = 0) {
+            if (!audioCtx) return;
+            const startTime = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, startTime);
+            gain.gain.setValueAtTime(vol, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(startTime);
+            osc.stop(startTime + duration);
+        }
+        function playTickSound() { playBeep(950, 0.12, 'square', 0.25); }
+        function playSuspenseTick() { playBeep(600, 0.06, 'sine', 0.12); }
+        function playCorrectSound() {
+            playBeep(523.25, 0.15, 'triangle', 0.25, 0);
+            playBeep(659.25, 0.25, 'triangle', 0.25, 0.12);
+        }
+        function playWrongSound() {
+            playBeep(220, 0.25, 'sawtooth', 0.2, 0);
+            playBeep(160, 0.35, 'sawtooth', 0.2, 0.18);
+        }
+        function playTimeUpSound() {
+            initAudio();
+            playBeep(784, 0.18, 'sawtooth', 0.28, 0);
+            playBeep(659.25, 0.18, 'sawtooth', 0.28, 0.20);
+            playBeep(523.25, 0.22, 'sawtooth', 0.28, 0.40);
+            playBeep(392, 0.45, 'square', 0.30, 0.65);
+        }
+
+        // Real-Time Clock
+        function updateRealTimeClock() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('hi-IN', { day: '2-digit', month: 'short' });
+            const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            document.getElementById('real-time-clock').innerHTML = `📅 ${dateStr}<br>🕒 ${timeStr}`;
+        }
+        setInterval(updateRealTimeClock, 1000);
+        updateRealTimeClock();
+
+        function toggleReviewMark(idx) {
+            userStates[idx].markedReview = !userStates[idx].markedReview;
+            renderCurrentQuestion();
+        }
+
+        function renderPalette() {
+            const p = document.getElementById('question-palette');
+            p.innerHTML = '';
+            quizData.forEach((_, idx) => {
+                const st = userStates[idx];
+                let cls = 'palette-btn';
+                if (idx === currentIndex) cls += ' active';
+                if (st.status === 'pending') cls += ' p-pending';
+                else if (st.status === 'revealed') {
+                    cls += (st.selected === quizData[idx].ans) ? ' p-correct' : ' p-wrong';
+                }
+                if (st.markedReview) cls += ' p-review';
+                p.innerHTML += `<button class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+            });
+        }
+
+        function jumpToQuestion(idx) {
+            currentIndex = idx;
+            renderCurrentQuestion();
+        }
+
+        // Render ONLY ONE Question at a time
+        function renderCurrentQuestion() {
+            const box = document.getElementById('single-question-box');
+            const item = quizData[currentIndex];
+            const state = userStates[currentIndex];
+            let statusText = "अनसुलझा (Pending)";
+            let statusStyle = "background:#e8eaf6; color:#1a237e;";
+            let borderTopColor = "#1a237e";
+            if (state.status === 'pending') {
+                statusText = "जाँच हो रही है...";
+                statusStyle = "background:#fff3e0; color:#e65100;";
+                borderTopColor = "#ff9800";
+            } else if (state.status === 'revealed') {
+                if (state.selected === item.ans) {
+                    statusText = "✅ सही (Correct)";
+                    statusStyle = "background:#e8f5e9; color:#2e7d32;";
+                    borderTopColor = "#2e7d32";
+                } else {
+                    statusText = "❌ गलत (Wrong)";
+                    statusStyle = "background:#ffebee; color:#c62828;";
+                    borderTopColor = "#c62828";
+                }
+            }
+            box.style.borderTopColor = borderTopColor;
+
+            // Options HTML with individual option speaker buttons ONLY (no question speaker button)
+            let optionsHTML = '';
+            const isLocked = (state.status !== 'unanswered' || isTestFinished);
+            item.options.forEach((optText, oIdx) => {
+                let btnClass = 'option-btn';
+                let textClass = '';
+                if (isLocked) btnClass += ' opt-locked';
+                if (state.status === 'pending' && state.selected === oIdx) {
+                    btnClass += ' opt-selected-pending';
+                } else if (state.status === 'revealed') {
+                    if (oIdx === item.ans) btnClass += ' opt-correct';
+                    else if (oIdx === state.selected) {
+                        btnClass += ' opt-wrong';
+                        textClass = 'opt-text-strike';
+                    }
+                }
+                const safeOptSpeak = optText.replace(/'/g, "\\'");
+                const clickAction = isLocked ? '' : `onclick="selectOption(${currentIndex}, ${oIdx})"`;
+                optionsHTML += `
+                    <div role="button" tabindex="0" class="${btnClass}" ${clickAction}>
+                        <div class="opt-main-content">
+                            <span class="opt-label">${labels[oIdx]}</span>
+                            <span class="${textClass}">${optText}</span>
+                        </div>
+                        <button type="button" class="btn-opt-speak" title="विकल्प ${labels[oIdx]} सुनें" onclick="speakSentence('${safeOptSpeak}', event)">🔊</button>
+                    </div>
+                `;
+            });
+
+            // Fixed-height slot prevents Next button from shifting vertically
+            let suspenseContentHTML = '<div class="suspense-placeholder"></div>';
+            const noteSuffix = item.note ? ` <span>(नोट: ${item.note})</span>` : '';
+            if (state.status === 'pending') {
+                suspenseContentHTML = `
+                    <div class="suspense-box">
+                        ⏳ उत्तर की जाँच हो रही है... <strong>${state.countdown}</strong> सेकंड रुकें!
+                    </div>
+                `;
+            } else if (state.status === 'revealed') {
+                if (state.selected === item.ans) {
+                    suspenseContentHTML = `
+                        <div class="suspense-box" style="background:#e8f5e9; border-color:#2e7d32; color:#1b5e20;">
+                            🎉 शाबाश! आपका उत्तर (${labels[state.selected]}) बिल्कुल सही है!${noteSuffix}
+                        </div>
+                    `;
+                } else {
+                    suspenseContentHTML = `
+                        <div class="suspense-box" style="background:#ffebee; border-color:#c62828; color:#b71c1c;">
+                            ❌ गलत! आपने (${labels[state.selected]}) चुना। सही उत्तर <strong>(${labels[item.ans]}) ${item.options[item.ans]}</strong> है।${noteSuffix}
+                        </div>
+                    `;
+                }
+            }
+
+            // Back & Next Buttons
+            const isFirst = (currentIndex === 0);
+            const isLast = (currentIndex === quizData.length - 1);
+            const nextOrSubmitBtn = isLast
+                ? `<button class="nav-btn btn-submit" onclick="finishTest()">🏁 सबमिट</button>`
+                : `<button class="nav-btn btn-next" onclick="nextQuestion()">अगला ➡️</button>`;
+            const reviewBtnClass = state.markedReview ? 'btn-review marked' : 'btn-review';
+            const reviewBtnLabel = state.markedReview ? '🇮🇳 Marked' : '🇮🇳 Review';
+
+            box.innerHTML = `
+                <div>
+                    <div class="q-header">
+                        <div class="q-header-left">
+                            <span class="q-number-tag">प्रश्न ${currentIndex + 1} / ${quizData.length}</span>
+                            <span class="q-type-tag">${item.type}</span>
+                        </div>
+                        <div class="q-header-right">
+                            <button type="button" class="${reviewBtnClass}" onclick="toggleReviewMark(${currentIndex})">${reviewBtnLabel}</button>
+                            <span class="q-status" style="${statusStyle}">${statusText}</span>
+                        </div>
+                    </div>
+                    <div class="q-title-row">
+                        <div class="q-title">${item.q}</div>
+                    </div>
+                    <div class="options-grid">
+                        ${optionsHTML}
+                    </div>
+                    <div class="suspense-slot">
+                        ${suspenseContentHTML}
+                    </div>
+                </div>
+                <div class="nav-controls">
+                    <button class="nav-btn btn-back" ${isFirst ? 'disabled' : ''} onclick="prevQuestion()">⬅️ पिछला</button>
+                    <button class="nav-btn btn-submit" onclick="finishTest()">🏁 Finish</button>
+                    ${nextOrSubmitBtn}
+                </div>
+            `;
+            renderPalette();
+        }
+
+        function nextQuestion() {
+            if (currentIndex < quizData.length - 1) {
+                currentIndex++;
+                renderCurrentQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCurrentQuestion();
+            }
+        }
+
+        // Keyboard Shortcuts (A-D to answer, Left/Right to navigate)
+        document.addEventListener('keydown', (e) => {
+            if (isTestFinished) return;
+            const startScreen = document.getElementById('start-screen');
+            if (startScreen && startScreen.style.display !== 'none') return;
+            const key = e.key.toUpperCase();
+            const optMap = { A: 0, B: 1, C: 2, D: 3 };
+            if (key in optMap) {
+                const st = userStates[currentIndex];
+                if (st && st.status === 'unanswered') {
+                    selectOption(currentIndex, optMap[key]);
+                }
+            } else if (e.key === 'ArrowRight') {
+                nextQuestion();
+            } else if (e.key === 'ArrowLeft') {
+                prevQuestion();
+            }
+        });
+
+        // Start Test
+        function startTest() {
+            initAudio();
+            prepareRandomizedQuiz();
+            currentIndex = 0;
+            totalTime = 12 * 60; // 12 Minutes (720 Seconds)
+            isTestFinished = false;
+            document.getElementById('main-timer').textContent = "12:00";
+            document.getElementById('main-timer-box').classList.remove('timer-danger');
+            document.getElementById('start-screen').style.display = 'none';
+            updateStats();
+            renderCurrentQuestion();
+            startMainTimer();
+        }
+
+        // Restart Test with fresh random order
+        function restartTestRandomly() {
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('result-modal').style.display = 'none';
+            startTest();
+        }
+
+        // 12-Minute Sticky Timer with Last 10-Second Beep & Blink
+        function startMainTimer() {
+            clearInterval(mainTimerInterval);
+            const timerDisplay = document.getElementById('main-timer');
+            const timerBox = document.getElementById('main-timer-box');
+            mainTimerInterval = setInterval(() => {
+                if (isTestFinished) {
+                    clearInterval(mainTimerInterval);
+                    return;
+                }
+                totalTime--;
+                let mins = Math.floor(totalTime / 60);
+                let secs = totalTime % 60;
+                timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                if (totalTime <= 10 && totalTime > 0) {
+                    timerBox.classList.add('timer-danger');
+                    playTickSound();
+                }
+                if (totalTime <= 0) {
+                    clearInterval(mainTimerInterval);
+                    timerDisplay.textContent = "00:00";
+                    finishTest(true);
+                }
+            }, 1000);
+        }
+
+        // Handle Option Selection + 3-Second Suspense Countdown
+        function selectOption(qIdx, selectedIdx) {
+            const state = userStates[qIdx];
+            if (state.status !== 'unanswered' || isTestFinished) return;
+            state.status = 'pending';
+            state.selected = selectedIdx;
+            state.countdown = 3;
+            playSuspenseTick();
+            if (currentIndex === qIdx) renderCurrentQuestion();
+            const subTimer = setInterval(() => {
+                if (isTestFinished) {
+                    clearInterval(subTimer);
+                    return;
+                }
+                state.countdown--;
+                if (state.countdown > 0) {
+                    playSuspenseTick();
+                    if (currentIndex === qIdx) renderCurrentQuestion();
+                } else {
+                    clearInterval(subTimer);
+                    state.status = 'revealed';
+                    if (state.selected === quizData[qIdx].ans) playCorrectSound();
+                    else playWrongSound();
+                    updateStats();
+                    if (currentIndex === qIdx) renderCurrentQuestion();
+                    else renderPalette();
+                }
+            }, 1000);
+            activeSubTimers.push(subTimer);
+        }
+
+        // Update Live Score & Progress Bar
+        function updateStats() {
+            let attempted = 0, correct = 0, wrong = 0;
+            userStates.forEach((st, idx) => {
+                if (st.status === 'revealed') {
+                    attempted++;
+                    if (st.selected === quizData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+            document.getElementById('attempted-count').textContent = attempted;
+            document.getElementById('correct-count').textContent = correct;
+            document.getElementById('wrong-count').textContent = wrong;
+            const percent = (attempted / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+        }
+
+        // Switch between Score Tab and Answer Key Tab
+        function switchResultView(viewName) {
+            const scoreBtn = document.getElementById('tab-btn-score');
+            const keyBtn = document.getElementById('tab-btn-key');
+            const scorePanel = document.getElementById('score-panel');
+            const keyPanel = document.getElementById('answer-key-panel');
+            if (viewName === 'score') {
+                scoreBtn.classList.add('active');
+                keyBtn.classList.remove('active');
+                scorePanel.style.display = 'block';
+                keyPanel.style.display = 'none';
+            } else {
+                keyBtn.classList.add('active');
+                scoreBtn.classList.remove('active');
+                scorePanel.style.display = 'none';
+                keyPanel.style.display = 'block';
+            }
+            document.getElementById('result-modal').scrollTop = 0;
+        }
+
+        // Render Answer Key with TWO Separate Audio Buttons (Selected Option & Correct Answer)
+        function renderAnswerKey(filterType = 'all') {
+            const listEl = document.getElementById('answer-key-list');
+            listEl.innerHTML = '';
+            let shownCount = 0;
+            quizData.forEach((item, idx) => {
+                const st = userStates[idx];
+                let category = 'skipped';
+                if (st.status !== 'unanswered' && st.selected !== null) {
+                    category = (st.selected === item.ans) ? 'correct' : 'wrong';
+                }
+                const isWeak = (category === 'wrong' || category === 'skipped');
+                if (filterType === 'weak') {
+                    if (!isWeak) return;
+                } else if (filterType !== 'all' && filterType !== category) {
+                    return;
+                }
+                shownCount++;
+                let cardClass = 'ak-item ';
+                let badgeHTML = '';
+                let userAnsHTML = '';
+                let audioButtonsHTML = '';
+                const correctText = item.options[item.ans];
+                const safeCorrectSpeak = correctText.replace(/'/g, "\\'");
+
+                if (category === 'correct') {
+                    cardClass += 'ak-correct';
+                    badgeHTML = `<span class="ak-badge badge-correct">✅ सही (Correct)</span>`;
+                    userAnsHTML = `<div><strong>आपका उत्तर:</strong> (${labels[st.selected]}) ${correctText}</div>`;
+                    audioButtonsHTML = `
+                        <button type="button" class="btn-mini-speak correct-ans-btn" onclick="speakSentence('${safeCorrectSpeak}', event)">🔊 सही उत्तर सुनें (${labels[item.ans]})</button>
+                    `;
+                } else if (category === 'wrong') {
+                    const selectedText = item.options[st.selected];
+                    const safeSelectedSpeak = selectedText.replace(/'/g, "\\'");
+                    cardClass += 'ak-wrong';
+                    badgeHTML = `<span class="ak-badge badge-wrong">❌ गलत (Wrong)</span>`;
+                    userAnsHTML = `
+                        <div style="color:#c62828;"><strong>आपका उत्तर:</strong> (${labels[st.selected]}) ${selectedText}</div>
+                        <div style="color:#2e7d32;"><strong>सही उत्तर:</strong> (${labels[item.ans]}) ${correctText}</div>
+                    `;
+                    audioButtonsHTML = `
+                        <button type="button" class="btn-mini-speak user-opt-btn" onclick="speakSentence('${safeSelectedSpeak}', event)">🔊 आपका विकल्प सुनें (${labels[st.selected]})</button>
+                        <button type="button" class="btn-mini-speak correct-ans-btn" onclick="speakSentence('${safeCorrectSpeak}', event)">🔊 सही उत्तर सुनें (${labels[item.ans]})</button>
+                    `;
+                } else {
+                    cardClass += 'ak-skipped';
+                    badgeHTML = `<span class="ak-badge badge-skipped">⏭️ छोड़ा गया (Skipped)</span>`;
+                    userAnsHTML = `
+                        <div style="color:#ef6c00;"><strong>आपका उत्तर:</strong> कोई विकल्प नहीं चुना गया</div>
+                        <div style="color:#2e7d32;"><strong>सही उत्तर:</strong> (${labels[item.ans]}) ${correctText}</div>
+                    `;
+                    audioButtonsHTML = `
+                        <button type="button" class="btn-mini-speak user-opt-btn" disabled style="opacity:0.55; cursor:not-allowed;">🔇 आपका विकल्प (कोई नहीं)</button>
+                        <button type="button" class="btn-mini-speak correct-ans-btn" onclick="speakSentence('${safeCorrectSpeak}', event)">🔊 सही उत्तर सुनें (${labels[item.ans]})</button>
+                    `;
+                }
+                const noteHTML = item.note ? `<div class="ak-note-text">💡 नोट: ${item.note}</div>` : '';
+                listEl.innerHTML += `
+                    <div class="${cardClass}">
+                        <div class="ak-q-top">
+                            <div class="ak-q-text">प्र. ${idx + 1} [${item.type}]: ${item.q}</div>
+                            ${badgeHTML}
+                        </div>
+                        <div class="ak-ans-row">${userAnsHTML}${noteHTML}</div>
+                        <div class="ak-actions-row">
+                            ${audioButtonsHTML}
+                        </div>
+                    </div>
+                `;
+            });
+            if (shownCount === 0) {
+                listEl.innerHTML = `<div style="text-align:center; padding:24px; color:#666; font-weight:600;">इस श्रेणी में कोई प्रश्न नहीं है।</div>`;
+            }
+        }
+
+        // Filter Tab Click Handler
+        function filterAnswerKey(type, btnEl) {
+            const buttons = document.querySelectorAll('#ak-filter-tabs .filter-btn');
+            buttons.forEach(b => b.className = 'filter-btn');
+            btnEl.classList.add(`active-${type}`);
+            renderAnswerKey(type);
+        }
+
+        // Finish Test
+        function finishTest(timeUp = false) {
+            isTestFinished = true;
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            if (timeUp) {
+                playTimeUpSound();
+            }
+            let attempted = 0, correct = 0, wrong = 0;
+            userStates.forEach((st, idx) => {
+                if (st.status !== 'unanswered' && st.selected !== null) {
+                    attempted++;
+                    if (st.selected === quizData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+            const skipped = quizData.length - attempted;
+            const weakCount = wrong + skipped;
+            const percentage = Number(((correct / quizData.length) * 100).toFixed(1));
+            const pctDisplay = `${percentage}`.replace(/\.0$/, '') + '%';
+            const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
+            const accDisplay = `${accuracy}`.replace(/\.0$/, '') + '%';
+
+            document.getElementById('result-heading').textContent = timeUp ? "⏰ समय समाप्त! (Time's Up!)" : "🎉 टेस्ट पूरा हुआ!";
+            document.getElementById('final-score').textContent = `${correct}/${quizData.length}`;
+            document.getElementById('final-percentage').textContent = pctDisplay;
+            document.getElementById('final-accuracy').textContent = accDisplay;
+            document.getElementById('res-total').textContent = quizData.length;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-skipped').textContent = skipped;
+            document.getElementById('tab-all-count').textContent = quizData.length;
+            document.getElementById('tab-correct-count').textContent = correct;
+            document.getElementById('tab-wrong-count').textContent = wrong;
+            document.getElementById('tab-skipped-count').textContent = skipped;
+            document.getElementById('tab-weak-count').textContent = weakCount;
+
+            saveAndDisplayBestScore(correct, quizData.length, pctDisplay.replace('%', ''));
+
+            let remark = "";
+            if (correct >= 42) remark = "🌟 शानदार! 50 में से बहुत बेहतरीन स्कोर है।";
+            else if (correct >= 30) remark = "👍 बहुत बढ़िया! थोड़ा और अभ्यास करें।";
+            else remark = "📚 Weak Questions टैब से छूटे या गलत वाक्यों का रोज़ अभ्यास करें।";
+            document.getElementById('result-remark').textContent = remark;
+
+            const tabs = document.querySelectorAll('#ak-filter-tabs .filter-btn');
+            tabs.forEach(b => b.className = 'filter-btn');
+            tabs[0].classList.add('active-all');
+            renderAnswerKey('all');
+            switchResultView('score');
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+
+        // Show saved best score on start screen if available
+        (function initStartBanner() {
+            const best = getBestScoreData();
+            if (best) {
+                const el = document.getElementById('start-best-record');
+                if (el) {
+                    el.textContent = `🏆 पिछला सर्वश्रेष्ठ स्कोर: ${best.score}/${best.total} (${best.pct}%)`;
+                    el.style.display = 'block';
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
