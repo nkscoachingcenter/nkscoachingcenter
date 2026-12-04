@@ -316,7 +316,7 @@ body {
   border: 1px solid #cfd8dc;
 }
 .speed-slider-wrap input[type="range"] {
-  width: 78px;
+  width: 74px;
   accent-color: #1a237e;
   cursor: pointer;
 }
@@ -333,15 +333,31 @@ body {
 .audio-action-btns {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.btn-test-audio {
+  background: #e3f2fd;
+  color: #0d47a1;
+  border: 1.5px solid #2196f3;
+  padding: 4px 9px;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-test-audio:hover {
+  background: #1976d2;
+  color: #ffffff;
 }
 .btn-auto-audio {
   background: #e8f5e9;
   color: #1b5e20;
   border: 1.5px solid #4caf50;
-  padding: 4px 10px;
+  padding: 4px 9px;
   border-radius: 16px;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 800;
   cursor: pointer;
   transition: 0.2s;
@@ -354,9 +370,9 @@ body {
   background: #ffebee;
   color: #c62828;
   border: 1px solid #ef9a9a;
-  padding: 4px 10px;
+  padding: 4px 9px;
   border-radius: 16px;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -639,7 +655,7 @@ body {
   flex-shrink: 0;
   transition: 0.2s;
 }
-.btn-speak:hover {
+.btn-speak:hover, .btn-speak:active {
   background: var(--primary);
   color: white;
 }
@@ -1194,6 +1210,7 @@ body {
         </div>
       </div>
       <div class="audio-action-btns">
+        <button type="button" class="btn-test-audio" onclick="testAudioVoice()" title="आवाज़ टेस्ट करें">🔊 Test</button>
         <button type="button" class="btn-auto-audio" onclick="autoResetAudioSettings()" title="Speed और Pitch को अपने आप सही/डिफ़ॉल्ट मान पर सेट करें">♻️ Auto</button>
         <button type="button" class="btn-stop-audio" onclick="stopSpeech()">⏹️ रोकें</button>
       </div>
@@ -1289,6 +1306,7 @@ body {
             </div>
           </div>
           <div class="audio-action-btns">
+            <button type="button" class="btn-test-audio" onclick="testAudioVoice()" title="आवाज़ टेस्ट करें">🔊 Test</button>
             <button type="button" class="btn-auto-audio" onclick="autoResetAudioSettings()" title="Speed और Pitch को अपने आप सही/डिफ़ॉल्ट मान पर सेट करें">♻️ Auto</button>
             <button type="button" class="btn-stop-audio" onclick="stopSpeech()">⏹️ रोकें</button>
           </div>
@@ -1369,7 +1387,6 @@ let totalTime = 12 * 60;
 let mainTimerInterval;
 let activeSubTimers = [];
 let isTestFinished = false;
-let speechTimeoutId = null;
 
 // Split Click Sound ON / OFF Controls
 let isClickSoundOn = true;
@@ -1383,37 +1400,47 @@ function setClickSound(state) {
   }
 }
 
-// Indian Voice Engine with Distinct Character Styles & Auto Reset
+// =========================================================================
+// HYBRID MOBILE + LAPTOP VOICE ENGINE (Synchronous Tap + 3-Layer Fallback)
+// =========================================================================
 let speechRate = 0.9;
 let speechPitch = 0.88;
 let voiceGender = 'male';
 let voiceCharacter = 'student';
 let availableVoices = [];
+let fallbackAudioPlayer = null;
+let speechWatchdogTimer = null;
 
 function loadVoicesList() {
   if ('speechSynthesis' in window) {
-    availableVoices = window.speechSynthesis.getVoices() || [];
+    try {
+      const list = window.speechSynthesis.getVoices();
+      if (list && list.length > 0) {
+        availableVoices = list;
+      }
+    } catch (e) {}
   }
 }
+
 if ('speechSynthesis' in window) {
   loadVoicesList();
   window.speechSynthesis.onvoiceschanged = loadVoicesList;
 }
 
 function getCharacterPresetValues(gender, charType) {
-  let pitch = (gender === 'female') ? 1.18 : 0.88;
+  let pitch = (gender === 'female') ? 1.22 : 0.88;
   let rate = 0.92;
   if (charType === 'student') {
-    pitch = (gender === 'female') ? 1.20 : 0.92;
-    rate = 0.96;
+    pitch = (gender === 'female') ? 1.22 : 0.92;
+    rate = 0.95;
   } else if (charType === 'teacher') {
-    pitch = (gender === 'female') ? 1.02 : 0.76;
+    pitch = (gender === 'female') ? 1.04 : 0.75;
     rate = 0.78;
   } else if (charType === 'kid') {
-    pitch = (gender === 'female') ? 1.48 : 1.24;
+    pitch = (gender === 'female') ? 1.50 : 1.25;
     rate = 1.12;
   } else if (charType === 'news') {
-    pitch = (gender === 'female') ? 1.12 : 0.84;
+    pitch = (gender === 'female') ? 1.14 : 0.82;
     rate = 1.08;
   }
   pitch = Math.min(1.6, Math.max(0.6, Number(pitch.toFixed(2))));
@@ -1445,7 +1472,6 @@ function setVoiceCharacter(charType) {
   if (c1) c1.value = charType;
   if (c2) c2.value = charType;
   applyCharacterPreset(charType);
-  // Preview character tone briefly if on a question or answer key
   if (quizData[currentIndex]) {
     speakSentence(quizData[currentIndex].qSpeak);
   }
@@ -1462,6 +1488,13 @@ function autoResetAudioSettings() {
   if (quizData[currentIndex]) {
     speakSentence(quizData[currentIndex].qSpeak);
   }
+}
+
+function testAudioVoice() {
+  const sample = (quizData[currentIndex] && quizData[currentIndex].qSpeak)
+    ? quizData[currentIndex].qSpeak
+    : "Welcome to NKS Coaching Center.";
+  speakSentence(sample);
 }
 
 function updateAudioSpeed(val) {
@@ -1489,18 +1522,30 @@ function updateAudioPitch(val) {
 }
 
 function stopSpeech() {
-  if (speechTimeoutId) {
-    clearTimeout(speechTimeoutId);
-    speechTimeoutId = null;
+  if (speechWatchdogTimer) {
+    clearTimeout(speechWatchdogTimer);
+    speechWatchdogTimer = null;
+  }
+  if (fallbackAudioPlayer) {
+    try {
+      fallbackAudioPlayer.pause();
+      fallbackAudioPlayer.currentTime = 0;
+    } catch (e) {}
   }
   if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
+    try {
+      window.speechSynthesis.cancel();
+    } catch (e) {}
   }
 }
 
-function getSelectedIndianVoice() {
+function getSafeLocalIndianVoice() {
   if (!availableVoices.length) loadVoicesList();
   if (!availableVoices.length) return null;
+
+  // Prefer localService voices on mobile to prevent network hang
+  const localVoices = availableVoices.filter(v => v.localService !== false);
+  const poolSource = localVoices.length > 0 ? localVoices : availableVoices;
 
   const indianFemaleHints = ['aditi', 'raveena', 'neerja', 'lekha', 'heera', 'kalpana', 'priya', 'swara', 'india female', 'hindi female'];
   const indianMaleHints = ['rishi', 'prabhat', 'ravi', 'hemant', 'madhur', 'india male', 'hindi male'];
@@ -1509,7 +1554,7 @@ function getSelectedIndianVoice() {
 
   const charOffset = voiceCharacter === 'teacher' ? 1 : (voiceCharacter === 'news' ? 2 : 0);
 
-  const indianVoices = availableVoices.filter(v => {
+  const indianVoices = poolSource.filter(v => {
     const lang = (v.lang || '').toLowerCase();
     const name = (v.name || '').toLowerCase();
     return lang.includes('en-in') || lang.includes('hi-in') || name.includes('india') || name.includes('hindi');
@@ -1522,14 +1567,12 @@ function getSelectedIndianVoice() {
         ? (indianFemaleHints.some(h => n.includes(h)) || generalFemaleHints.some(h => n.includes(h)))
         : (indianMaleHints.some(h => n.includes(h)) || generalMaleHints.some(h => n.includes(h)));
     });
-    if (matches.length > 0) {
-      return matches[charOffset % matches.length];
-    }
+    if (matches.length > 0) return matches[charOffset % matches.length];
     return indianVoices[charOffset % indianVoices.length];
   }
 
-  const enVoices = availableVoices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
-  const pool = enVoices.length ? enVoices : availableVoices;
+  const enVoices = poolSource.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+  const pool = enVoices.length ? enVoices : poolSource;
   const genderPool = pool.filter(v => {
     const n = (v.name || '').toLowerCase();
     return voiceGender === 'female'
@@ -1550,34 +1593,97 @@ function formatTextForCharacter(text) {
   return text;
 }
 
-function speakSentence(text) {
-  if (!('speechSynthesis' in window)) return;
-  stopSpeech();
-  loadVoicesList();
-
-  const spokenText = formatTextForCharacter(text);
-  // Short delay after cancel() improves reliability on mobile browsers
-  speechTimeoutId = setTimeout(() => {
-    try {
-      const utter = new SpeechSynthesisUtterance(spokenText);
-      const chosenVoice = getSelectedIndianVoice();
-      if (chosenVoice) {
-        utter.voice = chosenVoice;
-        utter.lang = chosenVoice.lang || 'en-IN';
-      } else {
-        utter.lang = 'en-IN';
-      }
-      utter.rate = speechRate;
-      utter.pitch = speechPitch;
-      utter.volume = 1.0;
-      window.speechSynthesis.speak(utter);
-    } catch (err) {
-      // Fallback safely if browser blocks speech
+// Layer 3 Backup: HTML5 Audio TTS if Mobile Web Speech API is disabled/blocked
+function playCloudAudioFallback(text) {
+  try {
+    if (!fallbackAudioPlayer) {
+      fallbackAudioPlayer = new Audio();
     }
-  }, 60);
+    fallbackAudioPlayer.pause();
+    const encoded = encodeURIComponent(text);
+    fallbackAudioPlayer.src = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-IN&q=${encoded}`;
+    fallbackAudioPlayer.playbackRate = Math.min(1.5, Math.max(0.6, speechRate));
+    fallbackAudioPlayer.play().catch(() => {});
+  } catch (e) {}
 }
 
-// Load & Display Best Score from localStorage
+// Synchronous User-Gesture Speech Engine for Mobile & Laptop
+function speakSentence(text) {
+  stopSpeech();
+  const spokenText = formatTextForCharacter(text);
+
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+    playCloudAudioFallback(spokenText);
+    return;
+  }
+
+  loadVoicesList();
+  let started = false;
+
+  const utter = new SpeechSynthesisUtterance(spokenText);
+  const chosenVoice = getSafeLocalIndianVoice();
+  if (chosenVoice) {
+    utter.voice = chosenVoice;
+    utter.lang = chosenVoice.lang || 'en-IN';
+  } else {
+    utter.lang = 'en-IN';
+  }
+  utter.rate = speechRate;
+  utter.pitch = speechPitch;
+  utter.volume = 1.0;
+
+  utter.onstart = () => {
+    started = true;
+    if (speechWatchdogTimer) {
+      clearTimeout(speechWatchdogTimer);
+      speechWatchdogTimer = null;
+    }
+  };
+
+  utter.onerror = () => {
+    if (!started) {
+      playCloudAudioFallback(spokenText);
+    }
+  };
+
+  try {
+    // Must execute synchronously inside user tap event for mobile Chrome/Safari!
+    window.speechSynthesis.resume();
+    window.speechSynthesis.speak(utter);
+  } catch (err) {
+    playCloudAudioFallback(spokenText);
+    return;
+  }
+
+  // Layer 2 & 3 Watchdog: If mobile TTS hangs without firing onstart within 450ms, retry cleanly or fallback to HTML5 Audio
+  speechWatchdogTimer = setTimeout(() => {
+    if (!started) {
+      try {
+        window.speechSynthesis.cancel();
+        const retryUtter = new SpeechSynthesisUtterance(spokenText);
+        retryUtter.lang = 'en-US';
+        retryUtter.rate = speechRate;
+        retryUtter.pitch = speechPitch;
+        retryUtter.volume = 1.0;
+        let retryStarted = false;
+        retryUtter.onstart = () => { retryStarted = true; };
+        window.speechSynthesis.speak(retryUtter);
+
+        setTimeout(() => {
+          if (!retryStarted) {
+            window.speechSynthesis.cancel();
+            playCloudAudioFallback(spokenText);
+          }
+        }, 450);
+      } catch (e) {
+        playCloudAudioFallback(spokenText);
+      }
+    }
+  }, 450);
+}
+
+// =========================================================================
+
 function getBestScoreData() {
   try {
     return JSON.parse(localStorage.getItem(BEST_SCORE_KEY)) || null;
@@ -1638,8 +1744,26 @@ function prepareRandomizedQuiz() {
   }));
 }
 
-// Web Audio API Sound Effects (Mobile-safe resume)
+// Web Audio API Sound Effects + Mobile Silent Audio Unlock
 let audioCtx;
+let isMobileAudioUnlocked = false;
+
+function unlockMobileAudio() {
+  initAudio();
+  loadVoicesList();
+  if (!isMobileAudioUnlocked) {
+    isMobileAudioUnlocked = true;
+    // Silent utterance on first user tap unlocks mobile SpeechSynthesis engine
+    if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+      try {
+        const silentUtter = new SpeechSynthesisUtterance(' ');
+        silentUtter.volume = 0;
+        window.speechSynthesis.speak(silentUtter);
+      } catch (e) {}
+    }
+  }
+}
+
 function initAudio() {
   if (!audioCtx) {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -1699,9 +1823,8 @@ function playTimeUpSound() {
   playBeep(392, 0.45, 'square', 0.30, 0.65);
 }
 
-// Unlock audio on first touch/click on mobile devices
-document.addEventListener('touchstart', initAudio, { passive: true });
-document.addEventListener('click', initAudio, { passive: true });
+document.addEventListener('touchstart', unlockMobileAudio, { passive: true, once: true });
+document.addEventListener('click', unlockMobileAudio, { passive: true, once: true });
 
 // Real-Time Clock
 function updateRealTimeClock() {
@@ -1895,7 +2018,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 function startTest() {
-  initAudio();
+  unlockMobileAudio();
   prepareRandomizedQuiz();
   currentIndex = 0;
   totalTime = 12 * 60;
