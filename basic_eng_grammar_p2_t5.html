@@ -1,0 +1,3021 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NKS Coaching Center - Conditional Sentences Test 5 (All 100 MCQs)</title>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #3949ab;
+            --accent: #ff6f00;
+            --success: #2e7d32;
+            --danger: #c62828;
+            --warning: #ef6c00;
+            --light: #f0f4f8;
+            --dark: #212121;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Sticky Header */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(135deg, #0d47a1, #1a237e);
+            color: white;
+            padding: 8px 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-left {
+            font-size: 0.8rem;
+            background: rgba(255,255,255,0.15);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            line-height: 1.3;
+            flex-shrink: 0;
+        }
+        .header-center {
+            text-align: center;
+            flex-grow: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .coaching-ticker-visual {
+            width: 100%;
+            max-width: 280px;
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1.5px solid rgba(255, 235, 59, 0.75);
+            border-radius: 999px;
+            padding: 3px 10px;
+            margin-bottom: 3px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .coaching-slide-track {
+            display: inline-block;
+            padding-left: 100%;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #ffeb3b;
+            text-shadow: 0 0 8px rgba(255, 235, 59, 0.45), 1px 2px 4px rgba(0,0,0,0.6);
+            line-height: 1.25;
+            animation: slideTextLeft 9s linear infinite;
+            will-change: transform;
+        }
+        @keyframes slideTextLeft {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+        .sub-title {
+            font-size: 0.82rem;
+            color: #e3f2fd;
+            font-weight: 600;
+            margin-top: 1px;
+        }
+        .timer-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #00000080;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-top: 4px;
+            border: 2px solid #4fc3f7;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        /* Blinking Animation in last 10 seconds */
+        .timer-danger {
+            background: #b71c1c !important;
+            border-color: #ffeb3b !important;
+            color: #ffffff !important;
+            animation: blinker 0.6s linear infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0.2; transform: scale(1.06); }
+        }
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            max-width: 92px;
+            flex-shrink: 0;
+        }
+        .babasaheb-frame {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 3px solid #ffeb3b;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            flex-shrink: 0;
+        }
+        .babasaheb-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .quote-ticker-visual {
+            width: 88px;
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 235, 59, 0.65);
+            border-radius: 999px;
+            padding: 1px 4px;
+        }
+        .quote-slide-track {
+            display: inline-block;
+            padding-left: 100%;
+            font-size: 0.56rem;
+            font-weight: 700;
+            color: #ffeb3b;
+            line-height: 1.25;
+            animation: slideTextLeft 11s linear infinite;
+        }
+        /* Progress Bar */
+        .progress-wrapper {
+            width: 100%;
+            background: #cfd8dc;
+            height: 6px;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00c853, #64dd17);
+            transition: width 0.3s ease;
+        }
+        /* Start Screen Overlay */
+        #start-screen {
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 71, 161, 0.96);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+            overflow-y: auto;
+        }
+        .start-card {
+            background: white;
+            color: var(--dark);
+            padding: 20px 22px;
+            border-radius: 16px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border-top: 6px solid #ff6f00;
+            margin: auto;
+        }
+        .start-coaching-badge {
+            display: inline-block;
+            background: #1a237e;
+            color: #ffeb3b;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .start-card h2 {
+            color: var(--primary);
+            margin-bottom: 6px;
+            font-size: 1.18rem;
+        }
+        .rule-box {
+            background: #e8eaf6;
+            border-left: 4px solid #1a237e;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            color: #1a237e;
+            text-align: left;
+            margin: 8px 0;
+            font-weight: 600;
+            line-height: 1.45;
+        }
+        .best-record-banner {
+            background: #fff8e1;
+            border: 1px solid #ffd54f;
+            color: #e65100;
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            margin: 8px 0;
+        }
+        /* Custom Test Setup Box */
+        .setup-box {
+            background: #f5f7ff;
+            border: 2px solid #c5cae9;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin: 10px 0;
+            text-align: left;
+        }
+        .setup-title {
+            font-weight: 800;
+            color: #1a237e;
+            font-size: 0.94rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .setup-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 480px) {
+            .setup-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .setup-field label {
+            display: block;
+            font-size: 0.83rem;
+            font-weight: 700;
+            color: #283593;
+            margin-bottom: 4px;
+        }
+        .setup-select {
+            width: 100%;
+            padding: 9px 10px;
+            border-radius: 8px;
+            border: 2px solid #7986cb;
+            background: white;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #1a237e;
+            cursor: pointer;
+            outline: none;
+        }
+        .setup-select:focus {
+            border-color: #ff6f00;
+        }
+        .start-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .btn-quick-20 {
+            background: linear-gradient(135deg, #2e7d32, #43a047);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1.02rem;
+            font-weight: 800;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(46, 125, 50, 0.35);
+            transition: transform 0.15s;
+        }
+        .btn-quick-20:hover {
+            transform: translateY(-1px);
+        }
+        .btn-start {
+            background: linear-gradient(135deg, #ff6f00, #ff8f00);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.02rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.4);
+            transition: transform 0.15s;
+        }
+        .btn-start:hover {
+            transform: translateY(-1px);
+        }
+        .start-card ul {
+            text-align: left;
+            margin: 8px 0 6px 18px;
+            line-height: 1.5;
+            font-size: 0.85rem;
+            color: #333;
+        }
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin: 15px auto;
+            padding: 0 12px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        .question-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            justify-content: center;
+            max-height: 125px;
+            overflow-y: auto;
+        }
+        .palette-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: 1px solid #bbb;
+            background: #f5f5f5;
+            font-weight: bold;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .palette-btn.active { border: 2px solid #000; transform: scale(1.1); }
+        .palette-btn.p-correct { background: #2e7d32; color: white; border-color: #2e7d32; }
+        .palette-btn.p-wrong { background: #c62828; color: white; border-color: #c62828; }
+        .palette-btn.p-pending { background: #ffb300; color: black; border-color: #ff8f00; }
+        .palette-btn.p-review { outline: 2px solid #7b1fa2; box-shadow: 0 0 0 2px #e1bee7; }
+        .question-card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 6px solid var(--primary);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .q-header-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .q-header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .q-number-tag {
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: bold;
+        }
+        .q-type-tag {
+            background: #e3f2fd;
+            color: #0d47a1;
+            border: 1px solid #90caf9;
+            padding: 3px 10px;
+            border-radius: 14px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .q-status {
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            background: #e8eaf6;
+            color: var(--primary);
+        }
+        .btn-review {
+            font-size: 0.82rem;
+            padding: 5px 10px;
+            border-radius: 12px;
+            border: 1.5px solid #7b1fa2;
+            background: #f3e5f5;
+            color: #4a148c;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-review.marked {
+            background: #7b1fa2;
+            color: white;
+        }
+        .q-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .q-title {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: #111;
+            line-height: 1.45;
+        }
+        .btn-q-speak {
+            background: #e8eaf6;
+            color: var(--primary);
+            border: 2px solid var(--secondary);
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: 0.15s;
+        }
+        .btn-q-speak:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        @media (min-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .option-btn {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 12px 14px;
+            text-align: left;
+            font-size: 0.96rem;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+        .option-btn:hover:not(:disabled) {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+        .opt-label {
+            background: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .suspense-slot {
+            margin-top: 14px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+        }
+        .suspense-box {
+            width: 100%;
+            min-height: 54px;
+            padding: 11px 14px;
+            border-radius: 8px;
+            background: #fff3e0;
+            border: 2px dashed #ff9800;
+            text-align: left;
+            font-weight: 600;
+            color: #e65100;
+            font-size: 0.94rem;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+        }
+        .suspense-box.pending-center {
+            text-align: center;
+            align-items: center;
+            font-weight: bold;
+        }
+        .explanation-highlight {
+            background: rgba(255, 255, 255, 0.78);
+            padding: 6px 10px;
+            border-radius: 6px;
+            color: #1a237e;
+            font-weight: 600;
+            border-left: 3px solid #1a237e;
+        }
+        .suspense-placeholder {
+            width: 100%;
+            min-height: 54px;
+            visibility: hidden;
+        }
+        .opt-selected-pending {
+            background: #fff8e1 !important;
+            border-color: #ffb300 !important;
+        }
+        .opt-correct {
+            background: #e8f5e9 !important;
+            border-color: #2e7d32 !important;
+            color: #1b5e20 !important;
+            font-weight: bold;
+        }
+        .opt-correct .opt-label { background: #2e7d32 !important; }
+        .opt-wrong {
+            background: #ffebee !important;
+            border-color: #c62828 !important;
+            color: #b71c1c !important;
+            text-decoration: line-through;
+        }
+        .opt-wrong .opt-label { background: #c62828 !important; }
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid #eee;
+            flex-shrink: 0;
+            width: 100%;
+        }
+        .nav-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 11px 10px;
+            font-size: 0.94rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .btn-back {
+            background: #546e7a;
+            color: white;
+        }
+        .btn-back:disabled {
+            background: #cfd8dc;
+            color: #90a4ae;
+            cursor: not-allowed;
+        }
+        .btn-next {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-submit {
+            background: var(--success);
+            color: white;
+        }
+        @media (max-width: 480px) {
+            .sticky-header { padding: 6px 8px; gap: 5px; }
+            .header-left { font-size: 0.7rem; padding: 4px 6px; }
+            .coaching-ticker-visual { max-width: 165px; padding: 2px 6px; }
+            .coaching-slide-track { font-size: 0.9rem; letter-spacing: 0.4px; }
+            .sub-title { font-size: 0.66rem; }
+            .timer-container { font-size: 0.9rem; padding: 3px 9px; }
+            .babasaheb-frame { width: 42px; height: 42px; }
+            .quote-ticker-visual { width: 70px; }
+            .question-card { padding: 14px 12px; }
+            .q-title { font-size: 1.05rem; }
+            .btn-q-speak { padding: 5px 9px; font-size: 0.78rem; }
+            .nav-controls { gap: 6px; }
+            .nav-btn { padding: 10px 6px; font-size: 0.78rem; gap: 3px; }
+        }
+        /* Full-Screen Result & Answer Key View */
+        #result-modal {
+            position: fixed;
+            inset: 0;
+            background: var(--light);
+            z-index: 3000;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .result-top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: linear-gradient(135deg, #0d47a1, #1a237e);
+            color: white;
+            padding: 10px 14px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+        }
+        .result-top-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .main-view-tabs {
+            display: flex;
+            gap: 8px;
+            flex-grow: 1;
+            justify-content: center;
+        }
+        .main-tab-btn {
+            flex: 1;
+            max-width: 240px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.35);
+            background: rgba(255,255,255,0.12);
+            color: white;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .main-tab-btn.active {
+            background: #ffeb3b;
+            color: #1a237e;
+            border-color: #ffeb3b;
+        }
+        .btn-retry-small {
+            background: #ff6f00;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .btn-home-small {
+            background: #00897b;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .result-page-body {
+            max-width: 800px;
+            width: 100%;
+            margin: 14px auto 30px;
+            padding: 0 12px;
+            flex-grow: 1;
+        }
+        .score-panel {
+            background: white;
+            padding: 24px 18px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border-top: 6px solid #1a237e;
+        }
+        .score-summary-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            margin: 16px 0;
+        }
+        .score-circle {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a237e, #3949ab);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: 5px solid #ffeb3b;
+        }
+        .score-circle.percent-circle {
+            background: linear-gradient(135deg, #00695c, #00897b);
+            border-color: #a7ffeb;
+        }
+        .score-circle.accuracy-circle {
+            background: linear-gradient(135deg, #4a148c, #7b1fa2);
+            border-color: #ea80fc;
+        }
+        .score-circle span { font-size: 0.76rem; font-weight: normal; margin-top: 2px; }
+        .result-details {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #f5f7fa;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 14px 0;
+            font-weight: bold;
+            font-size: 0.98rem;
+        }
+        .best-score-box {
+            background: #e8f5e9;
+            border: 1.5px solid #81c784;
+            color: #1b5e20;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-bottom: 16px;
+        }
+        .result-btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .answer-key-panel {
+            display: none;
+            background: white;
+            padding: 16px 14px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border-top: 6px solid #2e7d32;
+        }
+        .ak-header-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 7px;
+            margin-bottom: 14px;
+        }
+        .filter-btn {
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 2px solid #cfd8dc;
+            background: #ffffff;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .filter-btn.active-all { background: #1a237e; color: white; border-color: #1a237e; }
+        .filter-btn.active-correct { background: #2e7d32; color: white; border-color: #2e7d32; }
+        .filter-btn.active-wrong { background: #c62828; color: white; border-color: #c62828; }
+        .filter-btn.active-skipped { background: #ef6c00; color: white; border-color: #ef6c00; }
+        .filter-btn.active-weak { background: #4a148c; color: white; border-color: #4a148c; }
+        .ak-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .ak-item {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-left: 6px solid #757575;
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+        .ak-item.ak-correct { border-left-color: #2e7d32; background: #f1f8e9; }
+        .ak-item.ak-wrong { border-left-color: #c62828; background: #ffebee; }
+        .ak-item.ak-skipped { border-left-color: #ef6c00; background: #fff3e0; }
+        .ak-q-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .ak-q-text {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #111;
+        }
+        .ak-badge {
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+        .badge-correct { background: #2e7d32; color: white; }
+        .badge-wrong { background: #c62828; color: white; }
+        .badge-skipped { background: #ef6c00; color: white; }
+        .ak-ans-row {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: #333;
+        }
+        .ak-note-text {
+            margin-top: 6px;
+            padding: 7px 10px;
+            background: #e3f2fd;
+            border-left: 4px solid #0d47a1;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            color: #0d47a1;
+            font-weight: 600;
+        }
+        .ak-actions-row {
+            margin-top: 9px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .btn-mini-speak {
+            background: #ffffff;
+            border: 1.5px solid #90a4ae;
+            color: #1a237e;
+            border-radius: 16px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .btn-mini-speak.q-speak-ak:hover {
+            background: #1a237e;
+            color: #ffffff;
+            border-color: #1a237e;
+        }
+        .btn-mini-speak.correct-ans-ak {
+            border-color: #81c784;
+            color: #1b5e20;
+        }
+        .btn-mini-speak.correct-ans-ak:hover {
+            background: #2e7d32;
+            color: #ffffff;
+            border-color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="start-screen">
+        <div class="start-card">
+            <div class="start-coaching-badge">🏫 NKS Coaching Center</div>
+            <h2>📘 Conditional Sentences - Test 5 (All 100 MCQs Bank)</h2>
+            <p style="font-size: 0.9rem; color: #333;"><strong>Zero, First, Second & Third Conditionals</strong> का संपूर्ण अभ्यास सेट</p>
+            <div class="rule-box">
+                📌 <strong>चारों नियमों का सार:</strong><br>
+                • <strong>Zero:</strong> If + Present Simple, Present Simple<br>
+                • <strong>First:</strong> If + Present Simple, will + V1<br>
+                • <strong>Second:</strong> If + Past Simple (V2 / were), would + V1<br>
+                • <strong>Third:</strong> If + Past Perfect (had + V3), would have + V3
+            </div>
+            <div id="start-best-record" class="best-record-banner" style="display: none;"></div>
+
+            <!-- Custom Question & Time Selector -->
+            <div class="setup-box">
+                <div class="setup-title">⚙️ अपने अनुसार प्रश्न संख्या और समय चुनें (Custom Test Setup)</div>
+                <div class="setup-grid">
+                    <div class="setup-field">
+                        <label for="q-count-select">📝 प्रश्नों की संख्या चुनें (10 से 100):</label>
+                        <select id="q-count-select" class="setup-select" onchange="syncRecommendedTime()">
+                            <option value="10">10 प्रश्न (1 से 10 क्रम)</option>
+                            <option value="20" selected>20 प्रश्न (1 से 20 क्रम)</option>
+                            <option value="30">30 प्रश्न (1 से 30 क्रम)</option>
+                            <option value="40">40 प्रश्न (1 से 40 क्रम)</option>
+                            <option value="50">50 प्रश्न (1 से 50 क्रम)</option>
+                            <option value="60">60 प्रश्न (1 से 60 क्रम)</option>
+                            <option value="70">70 प्रश्न (1 से 70 क्रम)</option>
+                            <option value="80">80 प्रश्न (1 से 80 क्रम)</option>
+                            <option value="90">90 प्रश्न (1 से 90 क्रम)</option>
+                            <option value="100">100 प्रश्न (सभी 1 से 100 क्रम)</option>
+                        </select>
+                    </div>
+                    <div class="setup-field">
+                        <label for="time-select">⏱️ समय चुनें (2 से 40 मिनट):</label>
+                        <select id="time-select" class="setup-select">
+                            <option value="2">2 मिनट (02:00)</option>
+                            <option value="4">4 मिनट (04:00)</option>
+                            <option value="5">5 मिनट (05:00)</option>
+                            <option value="6" selected>6 मिनट (06:00)</option>
+                            <option value="8">8 मिनट (08:00)</option>
+                            <option value="10">10 मिनट (10:00)</option>
+                            <option value="12">12 मिनट (12:00)</option>
+                            <option value="14">14 मिनट (14:00)</option>
+                            <option value="16">16 मिनट (16:00)</option>
+                            <option value="18">18 मिनट (18:00)</option>
+                            <option value="20">20 मिनट (20:00)</option>
+                            <option value="22">22 मिनट (22:00)</option>
+                            <option value="24">24 मिनट (24:00)</option>
+                            <option value="26">26 मिनट (26:00)</option>
+                            <option value="28">28 मिनट (28:00)</option>
+                            <option value="30">30 मिनट (30:00)</option>
+                            <option value="32">32 मिनट (32:00)</option>
+                            <option value="34">34 मिनट (34:00)</option>
+                            <option value="36">36 मिनट (36:00)</option>
+                            <option value="38">38 मिनट (38:00)</option>
+                            <option value="40">40 मिनट (40:00)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="start-actions">
+                    <button class="btn-start" onclick="startCustomTest()">🚀 चुने हुए विकल्पों से टेस्ट शुरू करें</button>
+                    <button class="btn-quick-20" onclick="startQuickRandom20Test()">⚡ Direct Quick Test: 20 Random प्रश्न (5 मिनट)</button>
+                </div>
+            </div>
+
+            <ul>
+                <li>सभी <strong>100 प्रश्नों</strong> के बैंक से चुने गए प्रश्न हर बार <strong>Random</strong> आएंगे और नंबरिंग हमेशा <strong>1 से शुरू</strong> होगी।</li>
+                <li>हर प्रश्न के तुरंत बाद <strong>सही उत्तर व विस्तृत व्याख्या (Explanation)</strong> तथा <strong>🔊 सुनें</strong> बटन मिलेगा।</li>
+            </ul>
+        </div>
+    </div>
+    <!-- Sticky Header -->
+    <header class="sticky-header">
+        <div class="header-left" id="real-time-clock">
+            Loading...
+        </div>
+        <div class="header-center">
+            <div class="coaching-ticker-visual" title="NKS Coaching Center">
+                <div class="coaching-slide-track">NKS Coaching Center</div>
+            </div>
+            <div class="sub-title" id="header-sub-title">Conditional Sentences - Test 5</div>
+            <div class="timer-container" id="main-timer-box">
+                ⏱️ <span id="main-timer">05:00</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="babasaheb-frame" title="डॉ. भीमराव अंबेडकर">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Dr._Bhimrao_Ambedkar.jpg"
+                     alt="Babasaheb"
+                     onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%231a237e%22/><text x=%2250%22 y=%2255%22 font-size=%2216%22 fill=%22%23ffeb3b%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22bold%22>जय भीम</text></svg>'">
+            </div>
+            <div class="quote-ticker-visual" title="शिक्षा वह शेरनी का दूध है, जो जितना पिएगा, वह उतना ही दहाड़ेगा">
+                <div class="quote-slide-track">शिक्षा वह शेरनी का दूध है, जो जितना पिएगा, वह उतना ही दहाड़ेगा</div>
+            </div>
+        </div>
+    </header>
+    <!-- Progress Bar -->
+    <div class="progress-wrapper">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <!-- Main Container -->
+    <div class="container">
+        <div class="stats-bar">
+            <span>📝 हल: <span id="attempted-count">0</span>/<span id="total-q-display">20</span></span>
+            <span style="color: var(--success);">✅ सही: <span id="correct-count">0</span></span>
+            <span style="color: var(--danger);">❌ गलत: <span id="wrong-count">0</span></span>
+        </div>
+        <div class="question-palette" id="question-palette"></div>
+        <div class="question-card" id="single-question-box"></div>
+    </div>
+    <!-- Full-Screen Result & Answer Key Modal -->
+    <div id="result-modal">
+        <div class="result-top-bar">
+            <div class="result-top-inner">
+                <div class="main-view-tabs">
+                    <button id="tab-btn-score" class="main-tab-btn active" onclick="switchResultView('score')">📊 Score & %</button>
+                    <button id="tab-btn-key" class="main-tab-btn" onclick="switchResultView('key')">📑 Answer Key & व्याख्या</button>
+                </div>
+                <button class="btn-retry-small" onclick="restartSameSettings()">🔄 फिर से दें</button>
+                <button class="btn-home-small" onclick="openSetupScreen()">⚙️ सेटिंग बदलें</button>
+            </div>
+        </div>
+        <div class="result-page-body">
+            <div id="score-panel" class="score-panel">
+                <div class="start-coaching-badge" style="font-size: 0.95rem;">🏫 NKS Coaching Center - Test 5</div>
+                <h2 id="result-heading" style="color: var(--primary); margin-top: 6px;">🎉 टेस्ट पूरा हुआ!</h2>
+                <div class="score-summary-grid">
+                    <div class="score-circle">
+                        <div id="final-score">0/20</div>
+                        <span>अंक (Score)</span>
+                    </div>
+                    <div class="score-circle percent-circle">
+                        <div id="final-percentage">0%</div>
+                        <span>प्रतिशत (%)</span>
+                    </div>
+                    <div class="score-circle accuracy-circle">
+                        <div id="final-accuracy">0%</div>
+                        <span>सटीकता (Accuracy)</span>
+                    </div>
+                </div>
+                <div class="result-details">
+                    <span style="color: #1a237e;">📋 कुल: <span id="res-total">20</span></span>
+                    <span style="color: var(--success);">✅ सही: <span id="res-correct">0</span></span>
+                    <span style="color: var(--danger);">❌ गलत: <span id="res-wrong">0</span></span>
+                    <span style="color: var(--warning);">⏭️ छोड़े: <span id="res-skipped">0</span></span>
+                </div>
+                <div id="result-best-record" class="best-score-box"></div>
+                <p id="result-remark" style="margin-bottom: 18px; font-weight: 700; color: #1a237e;"></p>
+                <div class="result-btn-row">
+                    <button class="btn-start" onclick="restartSameSettings()">🔄 इसी सेटिंग से फिर टेस्ट दें</button>
+                    <button class="btn-quick-20" onclick="openSetupScreen()">⚙️ प्रश्न व समय बदलें</button>
+                </div>
+            </div>
+            <div id="answer-key-panel" class="answer-key-panel">
+                <div class="ak-header-title">📑 संपूर्ण उत्तर कुंजी व व्याख्या (Complete Answer Key & Explanation)</div>
+                <div class="filter-tabs" id="ak-filter-tabs">
+                    <button class="filter-btn active-all" onclick="filterAnswerKey('all', this)">सभी (<span id="tab-all-count">20</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('correct', this)">✅ सही (<span id="tab-correct-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('wrong', this)">❌ गलत (<span id="tab-wrong-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('skipped', this)">⏭️ छोड़े (<span id="tab-skipped-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('weak', this)">⚠️ Weak Questions (<span id="tab-weak-count">0</span>)</button>
+                </div>
+                <div class="ak-list" id="answer-key-list"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const baseQuizData = [
+            // भाग 1: Zero Conditional (1 से 25)
+            {
+                type: "Zero Conditional",
+                speakText: "यदि आप बर्फ को गर्म करते हैं, तो यह पिघल जाती है।",
+                q: "\"यदि आप बर्फ को गर्म करते हैं, तो यह पिघल जाती है।\"",
+                options: [
+                    "If you heated ice, it melts.",
+                    "If you heat ice, it melts.",
+                    "If you heat ice, it will melt.",
+                    "If you will heat ice, it melts."
+                ],
+                ans: 1,
+                note: "यह एक वैज्ञानिक सत्य है। इसलिए दोनों भागों में Present Simple (heat और melts) का प्रयोग हुआ है। (A और C में Past और Future का प्रयोग गलत है)।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि बारिश होती है, तो घास गीली हो जाती है।",
+                q: "\"यदि बारिश होती है, तो घास गीली हो जाती है।\"",
+                options: [
+                    "If it rains, the grass gets wet.",
+                    "If it rained, the grass gets wet.",
+                    "If it rains, the grass will got wet.",
+                    "If it will rain, the grass gets wet."
+                ],
+                ans: 0,
+                note: "यह एक सामान्य तथ्य है। दोनों भागों में Present Simple (rains और gets) का उपयोग सही है।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि आप पानी को 100 डिग्री सेल्सियस पर गर्म करते हैं, तो यह उबलता है।",
+                q: "\"यदि आप पानी को 100 डिग्री सेल्सियस पर गर्म करते हैं, तो यह उबलता है।\"",
+                options: [
+                    "If you heat water to 100°C, it boiled.",
+                    "If you will heat water to 100°C, it boils.",
+                    "If you heat water to 100°C, it boils.",
+                    "If you heated water to 100°C, it would boil."
+                ],
+                ans: 2,
+                note: "वैज्ञानिक नियम होने के कारण दोनों तरफ Present Simple (heat और boils) का प्रयोग किया गया है।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि बच्चे भूखे होते हैं, तो वे रोते हैं।",
+                q: "\"यदि बच्चे भूखे होते हैं, तो वे रोते हैं।\"",
+                options: [
+                    "If babies are hungry, they cried.",
+                    "If babies were hungry, they cry.",
+                    "If babies will be hungry, they cry.",
+                    "If babies are hungry, they cry."
+                ],
+                ans: 3,
+                note: "यह एक सामान्य आदत या तथ्य है। दोनों भाग Present Simple (are और cry) में हैं।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि आप लाल और नीला रंग मिलाते हैं, तो आपको बैंगनी रंग मिलता है।",
+                q: "\"यदि आप लाल और नीला रंग मिलाते हैं, तो आपको बैंगनी रंग मिलता है।\"",
+                options: [
+                    "If you mix red and blue, you get purple.",
+                    "If you mixed red and blue, you get purple.",
+                    "If you mix red and blue, you got purple.",
+                    "If you will mix red and blue, you get purple."
+                ],
+                ans: 0,
+                note: "यह हमेशा होने वाला तथ्य है, इसलिए mix (Present) और get (Present) का प्रयोग हुआ है।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि पौधों को पानी नहीं मिलता है, तो वे मर जाते हैं।",
+                q: "\"यदि पौधों को पानी नहीं मिलता है, तो वे मर जाते हैं।\"",
+                options: [
+                    "If plants didn't get water, they die.",
+                    "If plants don't get water, they die.",
+                    "If plants don't get water, they died.",
+                    "If plants won't get water, they die."
+                ],
+                ans: 1,
+                note: "नकारात्मक सामान्य तथ्य के लिए Present Simple में don't get और परिणाम के लिए die का प्रयोग हुआ है।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि आप आग को छूते हैं, तो आप जल जाते हैं।",
+                q: "\"यदि आप आग को छूते हैं, तो आप जल जाते हैं।\"",
+                options: [
+                    "If you touched fire, you get burned.",
+                    "If you touch fire, you got burned.",
+                    "If you touch fire, you get burned.",
+                    "If you will touch fire, you get burned."
+                ],
+                ans: 2,
+                note: "सार्वभौमिक सत्य होने के कारण दोनों तरफ Present Simple (touch और get) का उपयोग सही है।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि सूरज डूबता है, तो अंधेरा हो जाता है।",
+                q: "\"यदि सूरज डूबता है, तो अंधेरा हो जाता है।\"",
+                options: [
+                    "If the sun sets, it gets dark.",
+                    "If the sun set, it gets dark.",
+                    "If the sun sets, it got dark.",
+                    "If the sun will set, it gets dark."
+                ],
+                ans: 0,
+                note: "प्राकृतिक नियम के लिए दोनों भाग Present Simple (sets और gets) में रखे गए हैं।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि मैं बहुत अधिक कॉफी पीता हूँ, तो मैं सो नहीं पाता हूँ।",
+                q: "\"यदि मैं बहुत अधिक कॉफी पीता हूँ, तो मैं सो नहीं पाता हूँ।\"",
+                options: [
+                    "If I drank too much coffee, I can't sleep.",
+                    "If I drink too much coffee, I couldn't sleep.",
+                    "If I will drink too much coffee, I can't sleep.",
+                    "If I drink too much coffee, I can't sleep."
+                ],
+                ans: 3,
+                note: "व्यक्तिगत आदत को दर्शाने के लिए Present Simple (drink और can't sleep) का प्रयोग हुआ है।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि आप व्यायाम करते हैं, तो आप स्वस्थ रहते हैं।",
+                q: "\"यदि आप व्यायाम करते हैं, तो आप स्वस्थ रहते हैं।\"",
+                options: [
+                    "If you exercised, you stay healthy.",
+                    "If you exercise, you stay healthy.",
+                    "If you exercise, you stayed healthy.",
+                    "If you will exercise, you stay healthy."
+                ],
+                ans: 1,
+                note: "सामान्य सत्य के लिए exercise और stay दोनों Present Simple में हैं।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि सांप डर जाते हैं, तो वे काटते हैं।",
+                q: "\"यदि सांप डर जाते हैं, तो वे काटते हैं।\"",
+                options: [
+                    "If snakes are scared, they bite.",
+                    "If snakes were scared, they bite.",
+                    "If snakes are scared, they bit.",
+                    "If snakes will be scared, they bite."
+                ],
+                ans: 0,
+                note: "जानवरों के सामान्य स्वभाव के लिए दोनों भाग Present Simple (are और bite) में हैं।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि आप बर्फ पर नमक डालते हैं, तो यह जल्दी पिघलती है।",
+                q: "\"यदि आप बर्फ पर नमक डालते हैं, तो यह जल्दी पिघलती है।\"",
+                options: [
+                    "If you put salt on ice, it melted faster.",
+                    "If you will put salt on ice, it melts faster.",
+                    "If you put salt on ice, it melts faster.",
+                    "If you puts salt on ice, it melts faster."
+                ],
+                ans: 2,
+                note: "वैज्ञानिक नियम है। विकल्प D में you puts व्याकरण की दृष्टि से गलत है (you के साथ put आता है)।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि लोग बहुत अधिक खाते हैं, तो वे मोटे हो जाते हैं।",
+                q: "\"यदि लोग बहुत अधिक खाते हैं, तो वे मोटे हो जाते हैं।\"",
+                options: [
+                    "If people ate too much, they get fat.",
+                    "If people eat too much, they got fat.",
+                    "If people will eat too much, they get fat.",
+                    "If people eat too much, they get fat."
+                ],
+                ans: 3,
+                note: "सामान्य परिणाम के लिए दोनों तरफ Present Simple (eat और get) सही है।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि तापमान शून्य से नीचे चला जाता है, तो पानी जम जाता है।",
+                q: "\"यदि तापमान शून्य से नीचे चला जाता है, तो पानी जम जाता है।\"",
+                options: [
+                    "If the temperature drops below zero, water freezes.",
+                    "If the temperature dropped below zero, water freezes.",
+                    "If the temperature drops below zero, water froze.",
+                    "If the temperature will drop below zero, water freezes."
+                ],
+                ans: 0,
+                note: "एकवचन कर्ता (temperature और water) के साथ Present Simple में क्रिया में s (drops और freezes) लगा है।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि आप किसी को थप्पड़ मारते हैं, तो उसे दर्द होता है।",
+                q: "\"यदि आप किसी को थप्पड़ मारते हैं, तो उसे दर्द होता है।\"",
+                options: [
+                    "If you slapped someone, it hurts.",
+                    "If you slap someone, it hurts.",
+                    "If you slap someone, it hurt.",
+                    "If you will slap someone, it hurts."
+                ],
+                ans: 1,
+                note: "सामान्य सत्य के लिए slap (Present) और hurts (Present) का प्रयोग हुआ है।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि मैं देर से उठता हूँ, तो मेरी बस छूट जाती है।",
+                q: "\"यदि मैं देर से उठता हूँ, तो मेरी बस छूट जाती है।\"",
+                options: [
+                    "If I woke up late, I miss my bus.",
+                    "If I wake up late, I missed my bus.",
+                    "If I wake up late, I miss my bus.",
+                    "If I will wake up late, I miss my bus."
+                ],
+                ans: 2,
+                note: "नियमित घटना के लिए दोनों तरफ Present Simple (wake up और miss) का उपयोग सही है।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि आप कांच गिराते हैं, तो वह टूट जाता है।",
+                q: "\"यदि आप कांच गिराते हैं, तो वह टूट जाता है।\"",
+                options: [
+                    "If you dropped glass, it breaks.",
+                    "If you drop glass, it broke.",
+                    "If you will drop glass, it breaks.",
+                    "If you drop glass, it breaks."
+                ],
+                ans: 3,
+                note: "सामान्य भौतिक नियम के लिए drop और breaks (Present Simple) सही हैं।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि हवा चलती है, तो पत्ते हिलते हैं।",
+                q: "\"यदि हवा चलती है, तो पत्ते हिलते हैं।\"",
+                options: [
+                    "If the wind blows, the leaves move.",
+                    "If the wind blew, the leaves move.",
+                    "If the wind blows, the leaves moved.",
+                    "If the wind will blow, the leaves move."
+                ],
+                ans: 0,
+                note: "wind एकवचन है इसलिए blows और leaves बहुवचन है इसलिए move का प्रयोग हुआ है।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि आप बटन दबाते हैं, तो मशीन शुरू हो जाती है।",
+                q: "\"यदि आप बटन दबाते हैं, तो मशीन शुरू हो जाती है।\"",
+                options: [
+                    "If you pressed the button, the machine starts.",
+                    "If you press the button, the machine starts.",
+                    "If you press the button, the machine started.",
+                    "If you will press the button, the machine starts."
+                ],
+                ans: 1,
+                note: "मशीन की सामान्य कार्यप्रणाली के लिए दोनों भाग Present Simple (press और starts) में हैं।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि आप अच्छी तरह नहीं सोते हैं, तो आप थका हुआ महसूस करते हैं।",
+                q: "\"यदि आप अच्छी तरह नहीं सोते हैं, तो आप थका हुआ महसूस करते हैं।\"",
+                options: [
+                    "If you didn't sleep well, you feel tired.",
+                    "If you don't sleep well, you felt tired.",
+                    "If you don't sleep well, you feel tired.",
+                    "If you won't sleep well, you feel tired."
+                ],
+                ans: 2,
+                note: "सामान्य तथ्य के लिए don't sleep और feel (Present Simple) का उपयोग सही है।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि कुत्ते खुश होते हैं, तो वे अपनी पूंछ हिलाते हैं।",
+                q: "\"यदि कुत्ते खुश होते हैं, तो वे अपनी पूंछ हिलाते हैं।\"",
+                options: [
+                    "If dogs were happy, they wag their tails.",
+                    "If dogs are happy, they wagged their tails.",
+                    "If dogs will be happy, they wag their tails.",
+                    "If dogs are happy, they wag their tails."
+                ],
+                ans: 3,
+                note: "सामान्य व्यवहार के लिए दोनों भाग Present Simple (are और wag) में हैं।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि आप तेल को पानी पर डालते हैं, तो वह तैरता है।",
+                q: "\"यदि आप तेल को पानी पर डालते हैं, तो वह तैरता है।\"",
+                options: [
+                    "If you pour oil on water, it floats.",
+                    "If you poured oil on water, it floats.",
+                    "If you pour oil on water, it floated.",
+                    "If you will pour oil on water, it floats."
+                ],
+                ans: 0,
+                note: "वैज्ञानिक सत्य के लिए pour और floats (Present Simple) सही हैं।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि आप चीनी को पानी में मिलाते हैं, तो वह घुल जाती है।",
+                q: "\"यदि आप चीनी को पानी में मिलाते हैं, तो वह घुल जाती है।\"",
+                options: [
+                    "If you mixed sugar in water, it dissolves.",
+                    "If you mix sugar in water, it dissolves.",
+                    "If you mix sugar in water, it dissolved.",
+                    "If you will mix sugar in water, it dissolves."
+                ],
+                ans: 1,
+                note: "वैज्ञानिक नियम होने के कारण दोनों भाग Present Simple (mix और dissolves) में हैं।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि वह तनाव में होता है, तो वह नाखून चबाता है।",
+                q: "\"यदि वह तनाव में होता है, तो वह नाखून चबाता है।\"",
+                options: [
+                    "If he was stressed, he bites his nails.",
+                    "If he is stressed, he bit his nails.",
+                    "If he is stressed, he bites his nails.",
+                    "If he will be stressed, he bites his nails."
+                ],
+                ans: 2,
+                note: "आदत को दर्शाने के लिए दोनों तरफ Present Simple (is और bites) का प्रयोग हुआ है।"
+            },
+            {
+                type: "Zero Conditional",
+                speakText: "यदि आप धूप में बहुत देर रहते हैं, तो आपकी त्वचा जल जाती है।",
+                q: "\"यदि आप धूप में बहुत देर रहते हैं, तो आपकी त्वचा जल जाती है।\"",
+                options: [
+                    "If you stayed in the sun too long, your skin burns.",
+                    "If you stay in the sun too long, your skin burned.",
+                    "If you will stay in the sun too long, your skin burns.",
+                    "If you stay in the sun too long, your skin burns."
+                ],
+                ans: 3,
+                note: "सामान्य परिणाम के लिए stay और burns (Present Simple) का उपयोग सही है।"
+            },
+            // भाग 2: First Conditional (26 से 50)
+            {
+                type: "First Conditional",
+                speakText: "यदि तुम कठिन परिश्रम करोगे, तो तुम पास हो जाओगे।",
+                q: "\"यदि तुम कठिन परिश्रम करोगे, तो तुम पास हो जाओगे।\"",
+                options: [
+                    "If you work hard, you will pass.",
+                    "If you will work hard, you will pass.",
+                    "If you worked hard, you will pass.",
+                    "If you work hard, you would pass."
+                ],
+                ans: 0,
+                note: "भले ही हिंदी के दोनों वाक्यों में 'गा/गे' है, लेकिन अंग्रेजी में If के साथ Present Simple (work) और दूसरे भाग में will pass आता है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि बारिश होगी, तो हम घर पर ही रहेंगे।",
+                q: "\"यदि बारिश होगी, तो हम घर पर ही रहेंगे।\"",
+                options: [
+                    "If it will rain, we will stay at home.",
+                    "If it rains, we will stay at home.",
+                    "If it rained, we will stay at home.",
+                    "If it rains, we would stay at home."
+                ],
+                ans: 1,
+                note: "If के साथ will rain लगाना गलत है (विकल्प A), इसलिए If it rains (Present) और will stay सही है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि वह मुझे बुलाएगी, तो मैं जाऊँगा।",
+                q: "\"यदि वह मुझे बुलाएगी, तो मैं जाऊँगा।\"",
+                options: [
+                    "If she will call me, I will go.",
+                    "If she called me, I will go.",
+                    "If she calls me, I will go.",
+                    "If she calls me, I would go."
+                ],
+                ans: 2,
+                note: "She के साथ Present Simple में calls और मुख्य वाक्य में will go का प्रयोग सही है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि तुम जल्दी नहीं करोगे, तो तुम्हारी ट्रेन छूट जाएगी।",
+                q: "\"यदि तुम जल्दी नहीं करोगे, तो तुम्हारी ट्रेन छूट जाएगी।\"",
+                options: [
+                    "If you won't hurry, you will miss your train.",
+                    "If you didn't hurry, you will miss your train.",
+                    "If you don't hurry, you would miss your train.",
+                    "If you don't hurry, you will miss your train."
+                ],
+                ans: 3,
+                note: "नकारात्मक शर्त के लिए If के साथ don't hurry (Present) और परिणाम के लिए will miss का प्रयोग हुआ है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि मेरे पास समय होगा, तो मैं तुम्हारी मदद करूँगा।",
+                q: "\"यदि मेरे पास समय होगा, तो मैं तुम्हारी मदद करूँगा।\"",
+                options: [
+                    "If I have time, I will help you.",
+                    "If I will have time, I will help you.",
+                    "If I had time, I will help you.",
+                    "If I have time, I would help you."
+                ],
+                ans: 0,
+                note: "भविष्य में समय होने की शर्त के लिए If I have (Present) और will help सही है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि वे मैच जीतेंगे, तो वे पार्टी देंगे।",
+                q: "\"यदि वे मैच जीतेंगे, तो वे पार्टी देंगे।\"",
+                options: [
+                    "If they will win the match, they will throw a party.",
+                    "If they win the match, they will throw a party.",
+                    "If they won the match, they will throw a party.",
+                    "If they win the match, they would throw a party."
+                ],
+                ans: 1,
+                note: "If clause में Present Simple (win) और Main clause में will throw का प्रयोग हुआ है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि तुम यह दवा लोगे, तो तुम बेहतर महसूस करोगे।",
+                q: "\"यदि तुम यह दवा लोगे, तो तुम बेहतर महसूस करोगे।\"",
+                options: [
+                    "If you will take this medicine, you will feel better.",
+                    "If you took this medicine, you will feel better.",
+                    "If you take this medicine, you will feel better.",
+                    "If you take this medicine, you would feel better."
+                ],
+                ans: 2,
+                note: "शर्त के लिए take (Present) और भविष्य के परिणाम के लिए will feel सही है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि वह सच नहीं बोलेगा, तो मैं उसे माफ नहीं करूँगा।",
+                q: "\"यदि वह सच नहीं बोलेगा, तो मैं उसे माफ नहीं करूँगा।\"",
+                options: [
+                    "If he won't tell the truth, I won't forgive him.",
+                    "If he didn't tell the truth, I won't forgive him.",
+                    "If he doesn't tell the truth, I wouldn't forgive him.",
+                    "If he doesn't tell the truth, I won't forgive him."
+                ],
+                ans: 3,
+                note: "He के साथ Present Simple नकारात्मक में doesn't tell और दूसरे भाग में won't forgive (will not) का प्रयोग हुआ है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि कल मौसम अच्छा रहेगा, तो हम पिकनिक पर जाएंगे।",
+                q: "\"यदि कल मौसम अच्छा रहेगा, तो हम पिकनिक पर जाएंगे।\"",
+                options: [
+                    "If the weather is good tomorrow, we will go for a picnic.",
+                    "If the weather will be good tomorrow, we will go for a picnic.",
+                    "If the weather was good tomorrow, we will go for a picnic.",
+                    "If the weather is good tomorrow, we would go for a picnic."
+                ],
+                ans: 0,
+                note: "Tomorrow होने के बावजूद If के साथ Present Simple (is) और दूसरे भाग में will go लगेगा।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि तुम मेरी बात नहीं सुनोगे, तो तुम पछताओगे।",
+                q: "\"यदि तुम मेरी बात नहीं सुनोगे, तो तुम पछताओगे।\"",
+                options: [
+                    "If you won't listen to me, you will regret it.",
+                    "If you don't listen to me, you will regret it.",
+                    "If you didn't listen to me, you will regret it.",
+                    "If you don't listen to me, you would regret it."
+                ],
+                ans: 1,
+                note: "If के साथ don't listen (Present) और परिणाम में will regret का प्रयोग सही है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि मुझे नौकरी मिल जाएगी, तो मैं एक नई कार खरीदूँगा।",
+                q: "\"यदि मुझे नौकरी मिल जाएगी, तो मैं एक नई कार खरीदूँगा।\"",
+                options: [
+                    "If I will get the job, I will buy a new car.",
+                    "If I got the job, I will buy a new car.",
+                    "If I get the job, I will buy a new car.",
+                    "If I get the job, I would buy a new car."
+                ],
+                ans: 2,
+                note: "संभावित भविष्य की शर्त के लिए If I get और I will buy का संयोजन सही है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि वह देर से आएगा, तो शिक्षक उसे दंडित करेंगे।",
+                q: "\"यदि वह देर से आएगा, तो शिक्षक उसे दंडित करेंगे।\"",
+                options: [
+                    "If he will come late, the teacher will punish him.",
+                    "If he came late, the teacher will punish him.",
+                    "If he comes late, the teacher would punish him.",
+                    "If he comes late, the teacher will punish him."
+                ],
+                ans: 3,
+                note: "If he comes (Present Simple) और will punish (Future Simple) नियम के अनुसार सही है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि तुम मुझे पैसे दोगे, तो मैं तुम्हें किताब दूँगा।",
+                q: "\"यदि तुम मुझे पैसे दोगे, तो मैं तुम्हें किताब दूँगा।\"",
+                options: [
+                    "If you give me money, I will give you the book.",
+                    "If you will give me money, I will give you the book.",
+                    "If you gave me money, I will give you the book.",
+                    "If you give me money, I would give you the book."
+                ],
+                ans: 0,
+                note: "शर्त वाले भाग में give (Present) और मुख्य भाग में will give का प्रयोग हुआ है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि हम अभी निकलेंगे, तो हम समय पर पहुंच जाएंगे।",
+                q: "\"यदि हम अभी निकलेंगे, तो हम समय पर पहुंच जाएंगे।\"",
+                options: [
+                    "If we will leave now, we will reach on time.",
+                    "If we leave now, we will reach on time.",
+                    "If we left now, we will reach on time.",
+                    "If we leave now, we would reach on time."
+                ],
+                ans: 1,
+                note: "If we leave (Present) और will reach (Future) का प्रयोग सही है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि तुम जंक फूड खाओगे, तो तुम बीमार पड़ जाओगे।",
+                q: "\"यदि तुम जंक फूड खाओगे, तो तुम बीमार पड़ जाओगे।\"",
+                options: [
+                    "If you will eat junk food, you will fall sick.",
+                    "If you ate junk food, you will fall sick.",
+                    "If you eat junk food, you will fall sick.",
+                    "If you eat junk food, you would fall sick."
+                ],
+                ans: 2,
+                note: "भविष्य के संभावित परिणाम के लिए eat और will fall सही विकल्प है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि वह मुझसे पूछेगी, तो मैं उसे सब कुछ बता दूँगा।",
+                q: "\"यदि वह मुझसे पूछेगी, तो मैं उसे सब कुछ बता दूँगा।\"",
+                options: [
+                    "If she will ask me, I will tell her everything.",
+                    "If she asked me, I will tell her everything.",
+                    "If she asks me, I would tell her everything.",
+                    "If she asks me, I will tell her everything."
+                ],
+                ans: 3,
+                note: "If she asks (Present Simple) के साथ I will tell (Future Simple) का प्रयोग हुआ है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि तुम दरवाजा बंद नहीं करोगे, तो मच्छर अंदर आ जाएंगे।",
+                q: "\"यदि तुम दरवाजा बंद नहीं करोगे, तो मच्छर अंदर आ जाएंगे।\"",
+                options: [
+                    "If you don't close the door, mosquitoes will come inside.",
+                    "If you won't close the door, mosquitoes will come inside.",
+                    "If you didn't close the door, mosquitoes will come inside.",
+                    "If you don't close the door, mosquitoes would come inside."
+                ],
+                ans: 0,
+                note: "don't close (Present) और will come (Future) First Conditional के नियम को पूरा करते हैं।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि वह अभ्यास करेगा, तो वह अच्छा गाएगा।",
+                q: "\"यदि वह अभ्यास करेगा, तो वह अच्छा गाएगा।\"",
+                options: [
+                    "If he will practice, he will sing well.",
+                    "If he practices, he will sing well.",
+                    "If he practiced, he will sing well.",
+                    "If he practices, he would sing well."
+                ],
+                ans: 1,
+                note: "He के साथ practices (Present) और will sing सही है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि तुम मुझे आमंत्रित करोगे, तो मैं पार्टी में आऊँगा।",
+                q: "\"यदि तुम मुझे आमंत्रित करोगे, तो मैं पार्टी में आऊँगा।\"",
+                options: [
+                    "If you will invite me, I will come to the party.",
+                    "If you invited me, I will come to the party.",
+                    "If you invite me, I will come to the party.",
+                    "If you invite me, I would come to the party."
+                ],
+                ans: 2,
+                note: "If you invite (Present) और I will come (Future) सही संरचना है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि भारत यह मैच जीतेगा, तो वह फाइनल में पहुंच जाएगा।",
+                q: "\"यदि भारत यह मैच जीतेगा, तो वह फाइनल में पहुंच जाएगा।\"",
+                options: [
+                    "If India will win this match, it will reach the final.",
+                    "If India won this match, it will reach the final.",
+                    "If India wins this match, it would reach the final.",
+                    "If India wins this match, it will reach the final."
+                ],
+                ans: 3,
+                note: "India एकवचन है, इसलिए wins (Present) और दूसरे भाग में will reach का प्रयोग हुआ है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि तुम फोन का उपयोग बंद नहीं करोगे, तो तुम्हारी आँखें खराब हो जाएंगी।",
+                q: "\"यदि तुम फोन का उपयोग बंद नहीं करोगे, तो तुम्हारी आँखें खराब हो जाएंगी।\"",
+                options: [
+                    "If you don't stop using the phone, your eyes will get damaged.",
+                    "If you won't stop using the phone, your eyes will get damaged.",
+                    "If you didn't stop using the phone, your eyes will get damaged.",
+                    "If you don't stop using the phone, your eyes would get damaged."
+                ],
+                ans: 0,
+                note: "शर्त में don't stop (Present) और परिणाम में will get का प्रयोग सही है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि मैं बाजार जाऊँगा, तो मैं तुम्हारे लिए फल लाऊँगा।",
+                q: "\"यदि मैं बाजार जाऊँगा, तो मैं तुम्हारे लिए फल लाऊँगा।\"",
+                options: [
+                    "If I will go to the market, I will bring fruits for you.",
+                    "If I go to the market, I will bring fruits for you.",
+                    "If I went to the market, I will bring fruits for you.",
+                    "If I go to the market, I would bring fruits for you."
+                ],
+                ans: 1,
+                note: "If I go (Present Simple) और I will bring (Future Simple) सही है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि वह कड़ी मेहनत करेगी, तो वह सफल होगी।",
+                q: "\"यदि वह कड़ी मेहनत करेगी, तो वह सफल होगी।\"",
+                options: [
+                    "If she will work hard, she will succeed.",
+                    "If she worked hard, she will succeed.",
+                    "If she works hard, she will succeed.",
+                    "If she works hard, she would succeed."
+                ],
+                ans: 2,
+                note: "If she works (Present) और she will succeed (Future) का प्रयोग नियम के अनुसार है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि तुम आग से खेलोगे, तो तुम अपना हाथ जला लोगे।",
+                q: "\"यदि तुम आग से खेलोगे, तो तुम अपना हाथ जला लोगे।\"",
+                options: [
+                    "If you will play with fire, you will burn your hand.",
+                    "If you played with fire, you will burn your hand.",
+                    "If you play with fire, you would burn your hand.",
+                    "If you play with fire, you will burn your hand."
+                ],
+                ans: 3,
+                note: "चेतावनी देने के लिए play (Present) और will burn (Future) का उपयोग सही है।"
+            },
+            {
+                type: "First Conditional",
+                speakText: "यदि वे हमें बुलाएंगे, तो हम उनकी मदद करेंगे।",
+                q: "\"यदि वे हमें बुलाएंगे, तो हम उनकी मदद करेंगे।\"",
+                options: [
+                    "If they call us, we will help them.",
+                    "If they will call us, we will help them.",
+                    "If they called us, we will help them.",
+                    "If they call us, we would help them."
+                ],
+                ans: 0,
+                note: "If they call (Present) और we will help (Future) सही संरचना है।"
+            },
+            // भाग 3: Second Conditional (51 से 75)
+            {
+                type: "Second Conditional",
+                speakText: "यदि मैं पक्षी होता, तो मैं आसमान में उड़ता।",
+                q: "\"यदि मैं पक्षी होता, तो मैं आसमान में उड़ता।\"",
+                options: [
+                    "If I was a bird, I will fly in the sky.",
+                    "If I were a bird, I would fly in the sky.",
+                    "If I am a bird, I would fly in the sky.",
+                    "If I were a bird, I will fly in the sky."
+                ],
+                ans: 1,
+                note: "काल्पनिक स्थिति (जो सच नहीं है) में I के साथ भी were लगता है, और दूसरे भाग में would fly आता है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि मेरे पास बहुत सारा पैसा होता, तो मैं एक महल खरीदता।",
+                q: "\"यदि मेरे पास बहुत सारा पैसा होता, तो मैं एक महल खरीदता।\"",
+                options: [
+                    "If I have a lot of money, I would buy a palace.",
+                    "If I had a lot of money, I will buy a palace.",
+                    "If I had a lot of money, I would buy a palace.",
+                    "If I would have a lot of money, I bought a palace."
+                ],
+                ans: 2,
+                note: "'पास होता' (काल्पनिक अधिकार) के लिए had (Past Simple) और परिणाम के लिए would buy का प्रयोग हुआ है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि मैं प्रधानमंत्री होता, तो मैं भ्रष्टाचार खत्म कर देता।",
+                q: "\"यदि मैं प्रधानमंत्री होता, तो मैं भ्रष्टाचार खत्म कर देता।\"",
+                options: [
+                    "If I am the Prime Minister, I would end corruption.",
+                    "If I were the Prime Minister, I will end corruption.",
+                    "If I was the Prime Minister, I ended corruption.",
+                    "If I were the Prime Minister, I would end corruption."
+                ],
+                ans: 3,
+                note: "कोरी कल्पना के लिए If I were और would end का प्रयोग व्याकरण की दृष्टि से शुद्ध है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि मैं तुम्हारी जगह होता, तो मैं यह नौकरी स्वीकार कर लेता।",
+                q: "\"यदि मैं तुम्हारी जगह होता, तो मैं यह नौकरी स्वीकार कर लेता।\"",
+                options: [
+                    "If I were you, I would accept this job.",
+                    "If I was you, I will accept this job.",
+                    "If I am you, I would accept this job.",
+                    "If I were you, I will accept this job."
+                ],
+                ans: 0,
+                note: "सलाह देने के लिए If I were you एक मानक वाक्यांश है, जिसके साथ would + V1 (would accept) लगता है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि वह यहाँ होता, तो वह हमारी मदद करता।",
+                q: "\"यदि वह यहाँ होता, तो वह हमारी मदद करता।\"",
+                options: [
+                    "If he is here, he would help us.",
+                    "If he were here, he would help us.",
+                    "If he was here, he will help us.",
+                    "If he were here, he will help us."
+                ],
+                ans: 1,
+                note: "वर्तमान की अवास्तविक स्थिति के लिए he के साथ भी were और दूसरे भाग में would help का प्रयोग हुआ है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि मुझे उसका नंबर पता होता, तो मैं उसे फोन करता।",
+                q: "\"यदि मुझे उसका नंबर पता होता, तो मैं उसे फोन करता।\"",
+                options: [
+                    "If I know her number, I would call her.",
+                    "If I knew her number, I will call her.",
+                    "If I knew her number, I would call her.",
+                    "If I would know her number, I called her."
+                ],
+                ans: 2,
+                note: "Know का Past रूप knew और मुख्य वाक्य में would call का प्रयोग सही है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि मैं लॉटरी जीत जाता, तो मैं दुनिया की सैर करता।",
+                q: "\"यदि मैं लॉटरी जीत जाता, तो मैं दुनिया की सैर करता।\"",
+                options: [
+                    "If I win the lottery, I would travel the world.",
+                    "If I won the lottery, I will travel the world.",
+                    "If I would win the lottery, I traveled the world.",
+                    "If I won the lottery, I would travel the world."
+                ],
+                ans: 3,
+                note: "कम संभावना वाली कल्पना के लिए won (V2) और would travel का उपयोग हुआ है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि वह अंग्रेजी बोलती, तो उसे अच्छी नौकरी मिल जाती।",
+                q: "\"यदि वह अंग्रेजी बोलती, तो उसे अच्छी नौकरी मिल जाती।\"",
+                options: [
+                    "If she spoke English, she would get a good job.",
+                    "If she speaks English, she would get a good job.",
+                    "If she spoke English, she will get a good job.",
+                    "If she would speak English, she got a good job."
+                ],
+                ans: 0,
+                note: "Speak का Past रूप spoke (V2) और दूसरे भाग में would get सही है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि मेरे पास पंख होते, तो मैं तुम्हारे पास उड़कर आ जाता।",
+                q: "\"यदि मेरे पास पंख होते, तो मैं तुम्हारे पास उड़कर आ जाता।\"",
+                options: [
+                    "If I have wings, I would fly to you.",
+                    "If I had wings, I would fly to you.",
+                    "If I had wings, I will fly to you.",
+                    "If I would have wings, I flew to you."
+                ],
+                ans: 1,
+                note: "असंभव कल्पना के लिए had (Past) और would fly का प्रयोग किया गया है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि तुम कम खाते, तो तुम पतले हो जाते।",
+                q: "\"यदि तुम कम खाते, तो तुम पतले हो जाते।\"",
+                options: [
+                    "If you eat less, you would become thin.",
+                    "If you ate less, you will become thin.",
+                    "If you ate less, you would become thin.",
+                    "If you would eat less, you became thin."
+                ],
+                ans: 2,
+                note: "Eat का Past रूप ate (V2) और परिणाम में would become का प्रयोग सही है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि मैं राजा होता, तो मैं गरीबों की मदद करता।",
+                q: "\"यदि मैं राजा होता, तो मैं गरीबों की मदद करता।\"",
+                options: [
+                    "If I am a king, I would help the poor.",
+                    "If I were a king, I will help the poor.",
+                    "If I was a king, I helped the poor.",
+                    "If I were a king, I would help the poor."
+                ],
+                ans: 3,
+                note: "काल्पनिक पद के लिए If I were और would help का उपयोग सही है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि वह तेज दौड़ता, तो वह रेस जीत जाता।",
+                q: "\"यदि वह तेज दौड़ता, तो वह रेस जीत जाता।\"",
+                options: [
+                    "If he ran fast, he would win the race.",
+                    "If he runs fast, he would win the race.",
+                    "If he ran fast, he will win the race.",
+                    "If he would run fast, he won the race."
+                ],
+                ans: 0,
+                note: "Run का Past रूप ran (V2) और would win का संयोजन सही है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि मेरे पास कार होती, तो मैं तुम्हें घर छोड़ देता।",
+                q: "\"यदि मेरे पास कार होती, तो मैं तुम्हें घर छोड़ देता।\"",
+                options: [
+                    "If I have a car, I would drop you home.",
+                    "If I had a car, I would drop you home.",
+                    "If I had a car, I will drop you home.",
+                    "If I would have a car, I dropped you home."
+                ],
+                ans: 1,
+                note: "वर्तमान में कार न होने की कल्पना के लिए had और would drop सही है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि बारिश रुक जाती, तो हम बाहर खेलते।",
+                q: "\"यदि बारिश रुक जाती, तो हम बाहर खेलते।\"",
+                options: [
+                    "If the rain stops, we would play outside.",
+                    "If the rain stopped, we will play outside.",
+                    "If the rain stopped, we would play outside.",
+                    "If the rain would stop, we played outside."
+                ],
+                ans: 2,
+                note: "Stop का Past रूप stopped (V2) और would play का प्रयोग हुआ है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि मैं तुमसे शादी करता, तो मैं बहुत खुश होता।",
+                q: "\"यदि मैं तुमसे शादी करता, तो मैं बहुत खुश होता।\"",
+                options: [
+                    "If I marry you, I would be very happy.",
+                    "If I married you, I will be very happy.",
+                    "If I would marry you, I was very happy.",
+                    "If I married you, I would be very happy."
+                ],
+                ans: 3,
+                note: "काल्पनिक स्थिति के लिए married (V2) और would be का उपयोग सही है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि वह झूठ न बोलता, तो सब उस पर विश्वास करते।",
+                q: "\"यदि वह झूठ न बोलता, तो सब उस पर विश्वास करते।\"",
+                options: [
+                    "If he didn't lie, everyone would trust him.",
+                    "If he doesn't lie, everyone would trust him.",
+                    "If he didn't lie, everyone will trust him.",
+                    "If he wouldn't lie, everyone trusted him."
+                ],
+                ans: 0,
+                note: "Past Simple के नकारात्मक रूप में didn't lie और मुख्य वाक्य में would trust का प्रयोग हुआ है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि मैं अमीर होता, तो मैं एक द्वीप खरीदता।",
+                q: "\"यदि मैं अमीर होता, तो मैं एक द्वीप खरीदता।\"",
+                options: [
+                    "If I am rich, I would buy an island.",
+                    "If I were rich, I would buy an island.",
+                    "If I were rich, I will buy an island.",
+                    "If I was rich, I bought an island."
+                ],
+                ans: 1,
+                note: "कल्पना के लिए If I were और would buy सही संरचना है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि हमारे पास अधिक समय होता, तो हम रुक जाते।",
+                q: "\"यदि हमारे पास अधिक समय होता, तो हम रुक जाते।\"",
+                options: [
+                    "If we have more time, we would stay.",
+                    "If we had more time, we will stay.",
+                    "If we had more time, we would stay.",
+                    "If we would have more time, we stayed."
+                ],
+                ans: 2,
+                note: "Had (Past Simple) और would stay का प्रयोग नियम के अनुसार है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि वह मेरी दोस्त होती, तो मैं उसे सच बता देता।",
+                q: "\"यदि वह मेरी दोस्त होती, तो मैं उसे सच बता देता।\"",
+                options: [
+                    "If she is my friend, I would tell her the truth.",
+                    "If she were my friend, I will tell her the truth.",
+                    "If she was my friend, I told her the truth.",
+                    "If she were my friend, I would tell her the truth."
+                ],
+                ans: 3,
+                note: "अवास्तविक स्थिति के लिए she के साथ were और would tell सही है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि तुम मुझे सच बताते, तो मैं तुम्हारी मदद करता।",
+                q: "\"यदि तुम मुझे सच बताते, तो मैं तुम्हारी मदद करता।\"",
+                options: [
+                    "If you told me the truth, I would help you.",
+                    "If you tell me the truth, I would help you.",
+                    "If you told me the truth, I will help you.",
+                    "If you would tell me the truth, I helped you."
+                ],
+                ans: 0,
+                note: "Tell का Past रूप told (V2) और would help का प्रयोग हुआ है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि मैं भूत देखता, तो मैं भाग जाता।",
+                q: "\"यदि मैं भूत देखता, तो मैं भाग जाता।\"",
+                options: [
+                    "If I see a ghost, I would run away.",
+                    "If I saw a ghost, I would run away.",
+                    "If I saw a ghost, I will run away.",
+                    "If I would see a ghost, I ran away."
+                ],
+                ans: 1,
+                note: "See का Past रूप saw (V2) और would run का उपयोग सही है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि वह थोड़ा और प्रयास करता, तो वह सफल हो जाता।",
+                q: "\"यदि वह थोड़ा और प्रयास करता, तो वह सफल हो जाता।\"",
+                options: [
+                    "If he tries a little more, he would succeed.",
+                    "If he tried a little more, he will succeed.",
+                    "If he tried a little more, he would succeed.",
+                    "If he would try a little more, he succeeded."
+                ],
+                ans: 2,
+                note: "Try का Past रूप tried (V2) और would succeed सही विकल्प है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि मैं अदृश्य होता, तो मैं सब कुछ देख सकता।",
+                q: "\"यदि मैं अदृश्य होता, तो मैं सब कुछ देख सकता।\"",
+                options: [
+                    "If I am invisible, I could see everything.",
+                    "If I were invisible, I can see everything.",
+                    "If I was invisible, I saw everything.",
+                    "If I were invisible, I could see everything."
+                ],
+                ans: 3,
+                note: "क्षमता दर्शाने के लिए would के स्थान पर could + V1 (could see) का प्रयोग किया जा सकता है, और कल्पना के लिए were लगा है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि तुम मेरे भाई होते, तो मैं तुम्हें पीटता।",
+                q: "\"यदि तुम मेरे भाई होते, तो मैं तुम्हें पीटता।\"",
+                options: [
+                    "If you were my brother, I would beat you.",
+                    "If you are my brother, I would beat you.",
+                    "If you were my brother, I will beat you.",
+                    "If you was my brother, I beat you."
+                ],
+                ans: 0,
+                note: "काल्पनिक रिश्ते के लिए If you were और would beat का प्रयोग हुआ है।"
+            },
+            {
+                type: "Second Conditional",
+                speakText: "यदि पृथ्वी घूमना बंद कर दे, तो क्या होगा?",
+                q: "\"यदि पृथ्वी घूमना बंद कर दे, तो क्या होगा?\"",
+                options: [
+                    "If the Earth stops rotating, what would happen?",
+                    "If the Earth stopped rotating, what would happen?",
+                    "If the Earth stopped rotating, what will happen?",
+                    "If the Earth would stop rotating, what happened?"
+                ],
+                ans: 1,
+                note: "असंभव स्थिति के लिए stopped (V2) और प्रश्नवाचक परिणाम के लिए what would happen सही है।"
+            },
+            // भाग 4: Third Conditional (76 से 100)
+            {
+                type: "Third Conditional",
+                speakText: "यदि तुमने कठिन परिश्रम किया होता, तो तुम पास हो गए होते।",
+                q: "\"यदि तुमने कठिन परिश्रम किया होता, तो तुम पास हो गए होते।\"",
+                options: [
+                    "If you worked hard, you would have passed.",
+                    "If you had worked hard, you would pass.",
+                    "If you had worked hard, you would have passed.",
+                    "If you would have worked hard, you had passed."
+                ],
+                ans: 2,
+                note: "भूतकाल की अधूरी शर्त के लिए had worked (had + V3) और परिणाम के लिए would have passed (would have + V3) का प्रयोग सही है।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि वह समय पर स्टेशन पहुँचता, तो उसकी ट्रेन नहीं छूटती।",
+                q: "\"यदि वह समय पर स्टेशन पहुँचता, तो उसकी ट्रेन नहीं छूटती।\"",
+                options: [
+                    "If he reached the station on time, he wouldn't have missed the train.",
+                    "If he had reached the station on time, he wouldn't miss the train.",
+                    "If he would have reached the station on time, he hadn't missed the train.",
+                    "If he had reached the station on time, he wouldn't have missed the train."
+                ],
+                ans: 3,
+                note: "had reached (Past Perfect) और नकारात्मक परिणाम के लिए wouldn't have missed का प्रयोग हुआ है।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि तुमने मुझे बताया होता, तो मैं तुम्हारी मदद कर देता।",
+                q: "\"यदि तुमने मुझे बताया होता, तो मैं तुम्हारी मदद कर देता।\"",
+                options: [
+                    "If you had told me, I would have helped you.",
+                    "If you told me, I would have helped you.",
+                    "If you had told me, I would help you.",
+                    "If you would have told me, I had helped you."
+                ],
+                ans: 0,
+                note: "had told (had + V3) और would have helped (would have + V3) Third Conditional के नियम को पूरा करते हैं।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि बारिश न हुई होती, तो हम मैच जीत गए होते।",
+                q: "\"यदि बारिश न हुई होती, तो हम मैच जीत गए होते।\"",
+                options: [
+                    "If it didn't rain, we would have won the match.",
+                    "If it hadn't rained, we would have won the match.",
+                    "If it hadn't rained, we would win the match.",
+                    "If it wouldn't have rained, we had won the match."
+                ],
+                ans: 1,
+                note: "नकारात्मक Past Perfect (hadn't rained) के साथ would have won सही है।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि उसने तेज गाड़ी न चलाई होती, तो दुर्घटना न हुई होती।",
+                q: "\"यदि उसने तेज गाड़ी न चलाई होती, तो दुर्घटना न हुई होती।\"",
+                options: [
+                    "If he didn't drive fast, the accident wouldn't have happened.",
+                    "If he hadn't driven fast, the accident wouldn't happen.",
+                    "If he hadn't driven fast, the accident wouldn't have happened.",
+                    "If he wouldn't have driven fast, the accident hadn't happened."
+                ],
+                ans: 2,
+                note: "Drive की तीसरी फॉर्म driven (hadn't driven) और wouldn't have happened का प्रयोग हुआ है।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि मेरे पास पैसे होते (भूतकाल में), तो मैंने वह घर खरीद लिया होता।",
+                q: "\"यदि मेरे पास पैसे होते (भूतकाल में), तो मैंने वह घर खरीद लिया होता।\"",
+                options: [
+                    "If I had money, I would have bought that house.",
+                    "If I have had money, I would bought that house.",
+                    "If I would have had money, I had bought that house.",
+                    "If I had had money, I would have bought that house."
+                ],
+                ans: 3,
+                note: "Past Perfect में सहायक क्रिया had और मुख्य क्रिया have की तीसरी फॉर्म had मिलकर had had बनता है, जिसके साथ would have bought लगता है।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि तुमने दवा ली होती, तो तुम ठीक हो गए होते।",
+                q: "\"यदि तुमने दवा ली होती, तो तुम ठीक हो गए होते।\"",
+                options: [
+                    "If you had taken the medicine, you would have recovered.",
+                    "If you took the medicine, you would have recovered.",
+                    "If you had taken the medicine, you would recover.",
+                    "If you would have taken the medicine, you had recovered."
+                ],
+                ans: 0,
+                note: "had taken (had + V3) और would have recovered (would have + V3) सही संरचना है।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि वह पार्टी में आई होती, तो मुझे बहुत खुशी होती।",
+                q: "\"यदि वह पार्टी में आई होती, तो मुझे बहुत खुशी होती।\"",
+                options: [
+                    "If she came to the party, I would have been very happy.",
+                    "If she had come to the party, I would have been very happy.",
+                    "If she had come to the party, I would be very happy.",
+                    "If she would have come to the party, I had been very happy."
+                ],
+                ans: 1,
+                note: "had come (V3) और 'होता' के लिए would have been (be की V3 फॉर्म been) का प्रयोग सही है।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि तुमने मुझे आमंत्रित किया होता, तो मैं जरूर आया होता।",
+                q: "\"यदि तुमने मुझे आमंत्रित किया होता, तो मैं जरूर आया होता।\"",
+                options: [
+                    "If you invited me, I would have definitely come.",
+                    "If you had invited me, I would definitely come.",
+                    "If you had invited me, I would have definitely come.",
+                    "If you would have invited me, I had definitely come."
+                ],
+                ans: 2,
+                note: "had invited और would have... come (come की तीसरी फॉर्म भी come होती है) का प्रयोग सही है।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि उसने मेरी सलाह मानी होती, तो वह मुसीबत में न पड़ता।",
+                q: "\"यदि उसने मेरी सलाह मानी होती, तो वह मुसीबत में न पड़ता।\"",
+                options: [
+                    "If he followed my advice, he wouldn't have got into trouble.",
+                    "If he had followed my advice, he wouldn't get into trouble.",
+                    "If he would have followed my advice, he hadn't got into trouble.",
+                    "If he had followed my advice, he wouldn't have got into trouble."
+                ],
+                ans: 3,
+                note: "had followed और wouldn't have got (get की V3 फॉर्म got/gotten) सही है।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि मैं कल जल्दी सो गया होता, तो मैं आज देर से न उठता।",
+                q: "\"यदि मैं कल जल्दी सो गया होता, तो मैं आज देर से न उठता।\"",
+                options: [
+                    "If I had slept early yesterday, I wouldn't have woken up late today.",
+                    "If I slept early yesterday, I wouldn't have woken up late today.",
+                    "If I had slept early yesterday, I wouldn't wake up late today.",
+                    "If I would have slept early yesterday, I hadn't woken up late today."
+                ],
+                ans: 0,
+                note: "Sleep की V3 slept (had slept) और wake की V3 woken (wouldn't have woken) का प्रयोग हुआ है।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि उन्होंने अच्छा खेला होता, तो वे ट्रॉफी जीत गए होते।",
+                q: "\"यदि उन्होंने अच्छा खेला होता, तो वे ट्रॉफी जीत गए होते।\"",
+                options: [
+                    "If they played well, they would have won the trophy.",
+                    "If they had played well, they would have won the trophy.",
+                    "If they had played well, they would win the trophy.",
+                    "If they would have played well, they had won the trophy."
+                ],
+                ans: 1,
+                note: "had played और would have won (win की V3 won) सही संयोजन है।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि तुमने दरवाजा बंद किया होता, तो चोर अंदर न आया होता।",
+                q: "\"यदि तुमने दरवाजा बंद किया होता, तो चोर अंदर न आया होता।\"",
+                options: [
+                    "If you locked the door, the thief wouldn't have entered.",
+                    "If you had locked the door, the thief wouldn't enter.",
+                    "If you had locked the door, the thief wouldn't have entered.",
+                    "If you would have locked the door, the thief hadn't entered."
+                ],
+                ans: 2,
+                note: "had locked और wouldn't have entered नियम के अनुसार बिल्कुल सही है।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि मुझे पता होता कि तुम बीमार हो, तो मैं तुमसे मिलने आता।",
+                q: "\"यदि मुझे पता होता कि तुम बीमार हो, तो मैं तुमसे मिलने आता।\"",
+                options: [
+                    "If I knew that you were sick, I would have visited you.",
+                    "If I had known that you were sick, I would visit you.",
+                    "If I would have known that you were sick, I had visited you.",
+                    "If I had known that you were sick, I would have visited you."
+                ],
+                ans: 3,
+                note: "Know की V3 known (had known) और would have visited का प्रयोग हुआ है।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि वह झूठ न बोली होती, तो मैं उस पर भरोसा कर लेता।",
+                q: "\"यदि वह झूठ न बोली होती, तो मैं उस पर भरोसा कर लेता।\"",
+                options: [
+                    "If she hadn't lied, I would have trusted her.",
+                    "If she didn't lie, I would have trusted her.",
+                    "If she hadn't lied, I would trust her.",
+                    "If she wouldn't have lied, I had trusted her."
+                ],
+                ans: 0,
+                note: "hadn't lied और would have trusted सही विकल्प है।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि तुमने टिकट बुक कर लिया होता, तो हमें सीट मिल गई होती।",
+                q: "\"यदि तुमने टिकट बुक कर लिया होता, तो हमें सीट मिल गई होती।\"",
+                options: [
+                    "If you booked the ticket, we would have got the seats.",
+                    "If you had booked the ticket, we would have got the seats.",
+                    "If you had booked the ticket, we would get the seats.",
+                    "If you would have booked the ticket, we had got the seats."
+                ],
+                ans: 1,
+                note: "had booked और would have got Third Conditional के नियम का पालन करते हैं।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि मैंने पढ़ाई की होती, तो मैं डॉक्टर बन गया होता।",
+                q: "\"यदि मैंने पढ़ाई की होती, तो मैं डॉक्टर बन गया होता।\"",
+                options: [
+                    "If I studied, I would have become a doctor.",
+                    "If I had studied, I would become a doctor.",
+                    "If I had studied, I would have become a doctor.",
+                    "If I would have studied, I had become a doctor."
+                ],
+                ans: 2,
+                note: "had studied और would have become (become की तीसरी फॉर्म become होती है) सही है।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि वह समय पर अस्पताल न पहुँचता, तो वह मर गया होता।",
+                q: "\"यदि वह समय पर अस्पताल न पहुँचता, तो वह मर गया होता।\"",
+                options: [
+                    "If he didn't reach the hospital on time, he would have died.",
+                    "If he hadn't reached the hospital on time, he would die.",
+                    "If he wouldn't have reached the hospital on time, he had died.",
+                    "If he hadn't reached the hospital on time, he would have died."
+                ],
+                ans: 3,
+                note: "hadn't reached और would have died भूतकाल के परिणाम को दर्शाने के लिए सही हैं।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि तुमने मुझे पहले फोन किया होता, तो मैं रुक गया होता।",
+                q: "\"यदि तुमने मुझे पहले फोन किया होता, तो मैं रुक गया होता।\"",
+                options: [
+                    "If you had called me earlier, I would have waited.",
+                    "If you called me earlier, I would have waited.",
+                    "If you had called me earlier, I would wait.",
+                    "If you would have called me earlier, I had waited."
+                ],
+                ans: 0,
+                note: "had called और would have waited सही संरचना है।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि उसने सच बताया होता, तो पुलिस ने उसे छोड़ दिया होता।",
+                q: "\"यदि उसने सच बताया होता, तो पुलिस ने उसे छोड़ दिया होता।\"",
+                options: [
+                    "If he told the truth, the police would have released him.",
+                    "If he had told the truth, the police would have released him.",
+                    "If he had told the truth, the police would release him.",
+                    "If he would have told the truth, the police had released him."
+                ],
+                ans: 1,
+                note: "had told और would have released का उपयोग व्याकरण के अनुसार सही है।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि हमने नक्शा देखा होता, तो हम रास्ता न भटकते।",
+                q: "\"यदि हमने नक्शा देखा होता, तो हम रास्ता न भटकते।\"",
+                options: [
+                    "If we looked at the map, we wouldn't have lost our way.",
+                    "If we had looked at the map, we wouldn't lose our way.",
+                    "If we had looked at the map, we wouldn't have lost our way.",
+                    "If we would have looked at the map, we hadn't lost our way."
+                ],
+                ans: 2,
+                note: "had looked और wouldn't have lost (lose की V3 lost) सही है।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि वह गिर गई होती, तो उसे चोट लग जाती।",
+                q: "\"यदि वह गिर गई होती, तो उसे चोट लग जाती।\"",
+                options: [
+                    "If she fell, she would have got hurt.",
+                    "If she had fallen, she would get hurt.",
+                    "If she would have fallen, she had got hurt.",
+                    "If she had fallen, she would have got hurt."
+                ],
+                ans: 3,
+                note: "Fall की तीसरी फॉर्म fallen (had fallen) और would have got का प्रयोग सही है।"
+            },
+            {
+                type: "Mixed Conditional",
+                speakText: "यदि तुमने मेहनत की होती, तो आज तुम सफल होते।",
+                q: "\"यदि तुमने मेहनत की होती, तो आज तुम सफल होते। (Mixed Conditional)\"",
+                options: [
+                    "If you had worked hard, you would be successful today.",
+                    "If you worked hard, you would have been successful today.",
+                    "If you had worked hard, you will be successful today.",
+                    "If you would have worked hard, you were successful today."
+                ],
+                ans: 0,
+                note: "यह एक Mixed Conditional वाक्य है, जहाँ शर्त भूतकाल की है (had worked - Third Conditional), लेकिन उसका परिणाम वर्तमान (today) में दिख रहा है, इसलिए दूसरे भाग में would be (Second Conditional) लगा है।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि मेरे पास तुम्हारा पता होता, तो मैंने तुम्हें पत्र भेजा होता।",
+                q: "\"यदि मेरे पास तुम्हारा पता होता, तो मैंने तुम्हें पत्र भेजा होता।\"",
+                options: [
+                    "If I had your address, I would have sent you a letter.",
+                    "If I had had your address, I would have sent you a letter.",
+                    "If I had had your address, I would send you a letter.",
+                    "If I would have had your address, I had sent you a letter."
+                ],
+                ans: 1,
+                note: "भूतकाल में किसी चीज़ के पास होने की कल्पना के लिए had had और दूसरे भाग में would have sent (send की V3 sent) का प्रयोग होता है।"
+            },
+            {
+                type: "Third Conditional",
+                speakText: "यदि तुमने मुझे देखा होता, तो तुमने मुझे पहचाना होता।",
+                q: "\"यदि तुमने मुझे देखा होता, तो तुमने मुझे पहचाना होता।\"",
+                options: [
+                    "If you saw me, you would have recognized me.",
+                    "If you had seen me, you would recognize me.",
+                    "If you had seen me, you would have recognized me.",
+                    "If you would have seen me, you had recognized me."
+                ],
+                ans: 2,
+                note: "See की तीसरी फॉर्म seen (had seen) और would have recognized सही उत्तर है।"
+            }
+        ];
+
+        const labels = ["A", "B", "C", "D"];
+        const BEST_SCORE_KEY = "nks_conditional_test5_100_best_v1";
+
+        let selectedQuestionLimit = 20;
+        let selectedTimeMinutes = 5;
+        let quizData = [];
+        let userStates = [];
+        let currentIndex = 0;
+        let totalTime = 5 * 60;
+        let mainTimerInterval;
+        let activeSubTimers = [];
+        let isTestFinished = false;
+
+        function syncRecommendedTime() {
+            const qCount = parseInt(document.getElementById('q-count-select').value, 10);
+            const timeEl = document.getElementById('time-select');
+            // 10->4, 20->6, 30->8, 40->10, 50->12, 60->16, 70->18, 80->20, 90->22, 100->25/26
+            const mapTime = {
+                10: "4",
+                20: "6",
+                30: "8",
+                40: "10",
+                50: "12",
+                60: "16",
+                70: "18",
+                80: "20",
+                90: "22",
+                100: "26"
+            };
+            if (mapTime[qCount]) {
+                timeEl.value = mapTime[qCount];
+            }
+        }
+
+        function getSpokenQuestionText(item) {
+            if (item.speakText) return item.speakText;
+            const match = item.q.match(/"([^"]+)"/);
+            return match ? match[1] : item.q;
+        }
+
+        function speakText(text, lang = 'hi-IN', event) {
+            if (event) {
+                event.stopPropagation();
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = lang;
+                utter.rate = 0.92;
+                window.speechSynthesis.speak(utter);
+            }
+        }
+
+        function getBestScoreData() {
+            try {
+                return JSON.parse(localStorage.getItem(BEST_SCORE_KEY)) || null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function saveAndDisplayBestScore(score, total, pct) {
+            const prev = getBestScoreData();
+            const pctNum = parseFloat(pct);
+            let best = prev;
+            let isNewRecord = false;
+            if (!prev || pctNum > parseFloat(prev.pct) || (pctNum === parseFloat(prev.pct) && score > prev.score)) {
+                best = { score, total, pct, date: new Date().toLocaleDateString('hi-IN') };
+                localStorage.setItem(BEST_SCORE_KEY, JSON.stringify(best));
+                isNewRecord = true;
+            }
+            const startBanner = document.getElementById('start-best-record');
+            const resBanner = document.getElementById('result-best-record');
+            const text = `🏆 सर्वश्रेष्ठ रिकॉर्ड (Test 5): ${best.score}/${best.total} (${best.pct}%)`;
+            if (startBanner) {
+                startBanner.textContent = text;
+                startBanner.style.display = 'block';
+            }
+            if (resBanner) {
+                resBanner.textContent = isNewRecord
+                    ? `🎉 नया रिकॉर्ड! ${text}`
+                    : text;
+            }
+        }
+
+        function prepareRandomizedQuiz(limitCount) {
+            const cloned = baseQuizData.map(item => {
+                const correctText = item.options[item.ans];
+                const shuffledOpts = [...item.options];
+                for (let i = shuffledOpts.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffledOpts[i], shuffledOpts[j]] = [shuffledOpts[j], shuffledOpts[i]];
+                }
+                return {
+                    type: item.type,
+                    speakText: item.speakText,
+                    q: item.q,
+                    options: shuffledOpts,
+                    ans: shuffledOpts.indexOf(correctText),
+                    note: item.note || ""
+                };
+            });
+
+            // सभी 100 प्रश्नों को Random Shuffle करना
+            for (let i = cloned.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+            }
+
+            // चुनी गई संख्या (जैसे 10, 20... 100) तक slice करना और नंबरिंग 1 से limitCount तक रखना
+            const sliced = cloned.slice(0, limitCount);
+            quizData = sliced.map((item, idx) => ({
+                ...item,
+                q: `${idx + 1}. ${item.q}`
+            }));
+
+            userStates = quizData.map(() => ({
+                status: 'unanswered',
+                selected: null,
+                countdown: 3,
+                markedReview: false
+            }));
+        }
+
+        // Web Audio API Sound Effects
+        let audioCtx;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+        function playBeep(freq, duration, type = 'sine', vol = 0.25, delay = 0) {
+            if (!audioCtx) return;
+            const startTime = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, startTime);
+            gain.gain.setValueAtTime(vol, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(startTime);
+            osc.stop(startTime + duration);
+        }
+        function playLastTenSecBeep() {
+            playBeep(980, 0.22, 'square', 0.28, 0);
+        }
+        function playSuspenseTick() { playBeep(600, 0.06, 'sine', 0.12); }
+        function playCorrectSound() {
+            playBeep(523.25, 0.15, 'triangle', 0.25, 0);
+            playBeep(659.25, 0.25, 'triangle', 0.25, 0.12);
+        }
+        function playWrongSound() {
+            playBeep(220, 0.25, 'sawtooth', 0.2, 0);
+            playBeep(160, 0.35, 'sawtooth', 0.2, 0.18);
+        }
+        function playTimeUpSound() {
+            initAudio();
+            playBeep(784, 0.18, 'sawtooth', 0.28, 0);
+            playBeep(659.25, 0.18, 'sawtooth', 0.28, 0.20);
+            playBeep(523.25, 0.22, 'sawtooth', 0.28, 0.40);
+            playBeep(392, 0.45, 'square', 0.30, 0.65);
+        }
+
+        function updateRealTimeClock() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('hi-IN', { day: '2-digit', month: 'short' });
+            const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            document.getElementById('real-time-clock').innerHTML = `📅 ${dateStr}<br>🕒 ${timeStr}`;
+        }
+        setInterval(updateRealTimeClock, 1000);
+        updateRealTimeClock();
+
+        function toggleReviewMark(idx) {
+            userStates[idx].markedReview = !userStates[idx].markedReview;
+            renderCurrentQuestion();
+        }
+
+        function renderPalette() {
+            const p = document.getElementById('question-palette');
+            p.innerHTML = '';
+            quizData.forEach((_, idx) => {
+                const st = userStates[idx];
+                let cls = 'palette-btn';
+                if (idx === currentIndex) cls += ' active';
+                if (st.status === 'pending') cls += ' p-pending';
+                else if (st.status === 'revealed') {
+                    cls += (st.selected === quizData[idx].ans) ? ' p-correct' : ' p-wrong';
+                }
+                if (st.markedReview) cls += ' p-review';
+                p.innerHTML += `<button class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+            });
+        }
+
+        function jumpToQuestion(idx) {
+            currentIndex = idx;
+            renderCurrentQuestion();
+        }
+
+        function renderCurrentQuestion() {
+            const box = document.getElementById('single-question-box');
+            const item = quizData[currentIndex];
+            const state = userStates[currentIndex];
+            let statusText = "अनसुलझा (Pending)";
+            let statusStyle = "background:#e8eaf6; color:#1a237e;";
+            let borderTopColor = "#1a237e";
+
+            if (state.status === 'pending') {
+                statusText = "जाँच हो रही है...";
+                statusStyle = "background:#fff3e0; color:#e65100;";
+                borderTopColor = "#ff9800";
+            } else if (state.status === 'revealed') {
+                if (state.selected === item.ans) {
+                    statusText = "✅ सही (Correct)";
+                    statusStyle = "background:#e8f5e9; color:#2e7d32;";
+                    borderTopColor = "#2e7d32";
+                } else {
+                    statusText = "❌ गलत (Wrong)";
+                    statusStyle = "background:#ffebee; color:#c62828;";
+                    borderTopColor = "#c62828";
+                }
+            }
+            box.style.borderTopColor = borderTopColor;
+
+            let optionsHTML = '';
+            const isLocked = (state.status !== 'unanswered' || isTestFinished);
+            item.options.forEach((optText, oIdx) => {
+                let btnClass = 'option-btn';
+                if (state.status === 'pending' && state.selected === oIdx) {
+                    btnClass += ' opt-selected-pending';
+                } else if (state.status === 'revealed') {
+                    if (oIdx === item.ans) btnClass += ' opt-correct';
+                    else if (oIdx === state.selected) btnClass += ' opt-wrong';
+                }
+                optionsHTML += `
+                    <button class="${btnClass}" ${isLocked ? 'disabled' : ''} onclick="selectOption(${currentIndex}, ${oIdx})">
+                        <span class="opt-label">${labels[oIdx]}</span>
+                        <span>${optText}</span>
+                    </button>
+                `;
+            });
+
+            let suspenseContentHTML = '<div class="suspense-placeholder"></div>';
+            const explanationHTML = item.note
+                ? `<div class="explanation-highlight">💡 <strong>व्याख्या:</strong> ${item.note}</div>`
+                : '';
+
+            if (state.status === 'pending') {
+                suspenseContentHTML = `
+                    <div class="suspense-box pending-center">
+                        ⏳ उत्तर की जाँच हो रही है... <strong>${state.countdown}</strong> सेकंड रुकें!
+                    </div>
+                `;
+            } else if (state.status === 'revealed') {
+                if (state.selected === item.ans) {
+                    suspenseContentHTML = `
+                        <div class="suspense-box" style="background:#e8f5e9; border-color:#2e7d32; color:#1b5e20;">
+                            <div>🎉 <strong>शाबाश!</strong> आपका उत्तर <strong>(${labels[state.selected]})</strong> बिल्कुल सही है!</div>
+                            ${explanationHTML}
+                        </div>
+                    `;
+                } else {
+                    suspenseContentHTML = `
+                        <div class="suspense-box" style="background:#ffebee; border-color:#c62828; color:#b71c1c;">
+                            <div>❌ <strong>गलत!</strong> आपने <strong>(${labels[state.selected]})</strong> चुना। सही उत्तर <strong>(${labels[item.ans]}) ${item.options[item.ans]}</strong> है।</div>
+                            ${explanationHTML}
+                        </div>
+                    `;
+                }
+            }
+
+            const isFirst = (currentIndex === 0);
+            const isLast = (currentIndex === quizData.length - 1);
+            const nextOrSubmitBtn = isLast
+                ? `<button class="nav-btn btn-submit" onclick="finishTest()">🏁 सबमिट</button>`
+                : `<button class="nav-btn btn-next" onclick="nextQuestion()">अगला ➡️</button>`;
+
+            const reviewBtnClass = state.markedReview ? 'btn-review marked' : 'btn-review';
+            const reviewBtnLabel = state.markedReview ? '🔖 Marked' : '🔖 Review';
+            const spokenQ = getSpokenQuestionText(item).replace(/'/g, "\\'");
+
+            box.innerHTML = `
+                <div>
+                    <div class="q-header">
+                        <div class="q-header-left">
+                            <span class="q-number-tag">प्रश्न ${currentIndex + 1} / ${quizData.length}</span>
+                            <span class="q-type-tag">${item.type}</span>
+                        </div>
+                        <div class="q-header-right">
+                            <button type="button" class="${reviewBtnClass}" onclick="toggleReviewMark(${currentIndex})">${reviewBtnLabel}</button>
+                            <span class="q-status" style="${statusStyle}">${statusText}</span>
+                        </div>
+                    </div>
+                    <div class="q-title-row">
+                        <div class="q-title">${item.q}</div>
+                        <button type="button" class="btn-q-speak" onclick="speakText('${spokenQ}', 'hi-IN', event)">🔊 प्रश्न सुनें</button>
+                    </div>
+                    <div class="options-grid">
+                        ${optionsHTML}
+                    </div>
+                    <div class="suspense-slot">
+                        ${suspenseContentHTML}
+                    </div>
+                </div>
+                <div class="nav-controls">
+                    <button class="nav-btn btn-back" ${isFirst ? 'disabled' : ''} onclick="prevQuestion()">⬅️ पिछला</button>
+                    <button class="nav-btn btn-submit" onclick="finishTest()">🏁 Finish</button>
+                    ${nextOrSubmitBtn}
+                </div>
+            `;
+            renderPalette();
+        }
+
+        function nextQuestion() {
+            if (currentIndex < quizData.length - 1) {
+                currentIndex++;
+                renderCurrentQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCurrentQuestion();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (isTestFinished) return;
+            const startScreen = document.getElementById('start-screen');
+            if (startScreen && startScreen.style.display !== 'none') return;
+            const key = e.key.toUpperCase();
+            const optMap = { A: 0, B: 1, C: 2, D: 3 };
+            if (key in optMap) {
+                const st = userStates[currentIndex];
+                if (st && st.status === 'unanswered') {
+                    selectOption(currentIndex, optMap[key]);
+                }
+            } else if (e.key === 'ArrowRight') {
+                nextQuestion();
+            } else if (e.key === 'ArrowLeft') {
+                prevQuestion();
+            }
+        });
+
+        function launchTestWithConfig(qLimit, timeMins) {
+            selectedQuestionLimit = qLimit;
+            selectedTimeMinutes = timeMins;
+            initAudio();
+            prepareRandomizedQuiz(selectedQuestionLimit);
+            currentIndex = 0;
+            totalTime = selectedTimeMinutes * 60;
+            isTestFinished = false;
+
+            const minsStr = String(selectedTimeMinutes).padStart(2, '0');
+            document.getElementById('main-timer').textContent = `${minsStr}:00`;
+            document.getElementById('main-timer-box').classList.remove('timer-danger');
+            document.getElementById('header-sub-title').textContent = `Conditional Test 5 (${selectedQuestionLimit} MCQs)`;
+            document.getElementById('total-q-display').textContent = selectedQuestionLimit;
+            document.getElementById('start-screen').style.display = 'none';
+
+            updateStats();
+            renderCurrentQuestion();
+            startMainTimer();
+        }
+
+        function startCustomTest() {
+            const qCount = parseInt(document.getElementById('q-count-select').value, 10) || 20;
+            const mins = parseInt(document.getElementById('time-select').value, 10) || 5;
+            launchTestWithConfig(qCount, mins);
+        }
+
+        function startQuickRandom20Test() {
+            launchTestWithConfig(20, 5);
+        }
+
+        function restartSameSettings() {
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('result-modal').style.display = 'none';
+            launchTestWithConfig(selectedQuestionLimit, selectedTimeMinutes);
+        }
+
+        function openSetupScreen() {
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('result-modal').style.display = 'none';
+            document.getElementById('start-screen').style.display = 'flex';
+        }
+
+        function startMainTimer() {
+            clearInterval(mainTimerInterval);
+            const timerDisplay = document.getElementById('main-timer');
+            const timerBox = document.getElementById('main-timer-box');
+            mainTimerInterval = setInterval(() => {
+                if (isTestFinished) {
+                    clearInterval(mainTimerInterval);
+                    return;
+                }
+                totalTime--;
+                const mins = Math.floor(Math.max(totalTime, 0) / 60);
+                const secs = Math.max(totalTime, 0) % 60;
+                timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                if (totalTime <= 10 && totalTime > 0) {
+                    timerBox.classList.add('timer-danger');
+                    playLastTenSecBeep();
+                }
+                if (totalTime <= 0) {
+                    clearInterval(mainTimerInterval);
+                    timerDisplay.textContent = "00:00";
+                    finishTest(true);
+                }
+            }, 1000);
+        }
+
+        function selectOption(qIdx, selectedIdx) {
+            const state = userStates[qIdx];
+            if (state.status !== 'unanswered' || isTestFinished) return;
+            state.status = 'pending';
+            state.selected = selectedIdx;
+            state.countdown = 3;
+            playSuspenseTick();
+            if (currentIndex === qIdx) renderCurrentQuestion();
+
+            const subTimer = setInterval(() => {
+                if (isTestFinished) {
+                    clearInterval(subTimer);
+                    return;
+                }
+                state.countdown--;
+                if (state.countdown > 0) {
+                    playSuspenseTick();
+                    if (currentIndex === qIdx) renderCurrentQuestion();
+                } else {
+                    clearInterval(subTimer);
+                    state.status = 'revealed';
+                    if (state.selected === quizData[qIdx].ans) playCorrectSound();
+                    else playWrongSound();
+                    updateStats();
+                    if (currentIndex === qIdx) renderCurrentQuestion();
+                    else renderPalette();
+                }
+            }, 1000);
+            activeSubTimers.push(subTimer);
+        }
+
+        function updateStats() {
+            let attempted = 0, correct = 0, wrong = 0;
+            userStates.forEach((st, idx) => {
+                if (st.status === 'revealed') {
+                    attempted++;
+                    if (st.selected === quizData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+            document.getElementById('attempted-count').textContent = attempted;
+            document.getElementById('correct-count').textContent = correct;
+            document.getElementById('wrong-count').textContent = wrong;
+            const percent = (attempted / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+        }
+
+        function switchResultView(viewName) {
+            const scoreBtn = document.getElementById('tab-btn-score');
+            const keyBtn = document.getElementById('tab-btn-key');
+            const scorePanel = document.getElementById('score-panel');
+            const keyPanel = document.getElementById('answer-key-panel');
+            if (viewName === 'score') {
+                scoreBtn.classList.add('active');
+                keyBtn.classList.remove('active');
+                scorePanel.style.display = 'block';
+                keyPanel.style.display = 'none';
+            } else {
+                keyBtn.classList.add('active');
+                scoreBtn.classList.remove('active');
+                scorePanel.style.display = 'none';
+                keyPanel.style.display = 'block';
+            }
+            document.getElementById('result-modal').scrollTop = 0;
+        }
+
+        function renderAnswerKey(filterType = 'all') {
+            const listEl = document.getElementById('answer-key-list');
+            listEl.innerHTML = '';
+            let shownCount = 0;
+            quizData.forEach((item, idx) => {
+                const st = userStates[idx];
+                let category = 'skipped';
+                if (st.status !== 'unanswered' && st.selected !== null) {
+                    category = (st.selected === item.ans) ? 'correct' : 'wrong';
+                }
+                const isWeak = (category === 'wrong' || category === 'skipped');
+                if (filterType === 'weak') {
+                    if (!isWeak) return;
+                } else if (filterType !== 'all' && filterType !== category) {
+                    return;
+                }
+                shownCount++;
+                let cardClass = 'ak-item ';
+                let badgeHTML = '';
+                let userAnsHTML = '';
+                const correctText = item.options[item.ans];
+                const safeQuestionSpeak = getSpokenQuestionText(item).replace(/'/g, "\\'");
+                const safeCorrectEnglishSpeak = correctText.replace(/'/g, "\\'");
+
+                if (category === 'correct') {
+                    cardClass += 'ak-correct';
+                    badgeHTML = `<span class="ak-badge badge-correct">✅ सही (Correct)</span>`;
+                    userAnsHTML = `<div><strong>आपका उत्तर:</strong> (${labels[st.selected]}) ${correctText}</div>`;
+                } else if (category === 'wrong') {
+                    cardClass += 'ak-wrong';
+                    badgeHTML = `<span class="ak-badge badge-wrong">❌ गलत (Wrong)</span>`;
+                    userAnsHTML = `
+                        <div style="color:#c62828;"><strong>आपका उत्तर:</strong> (${labels[st.selected]}) ${item.options[st.selected]}</div>
+                        <div style="color:#2e7d32;"><strong>सही उत्तर:</strong> (${labels[item.ans]}) ${correctText}</div>
+                    `;
+                } else {
+                    cardClass += 'ak-skipped';
+                    badgeHTML = `<span class="ak-badge badge-skipped">⏭️ छोड़ा गया (Skipped)</span>`;
+                    userAnsHTML = `
+                        <div style="color:#ef6c00;"><strong>आपका उत्तर:</strong> कोई विकल्प नहीं चुना गया</div>
+                        <div style="color:#2e7d32;"><strong>सही उत्तर:</strong> (${labels[item.ans]}) ${correctText}</div>
+                    `;
+                }
+
+                const noteHTML = item.note
+                    ? `<div class="ak-note-text">💡 <strong>व्याख्या (Explanation):</strong> ${item.note}</div>`
+                    : '';
+
+                listEl.innerHTML += `
+                    <div class="${cardClass}">
+                        <div class="ak-q-top">
+                            <div class="ak-q-text">[${item.type}] ${item.q}</div>
+                            ${badgeHTML}
+                        </div>
+                        <div class="ak-ans-row">${userAnsHTML}${noteHTML}</div>
+                        <div class="ak-actions-row">
+                            <button type="button" class="btn-mini-speak q-speak-ak" onclick="speakText('${safeQuestionSpeak}', 'hi-IN', event)">🔊 हिंदी वाक्य सुनें</button>
+                            <button type="button" class="btn-mini-speak correct-ans-ak" onclick="speakText('${safeCorrectEnglishSpeak}', 'en-US', event)">🔊 सही English वाक्य सुनें</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (shownCount === 0) {
+                listEl.innerHTML = `<div style="text-align:center; padding:24px; color:#666; font-weight:600;">इस श्रेणी में कोई प्रश्न नहीं है।</div>`;
+            }
+        }
+
+        function filterAnswerKey(type, btnEl) {
+            const buttons = document.querySelectorAll('#ak-filter-tabs .filter-btn');
+            buttons.forEach(b => b.className = 'filter-btn');
+            btnEl.classList.add(`active-${type}`);
+            renderAnswerKey(type);
+        }
+
+        function finishTest(timeUp = false) {
+            isTestFinished = true;
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            if (timeUp) {
+                playTimeUpSound();
+            }
+
+            let attempted = 0, correct = 0, wrong = 0;
+            userStates.forEach((st, idx) => {
+                if (st.status !== 'unanswered' && st.selected !== null) {
+                    attempted++;
+                    if (st.selected === quizData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+
+            const skipped = quizData.length - attempted;
+            const weakCount = wrong + skipped;
+            const percentage = Number(((correct / quizData.length) * 100).toFixed(1));
+            const pctDisplay = `${percentage}`.replace(/\.0$/, '') + '%';
+            const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
+            const accDisplay = `${accuracy}`.replace(/\.0$/, '') + '%';
+
+            document.getElementById('result-heading').textContent = timeUp ? "⏰ समय समाप्त! (Time's Up!)" : "🎉 टेस्ट पूरा हुआ!";
+            document.getElementById('final-score').textContent = `${correct}/${quizData.length}`;
+            document.getElementById('final-percentage').textContent = pctDisplay;
+            document.getElementById('final-accuracy').textContent = accDisplay;
+            document.getElementById('res-total').textContent = quizData.length;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-skipped').textContent = skipped;
+
+            document.getElementById('tab-all-count').textContent = quizData.length;
+            document.getElementById('tab-correct-count').textContent = correct;
+            document.getElementById('tab-wrong-count').textContent = wrong;
+            document.getElementById('tab-skipped-count').textContent = skipped;
+            document.getElementById('tab-weak-count').textContent = weakCount;
+
+            saveAndDisplayBestScore(correct, quizData.length, pctDisplay.replace('%', ''));
+
+            let remark = "";
+            if (percentage >= 80) remark = `🌟 शानदार! ${quizData.length} में से बहुत बेहतरीन स्कोर है।`;
+            else if (percentage >= 60) remark = "👍 बहुत बढ़िया! Answer Key से व्याख्या दोहराएँ।";
+            else remark = "📚 Weak Questions टैब में जाकर प्रत्येक वाक्य की व्याख्या (Zero, First, Second, Third Conditional नियम) समझें।";
+            document.getElementById('result-remark').textContent = remark;
+
+            const tabs = document.querySelectorAll('#ak-filter-tabs .filter-btn');
+            tabs.forEach(b => b.className = 'filter-btn');
+            tabs[0].classList.add('active-all');
+
+            renderAnswerKey('all');
+            switchResultView('score');
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+
+        (function initStartBanner() {
+            const best = getBestScoreData();
+            if (best) {
+                const el = document.getElementById('start-best-record');
+                if (el) {
+                    el.textContent = `🏆 पिछला सर्वश्रेष्ठ रिकॉर्ड (Test 5): ${best.score}/${best.total} (${best.pct}%)`;
+                    el.style.display = 'block';
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
