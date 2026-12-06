@@ -464,7 +464,8 @@ const basicData = {
     p: "basic_eng_grammar",
     ch: [
       "Correlative Conjunction",
-      "Conditional Sentence"
+      "Conditional Sentence",
+      "Double Clauses / Time Clauses & Conditional Sentences (Tenses in Double Clauses)"
     ]
   },
   "Can / Grammar Basics": {
@@ -988,7 +989,7 @@ function buildTests(title, base, totalTests = 5) {
     tg.innerHTML += `
       <div class="card">
         <h3>Test ${t}</h3>
-        <span class="${ok?"live":"soon"}">${ok ? "● उपलब्ध (Live)" : "फ़ाइल: " + f}</span>
+        <span class="${ok ? "live" : "soon"}">${ok ? "● उपलब्ध (Live)" : "फ़ाइल: " + f}</span>
         ${ok
           ? `<button class="btn-l" onclick="location.href='${f}'">Start Test →</button>`
           : `<button class="btn-s" onclick="alert('यह टेस्ट जल्द उपलब्ध होगा! (${f})')">Coming Soon</button>`
