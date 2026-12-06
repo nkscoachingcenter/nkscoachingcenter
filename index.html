@@ -366,6 +366,35 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
 <script>
 // बाद में अपनी पसंद के अनुसार GK Test के नाम यहाँ लिख सकते हैं (उदाहरण: 1: "भारत का भूगोल", 2: "संविधान")
 const gkTestCustomNames = {};
+
+// Class 10 Poetry Section (पुस्तक: First Flight) के 10 अध्याय
+const c10PoetryChapters = [
+  "1. Dust of Snow – Robert Frost",
+  "2. Fire and Ice – Robert Frost",
+  "3. A Tiger in the Zoo – Leslie Norris",
+  "4. How to Tell Wild Animals – Carolyn Wells",
+  "5. The Ball Poem – John Berryman",
+  "6. Amanda! – Robin Klein",
+  "7. The Trees – Adrienne Rich",
+  "8. Fog – Carl Sandburg",
+  "9. The Tale of Custard the Dragon – Ogden Nash",
+  "10. For Anne Gregory – William Butler Yeats"
+];
+
+// Class 10 English Grammar के 10 बटन
+const c10GrammarTopics = [
+  { name: "Unseen Passage", slug: "unseen_passage", isPassage: true },
+  { name: "Tenses", slug: "tenses", isPassage: false },
+  { name: "Reordering of Sentences", slug: "reordering_of_sentences", isPassage: false },
+  { name: "Articles", slug: "articles", isPassage: false },
+  { name: "Correct Spellings", slug: "correct_spellings", isPassage: false },
+  { name: "Part of Speech and Other Types", slug: "part_of_speech_and_other_types", isPassage: false },
+  { name: "Narration", slug: "narration", isPassage: false },
+  { name: "Active and Passive Voice", slug: "active_and_passive_voice", isPassage: false },
+  { name: "Punctuation", slug: "punctuation", isPassage: false },
+  { name: "Translation", slug: "translation", isPassage: false }
+];
+
 // Class 9 English (Beehive & Moments) डेटा
 const c9EngData = {
   "Prose (गद्य - Beehive)": {
@@ -413,6 +442,7 @@ const c9EngData = {
     ]
   }
 };
+
 // Basic Test के अंदर आने वाले टॉपिक्स
 const basicData = {
   "Daily Test": {
@@ -496,6 +526,7 @@ const basicData = {
     ]
   }
 };
+
 const c10 = {
   "हिंदी (Hindi)": {
     p: "c10_hin",
@@ -553,24 +584,28 @@ const c10 = {
     ch: ["कला 1: आलेखन कला","कला 2: प्राविधिक कला","कला 3: स्मृति चित्रण","कंप्यूटर 1: संचार","कंप्यूटर 2: लिनक्स","कंप्यूटर 3: बाइनरी व गेट्स","कंप्यूटर 4: C प्रोग्रामिंग"]
   }
 };
-// Class 10 English "1. A Letter to God" के अंदर आने वाले सब-ऑप्शंस
-const c10EngCh1Sub = [
-  {
-    title: "1. A Letter to God (मुख्य पाठ टेस्ट)",
-    base: "c10_eng_ch1",
-    desc: "5 प्रैक्टिस टेस्ट (Test 1 - Test 5)"
-  },
-  {
-    title: "One Liner Question Answer Test",
-    base: "c10_eng_ch1_oneliner",
-    desc: "5 प्रैक्टिस टेस्ट (Test 1 - Test 5)"
-  },
-  {
-    title: '"A Letter to God" पर आधारित हिंदी से अंग्रेजी अनुवाद (Hindi to English translation) का अभ्यास',
-    base: "c10_eng_ch1_trans",
-    desc: "5 प्रैक्टिस टेस्ट (Test 1 - Test 5)"
-  }
-];
+
+// किसी भी English Chapter (Class 10 व Class 9) के लिए A Letter to God जैसी 3-भाग संरचना बनाने वाला Helper
+function getEnglishChapterSubOptions(chapterTitle, baseCode) {
+  return [
+    {
+      title: `${chapterTitle} (मुख्य पाठ टेस्ट)`,
+      base: baseCode,
+      desc: "5 प्रैक्टिस टेस्ट (Test 1 - Test 5)"
+    },
+    {
+      title: "One Liner Question Answer Test",
+      base: `${baseCode}_oneliner`,
+      desc: "5 प्रैक्टिस टेस्ट (Test 1 - Test 5)"
+    },
+    {
+      title: `"${chapterTitle}" पर आधारित हिंदी से अंग्रेजी अनुवाद (Hindi to English translation) का अभ्यास`,
+      base: `${baseCode}_trans`,
+      desc: "5 प्रैक्टिस टेस्ट (Test 1 - Test 5)"
+    }
+  ];
+}
+
 const jrSub = [
   { n: "हिंदी (Hindi)", c: "hin" },
   { n: "अंग्रेजी (English)", c: "eng" },
@@ -578,6 +613,7 @@ const jrSub = [
   { n: "विज्ञान / पर्यावरण", c: "sci" },
   { n: "सामाजिक विज्ञान / GK", c: "sst" }
 ];
+
 // तैयार की गई HTML टेस्ट फ़ाइलों की सूची
 const uploaded = [
   "basic_grammar_p1_t1.html", "basic_grammar_p1_t2.html",
@@ -591,7 +627,8 @@ const uploaded = [
   "c10_sci_ch9_t1.html", "c10_sci_ch9_t2.html",
   "basic_pahade_p1_t1.html", "basic_pahade_p2_t1.html", "basic_pahade_p3_t1.html", "basic_pahade_p3_t2.html", "basic_tense_p1_t1.html", "basic_thisthat_p3_t1.html"
 ];
-const STORAGE_KEY = "nks_portal_nav_stack_v2";
+
+const STORAGE_KEY = "nks_portal_nav_stack_v3";
 function loadSavedStack() {
   try {
     const raw = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
@@ -620,8 +657,12 @@ function updatePill(state) {
     v2_eng9: "📖 कक्षा 9 English",
     v3_basic: `⚡ ${state.topic || "Basic"}`,
     v3_c10: `📘 कक्षा 10 • ${state.sub || ""}`,
-    v3_c10_eng_ch1: "📘 कक्षा 10 • A Letter to God",
+    v3_c10_eng_ch_sub: `📘 ${state.chTitle || "English Chapter"}`,
+    v3_c10_poetry_list: "📜 कक्षा 10 • Poetry Section",
+    v3_c10_grammar_list: "✍️ कक्षा 10 • English Grammar",
+    v3_c10_passages: "📄 Unseen Passage (1–50)",
     v3_eng9: `📖 ${state.cat || "English 9"}`,
+    v3_eng9_ch_sub: `📖 ${state.chTitle || "English 9 Chapter"}`,
     v3_jr: `📘 कक्षा ${state.c || ""} • ${state.subName || ""}`,
     v4: `📝 ${state.title || "Tests"}`
   };
@@ -676,13 +717,29 @@ function applyState(state) {
     document.getElementById("v3-back-btn").innerText = "← विषयों पर वापस जाएँ";
     buildCh10(safeState.sub);
     renderView("v3");
-  } else if (safeState.view === "v3_c10_eng_ch1") {
+  } else if (safeState.view === "v3_c10_eng_ch_sub") {
     document.getElementById("v3-back-btn").innerText = "← अंग्रेजी पाठों पर वापस जाएँ";
-    buildCh10EngCh1();
+    buildEngChapterSubView(safeState.chTitle, safeState.baseCode);
+    renderView("v3");
+  } else if (safeState.view === "v3_c10_poetry_list") {
+    document.getElementById("v3-back-btn").innerText = "← अंग्रेजी पाठों पर वापस जाएँ";
+    buildC10PoetryChapters();
+    renderView("v3");
+  } else if (safeState.view === "v3_c10_grammar_list") {
+    document.getElementById("v3-back-btn").innerText = "← अंग्रेजी पाठों पर वापस जाएँ";
+    buildC10GrammarTopics();
+    renderView("v3");
+  } else if (safeState.view === "v3_c10_passages") {
+    document.getElementById("v3-back-btn").innerText = "← English Grammar पर वापस जाएँ";
+    buildC10SolvedPassages();
     renderView("v3");
   } else if (safeState.view === "v3_eng9") {
     document.getElementById("v3-back-btn").innerText = "← कैटेगरी पर वापस जाएँ";
     buildChEng9(safeState.cat);
+    renderView("v3");
+  } else if (safeState.view === "v3_eng9_ch_sub") {
+    document.getElementById("v3-back-btn").innerText = "← पाठों पर वापस जाएँ";
+    buildEngChapterSubView(safeState.chTitle, safeState.baseCode);
     renderView("v3");
   } else if (safeState.view === "v3_jr") {
     document.getElementById("v3-back-btn").innerText = "← विषयों पर वापस जाएँ";
@@ -719,6 +776,7 @@ window.addEventListener("popstate", function (event) {
     applyState({ view: "v1" });
   }
 });
+
 // Home Cards (View 1)
 function renderHomeGrid() {
   const cg = document.getElementById("c-grid");
@@ -771,6 +829,7 @@ function filterV3Items() {
     item.style.display = hay.includes(q) ? "" : "none";
   });
 }
+
 // --- Builders ---
 function buildBasicTopics() {
   document.getElementById("c-title").innerText = "Basic Test - विषय / टॉपिक सूची";
@@ -842,7 +901,7 @@ function buildClassSubjects(c) {
         <div class="card">
           <div>
             <h3>${s}</h3>
-            <span class="badge">${c10[s].ch.length} पाठ</span>
+            <span class="badge">${c10[s].ch.length} पाठ / खंड</span>
           </div>
           <button class="btn-p" onclick="openCh10('${safeSub}')">पाठ देखें →</button>
         </div>
@@ -892,39 +951,68 @@ function buildEng9Categories() {
     `;
   });
 }
+
+// Class 9 English Chapters -> हर Chapter में A Letter to God जैसी 3-भाग संरचना
 function buildChEng9(catName) {
   document.getElementById("s-title").innerText = `कक्षा 9 English - ${catName}`;
   const chg = document.getElementById("ch-grid");
   chg.innerHTML = "";
   c9EngData[catName].ch.forEach((chName, idx) => {
-    const code = `${c9EngData[catName].p}_ch${idx + 1}`;
-    const safeName = chName.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    const baseCode = `${c9EngData[catName].p}_ch${idx + 1}`;
+    const safeTitle = chName.replace(/'/g, "\\'").replace(/"/g, "&quot;");
     chg.innerHTML += `
       <div class="ch-item">
         <div>
           <h4>${chName}</h4>
-          <span class="soon">10 प्रैक्टिस टेस्ट (Test 1 - Test 10)</span>
+          <span class="soon">3 भाग (Main Test • One Liner • Translation) • प्रत्येक में 5 टेस्ट</span>
         </div>
-        <button class="btn-p" onclick="openT('${safeName}','${code}', 10)">टेस्ट चुनें →</button>
+        <button class="btn-p" onclick="openEng9ChapterSub('${safeTitle}','${baseCode}')">विकल्प चुनें →</button>
       </div>
     `;
   });
 }
+
+// Class 10 Chapters & Special Sections
 function buildCh10(s) {
   document.getElementById("s-title").innerText = `कक्षा 10 - ${s}`;
   const chg = document.getElementById("ch-grid");
   chg.innerHTML = "";
   c10[s].ch.forEach((name, i) => {
-    if (s === "अंग्रेजी (English)" && i === 0) {
-      chg.innerHTML += `
-        <div class="ch-item">
-          <div>
-            <h4>${name}</h4>
-            <span class="soon">3 भाग • प्रत्येक में 5 प्रैक्टिस टेस्ट</span>
+    if (s === "अंग्रेजी (English)") {
+      if (name === "8. Poetry Section") {
+        chg.innerHTML += `
+          <div class="ch-item">
+            <div>
+              <h4>${name}</h4>
+              <span class="soon">English Poetry (First Flight) • 10 कविताएँ</span>
+            </div>
+            <button class="btn-p" onclick="openC10PoetryList()">कविताएँ देखें →</button>
           </div>
-          <button class="btn-p" onclick="openCh10EngCh1()">विकल्प चुनें →</button>
-        </div>
-      `;
+        `;
+      } else if (name === "13. English Grammar") {
+        chg.innerHTML += `
+          <div class="ch-item">
+            <div>
+              <h4>${name}</h4>
+              <span class="soon">10 ग्रामर टॉपिक • Unseen Passage (1–50) व अन्य में 5–5 टेस्ट</span>
+            </div>
+            <button class="btn-p" onclick="openC10GrammarList()">ग्रामर टॉपिक देखें →</button>
+          </div>
+        `;
+      } else {
+        // Class 10 के सभी English Chapters की संरचना A Letter to God की तरह
+        const baseCode = `c10_eng_ch${i + 1}`;
+        const safeTitle = name.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+        chg.innerHTML += `
+          <div class="ch-item">
+            <div>
+              <h4>${name}</h4>
+              <span class="soon">3 भाग (मुख्य पाठ • One Liner • Translation) • प्रत्येक में 5 टेस्ट</span>
+            </div>
+            <button class="btn-p" onclick="openC10EngChapterSub('${safeTitle}','${baseCode}')">विकल्प चुनें →</button>
+          </div>
+        `;
+      }
     } else {
       const code = `${c10[s].p}_ch${i + 1}`;
       const safeName = name.replace(/'/g, "\\'").replace(/"/g, "&quot;");
@@ -940,27 +1028,99 @@ function buildCh10(s) {
     }
   });
 }
-function buildCh10EngCh1() {
-  document.getElementById("s-title").innerText = "कक्षा 10 English - 1. A Letter to God";
+
+// Class 10 Poetry Section: 1. English Poetry (पुस्तक: First Flight) की 10 कविताएँ
+function buildC10PoetryChapters() {
+  document.getElementById("s-title").innerText = "कक्षा 10 - 8. Poetry Section • 1. English Poetry (पुस्तक: First Flight)";
   const chg = document.getElementById("ch-grid");
   chg.innerHTML = "";
-  c10EngCh1Sub.forEach((item, idx) => {
+  c10PoetryChapters.forEach((poemName, idx) => {
+    const baseCode = `c10_eng_poetry_p${idx + 1}`;
+    const safeTitle = poemName.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    chg.innerHTML += `
+      <div class="ch-item">
+        <div>
+          <h4>${poemName}</h4>
+          <span class="soon">3 भाग (मुख्य कविता टेस्ट • One Liner • Translation) • प्रत्येक में 5 टेस्ट</span>
+        </div>
+        <button class="btn-p" onclick="openC10EngChapterSub('${safeTitle}','${baseCode}')">विकल्प चुनें →</button>
+      </div>
+    `;
+  });
+}
+
+// Class 10 English Grammar: 10 बटन
+function buildC10GrammarTopics() {
+  document.getElementById("s-title").innerText = "कक्षा 10 - 13. English Grammar (10 विकल्प)";
+  const chg = document.getElementById("ch-grid");
+  chg.innerHTML = "";
+  c10GrammarTopics.forEach((item, idx) => {
+    if (item.isPassage) {
+      chg.innerHTML += `
+        <div class="ch-item">
+          <div>
+            <h4>${idx + 1}. ${item.name}</h4>
+            <span class="soon">Solved Passage 1 से Solved Passage 50 तक (Test Upload हेतु तैयार)</span>
+          </div>
+          <button class="btn-p" onclick="openC10Passages()">Solved Passage (1–50) देखें →</button>
+        </div>
+      `;
+    } else {
+      const baseCode = `c10_eng_gram_${item.slug}`;
+      const safeTitle = `Class 10 Grammar - ${item.name}`.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+      chg.innerHTML += `
+        <div class="ch-item">
+          <div>
+            <h4>${idx + 1}. ${item.name}</h4>
+            <span class="soon">5 प्रैक्टिस टेस्ट (Test 1 - Test 5)</span>
+          </div>
+          <button class="btn-p" onclick="openT('${safeTitle}','${baseCode}', 5)">5 Test चुनें →</button>
+        </div>
+      `;
+    }
+  });
+}
+
+// Unseen Passage -> Solved Passage 1 से Solved Passage 50 तक
+function buildC10SolvedPassages() {
+  document.getElementById("s-title").innerText = "Class 10 English Grammar - Unseen Passage (Solved Passage 1 – 50)";
+  const chg = document.getElementById("ch-grid");
+  chg.innerHTML = "";
+  for (let p = 1; p <= 50; p++) {
+    const baseCode = `c10_eng_gram_passage_${p}`;
+    const safeTitle = `Unseen Passage - Solved Passage ${p}`.replace(/'/g, "\\'");
+    chg.innerHTML += `
+      <div class="ch-item">
+        <div>
+          <h4>Solved Passage ${p}</h4>
+          <span class="soon">5 Test Slab (${baseCode}_t1.html – _t5.html)</span>
+        </div>
+        <button class="btn-p" onclick="openT('${safeTitle}','${baseCode}', 5)">Test Slab खोलें →</button>
+      </div>
+    `;
+  }
+}
+
+// A Letter to God जैसी संरचना वाले 3 सब-ऑप्शंस दिखाने वाला Builder
+function buildEngChapterSubView(chTitle, baseCode) {
+  document.getElementById("s-title").innerText = chTitle;
+  const subList = getEnglishChapterSubOptions(chTitle, baseCode);
+  const chg = document.getElementById("ch-grid");
+  chg.innerHTML = "";
+  subList.forEach(item => {
+    const safeTitle = item.title.replace(/'/g, "\\'").replace(/"/g, "&quot;");
     chg.innerHTML += `
       <div class="ch-item">
         <div>
           <h4>${item.title}</h4>
           <span class="soon">${item.desc}</span>
         </div>
-        <button class="btn-p" onclick="openCh10EngCh1Slab(${idx})">5 Test Slab चुनें →</button>
+        <button class="btn-p" onclick="openT('${safeTitle}','${item.base}', 5)">5 Test Slab चुनें →</button>
       </div>
     `;
   });
 }
-function openCh10EngCh1Slab(idx) {
-  const item = c10EngCh1Sub[idx];
-  if (!item) return;
-  openT(item.title, item.base, 5);
-}
+
 function buildChJr(c, s, code) {
   document.getElementById("s-title").innerText = `कक्षा ${c} - ${s}`;
   const chg = document.getElementById("ch-grid");
@@ -998,6 +1158,7 @@ function buildTests(title, base, totalTests = 5) {
     `;
   }
 }
+
 // --- Click Handlers ---
 function openBasic() {
   navigateTo({ view: "v2_basic" });
@@ -1020,11 +1181,23 @@ function openEng9() {
 function openChEng9(cat) {
   navigateTo({ view: "v3_eng9", cat: cat });
 }
+function openEng9ChapterSub(chTitle, baseCode) {
+  navigateTo({ view: "v3_eng9_ch_sub", chTitle: chTitle, baseCode: baseCode });
+}
 function openCh10(sub) {
   navigateTo({ view: "v3_c10", sub: sub });
 }
-function openCh10EngCh1() {
-  navigateTo({ view: "v3_c10_eng_ch1" });
+function openC10EngChapterSub(chTitle, baseCode) {
+  navigateTo({ view: "v3_c10_eng_ch_sub", chTitle: chTitle, baseCode: baseCode });
+}
+function openC10PoetryList() {
+  navigateTo({ view: "v3_c10_poetry_list" });
+}
+function openC10GrammarList() {
+  navigateTo({ view: "v3_c10_grammar_list" });
+}
+function openC10Passages() {
+  navigateTo({ view: "v3_c10_passages" });
 }
 function openChJr(c, subName, subCode) {
   navigateTo({ view: "v3_jr", c: c, subName: subName, subCode: subCode });
@@ -1032,6 +1205,7 @@ function openChJr(c, subName, subCode) {
 function openT(title, base, totalTests = 5) {
   navigateTo({ view: "v4", title: title, base: base, totalTests: totalTests });
 }
+
 // Initialize Home Grid & Restore Last State on Refresh
 renderHomeGrid();
 try {
