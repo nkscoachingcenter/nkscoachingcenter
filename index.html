@@ -628,7 +628,7 @@ const uploaded = [
   "basic_pahade_p1_t1.html", "basic_pahade_p2_t1.html", "basic_pahade_p3_t1.html", "basic_pahade_p3_t2.html", "basic_tense_p1_t1.html", "basic_thisthat_p3_t1.html"
 ];
 
-const STORAGE_KEY = "nks_portal_nav_stack_v3";
+const STORAGE_KEY = "nks_portal_nav_stack_v4";
 function loadSavedStack() {
   try {
     const raw = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
@@ -1060,7 +1060,7 @@ function buildC10GrammarTopics() {
         <div class="ch-item">
           <div>
             <h4>${idx + 1}. ${item.name}</h4>
-            <span class="soon">Solved Passage 1 से Solved Passage 50 तक (Test Upload हेतु तैयार)</span>
+            <span class="soon">Solved Passage 1 से Solved Passage 50 तक (Direct Test)</span>
           </div>
           <button class="btn-p" onclick="openC10Passages()">Solved Passage (1–50) देखें →</button>
         </div>
@@ -1081,21 +1081,24 @@ function buildC10GrammarTopics() {
   });
 }
 
-// Unseen Passage -> Solved Passage 1 से Solved Passage 50 तक
+// Unseen Passage -> Solved Passage 1 से Solved Passage 50 तक (बिना 5 Test Slab के, सीधा Test खुलेगा)
 function buildC10SolvedPassages() {
   document.getElementById("s-title").innerText = "Class 10 English Grammar - Unseen Passage (Solved Passage 1 – 50)";
   const chg = document.getElementById("ch-grid");
   chg.innerHTML = "";
   for (let p = 1; p <= 50; p++) {
-    const baseCode = `c10_eng_gram_passage_${p}`;
-    const safeTitle = `Unseen Passage - Solved Passage ${p}`.replace(/'/g, "\\'");
+    const fileName = `c10_eng_gram_passage_${p}.html`;
+    const ok = uploaded.includes(fileName);
     chg.innerHTML += `
       <div class="ch-item">
         <div>
           <h4>Solved Passage ${p}</h4>
-          <span class="soon">5 Test Slab (${baseCode}_t1.html – _t5.html)</span>
+          <span class="${ok ? "live" : "soon"}">${ok ? "● उपलब्ध (Live)" : "फ़ाइल: " + fileName}</span>
         </div>
-        <button class="btn-p" onclick="openT('${safeTitle}','${baseCode}', 5)">Test Slab खोलें →</button>
+        ${ok
+          ? `<button class="btn-l" onclick="location.href='${fileName}'">Start Test →</button>`
+          : `<button class="btn-s" onclick="alert('यह टेस्ट जल्द उपलब्ध होगा! (${fileName})')">Coming Soon</button>`
+        }
       </div>
     `;
   }
