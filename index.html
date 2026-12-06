@@ -558,7 +558,7 @@ const c10EngCh1Sub = [
     desc: "5 प्रैक्टिस टेस्ट (Test 1 - Test 5)"
   },
   {
-    title: "\"A Letter to God\" पर आधारित हिंदी से अंग्रेजी अनुवाद (Hindi to English translation) का अभ्यास",
+    title: '"A Letter to God" पर आधारित हिंदी से अंग्रेजी अनुवाद (Hindi to English translation) का अभ्यास',
     base: "c10_eng_ch1_trans",
     desc: "5 प्रैक्टिस टेस्ट (Test 1 - Test 5)"
   }
@@ -811,7 +811,7 @@ function buildBasicParts(topicName) {
       slabInfo = `स्लैब #${testNum} • 5 प्रैक्टिस सेट (Test 1 - Test 5)`;
       itemTitle = gkTestCustomNames[testNum] ? `${testNum}. ${gkTestCustomNames[testNum]}` : `GK Test ${testNum}`;
     }
-    const safeTitle = `${topicName} - ${itemTitle}`.replace(/'/g, "\\'");
+    const safeTitle = `${topicName} - ${itemTitle}`.replace(/'/g, "\\'").replace(/"/g, "&quot;");
     chg.innerHTML += `
       <div class="ch-item">
         <div>
@@ -890,7 +890,7 @@ function buildChEng9(catName) {
   chg.innerHTML = "";
   c9EngData[catName].ch.forEach((chName, idx) => {
     const code = `${c9EngData[catName].p}_ch${idx + 1}`;
-    const safeName = chName.replace(/'/g, "\\'");
+    const safeName = chName.replace(/'/g, "\\'").replace(/"/g, "&quot;");
     chg.innerHTML += `
       <div class="ch-item">
         <div>
@@ -919,7 +919,7 @@ function buildCh10(s) {
       `;
     } else {
       const code = `${c10[s].p}_ch${i + 1}`;
-      const safeName = name.replace(/'/g, "\\'");
+      const safeName = name.replace(/'/g, "\\'").replace(/"/g, "&quot;");
       chg.innerHTML += `
         <div class="ch-item">
           <div>
@@ -936,18 +936,22 @@ function buildCh10EngCh1() {
   document.getElementById("s-title").innerText = "कक्षा 10 English - 1. A Letter to God";
   const chg = document.getElementById("ch-grid");
   chg.innerHTML = "";
-  c10EngCh1Sub.forEach(item => {
-    const safeTitle = item.title.replace(/'/g, "\\'");
+  c10EngCh1Sub.forEach((item, idx) => {
     chg.innerHTML += `
       <div class="ch-item">
         <div>
           <h4>${item.title}</h4>
           <span class="soon">${item.desc}</span>
         </div>
-        <button class="btn-p" onclick="openT('${safeTitle}','${item.base}', 5)">5 Test Slab चुनें →</button>
+        <button class="btn-p" onclick="openCh10EngCh1Slab(${idx})">5 Test Slab चुनें →</button>
       </div>
     `;
   });
+}
+function openCh10EngCh1Slab(idx) {
+  const item = c10EngCh1Sub[idx];
+  if (!item) return;
+  openT(item.title, item.base, 5);
 }
 function buildChJr(c, s, code) {
   document.getElementById("s-title").innerText = `कक्षा ${c} - ${s}`;
