@@ -20,7 +20,6 @@
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
 body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 76px; }
 .container { max-width: 1120px; margin: 0 auto; padding: 0 14px; }
-
 /* Sticky Quick Action Bar (Always Visible) */
 .sticky-bar {
   position: sticky;
@@ -60,7 +59,6 @@ body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bott
   border-radius: 20px;
   white-space: nowrap;
 }
-
 /* Hero Header */
 .hero {
   background: linear-gradient(135deg, #0b3960 0%, #0f4c81 50%, #1e88e5 100%);
@@ -93,7 +91,6 @@ body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bott
 }
 .stat-box strong { display: block; font-size: 1.25rem; color: #fde68a; }
 .stat-box span { font-size: 0.82rem; color: #f1f5f9; }
-
 /* Sections & Cards */
 .banner, .card-box {
   background: var(--card);
@@ -119,7 +116,6 @@ body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bott
   outline: none;
 }
 .search-input:focus { border-color: var(--primary-light); }
-
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
@@ -143,11 +139,9 @@ body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bott
 .basic-card { border-top-color: var(--accent); background: linear-gradient(180deg, #fffbeb 0%, #ffffff 35%); }
 .daily-card { border-top-color: #0284c7; background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 35%); }
 .gk-card { border-top-color: #7c3aed; background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 35%); }
-
 .card h3 { color: var(--primary); margin-bottom: 6px; font-size: 1.06rem; }
 .basic-card h3 { color: #92400e; }
 .gk-card h3 { color: #5b21b6; }
-
 .badge {
   display: inline-block;
   background: #e0f2fe;
@@ -160,7 +154,6 @@ body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bott
 }
 .basic-badge { background: #fef3c7; color: #92400e; }
 .gk-badge { background: #ede9fe; color: #5b21b6; }
-
 .ch-item {
   background: #f8fafc;
   padding: 14px;
@@ -175,7 +168,6 @@ body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bott
 .ch-item h4 { color: var(--primary); margin-bottom: 4px; font-size: 0.98rem; }
 .live { color: var(--success); font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 8px; }
 .soon { color: var(--muted); font-size: 0.8rem; display: block; margin-bottom: 8px; word-break: break-all; }
-
 button {
   cursor: pointer;
   border: none;
@@ -202,7 +194,6 @@ button:active { transform: scale(0.98); }
   padding: 8px 14px;
   font-size: 0.86rem;
 }
-
 .section-toolbar {
   display: flex;
   align-items: center;
@@ -211,7 +202,6 @@ button:active { transform: scale(0.98); }
   flex-wrap: wrap;
   margin-bottom: 14px;
 }
-
 /* Bottom Mobile/Desktop Floating Bar for Essential Controls */
 .bottom-dock {
   position: fixed;
@@ -241,10 +231,8 @@ button:active { transform: scale(0.98); }
 }
 .dock-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
 .dock-btn.warn { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
-
 .hidden { display: none !important; }
 footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size: 0.85rem; }
-
 @media (max-width: 600px) {
   .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .card { padding: 12px; }
@@ -255,7 +243,6 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
 </style>
 </head>
 <body>
-
 <!-- Always Visible Top Bar -->
 <div class="sticky-bar">
   <div class="container sticky-inner">
@@ -268,7 +255,6 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
     <span class="status-pill" id="current-route-pill">🏠 Home</span>
   </div>
 </div>
-
 <!-- Hero Header -->
 <header class="hero">
   <div class="container">
@@ -298,7 +284,6 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
     </div>
   </div>
 </header>
-
 <main class="container">
   <!-- View 1: Home (Class 1 to 10 + Basic Test) -->
   <section id="v1">
@@ -311,7 +296,6 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
     </div>
     <div class="grid" id="c-grid"></div>
   </section>
-
   <!-- View 2: Subjects / Basic Topics -->
   <section id="v2" class="hidden">
     <div class="card-box">
@@ -323,7 +307,6 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
       <div class="grid" id="s-grid"></div>
     </div>
   </section>
-
   <!-- View 2.5: Class 9 English Categories -->
   <section id="v2_eng9" class="hidden">
     <div class="card-box">
@@ -335,7 +318,6 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
       <div class="grid" id="eng9-cat-grid"></div>
     </div>
   </section>
-
   <!-- View 3: Chapters / Sub-topics / Dates / GK 100 -->
   <section id="v3" class="hidden">
     <div class="card-box">
@@ -350,7 +332,6 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
       <div class="grid" id="ch-grid"></div>
     </div>
   </section>
-
   <!-- View 4: Test Slabs -->
   <section id="v4" class="hidden">
     <div class="card-box">
@@ -363,7 +344,6 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
     </div>
   </section>
 </main>
-
 <!-- Always Visible Bottom Action Dock -->
 <div class="bottom-dock">
   <div class="bottom-dock-inner">
@@ -373,15 +353,12 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
     <button class="dock-btn" onclick="openBasic()">⚡ Basic</button>
   </div>
 </div>
-
 <footer>
   <p>© 2026 NKS Coaching Center. All Rights Reserved.</p>
 </footer>
-
 <script>
 // बाद में अपनी पसंद के अनुसार GK Test के नाम यहाँ लिख सकते हैं (उदाहरण: 1: "भारत का भूगोल", 2: "संविधान")
 const gkTestCustomNames = {};
-
 // Class 9 English (Beehive & Moments) डेटा
 const c9EngData = {
   "Prose (गद्य - Beehive)": {
@@ -429,7 +406,6 @@ const c9EngData = {
     ]
   }
 };
-
 // Basic Test के अंदर आने वाले टॉपिक्स
 const basicData = {
   "Daily Test": {
@@ -473,7 +449,15 @@ const basicData = {
     ch: [
       "भाग 1: Present Tense",
       "भाग 2: Past Tense",
-      "भाग 3: Future Tense"
+      "भाग 3: Future Tense",
+      "सभी 12 Tenses (काल) की पहचान करने वाले 50 MCQs"
+    ]
+  },
+  "Grammar": {
+    p: "basic_eng_grammar",
+    ch: [
+      "Correlative Conjunction",
+      "Conditional Sentence"
     ]
   },
   "Can / Grammar Basics": {
@@ -504,7 +488,6 @@ const basicData = {
     ]
   }
 };
-
 const c10 = {
   "हिंदी (Hindi)": {
     p: "c10_hin",
@@ -562,7 +545,24 @@ const c10 = {
     ch: ["कला 1: आलेखन कला","कला 2: प्राविधिक कला","कला 3: स्मृति चित्रण","कंप्यूटर 1: संचार","कंप्यूटर 2: लिनक्स","कंप्यूटर 3: बाइनरी व गेट्स","कंप्यूटर 4: C प्रोग्रामिंग"]
   }
 };
-
+// Class 10 English "1. A Letter to God" के अंदर आने वाले सब-ऑप्शंस
+const c10EngCh1Sub = [
+  {
+    title: "1. A Letter to God (मुख्य पाठ टेस्ट)",
+    base: "c10_eng_ch1",
+    desc: "5 प्रैक्टिस टेस्ट (Test 1 - Test 5)"
+  },
+  {
+    title: "One Liner Question Answer Test",
+    base: "c10_eng_ch1_oneliner",
+    desc: "5 प्रैक्टिस टेस्ट (Test 1 - Test 5)"
+  },
+  {
+    title: "\"A Letter to God\" पर आधारित हिंदी से अंग्रेजी अनुवाद (Hindi to English translation) का अभ्यास",
+    base: "c10_eng_ch1_trans",
+    desc: "5 प्रैक्टिस टेस्ट (Test 1 - Test 5)"
+  }
+];
 const jrSub = [
   { n: "हिंदी (Hindi)", c: "hin" },
   { n: "अंग्रेजी (English)", c: "eng" },
@@ -570,7 +570,6 @@ const jrSub = [
   { n: "विज्ञान / पर्यावरण", c: "sci" },
   { n: "सामाजिक विज्ञान / GK", c: "sst" }
 ];
-
 // तैयार की गई HTML टेस्ट फ़ाइलों की सूची
 const uploaded = [
   "basic_grammar_p1_t1.html", "basic_grammar_p1_t2.html",
@@ -584,9 +583,7 @@ const uploaded = [
   "c10_sci_ch9_t1.html", "c10_sci_ch9_t2.html",
   "basic_pahade_p1_t1.html", "basic_pahade_p2_t1.html", "basic_pahade_p3_t1.html", "basic_pahade_p3_t2.html", "basic_tense_p1_t1.html", "basic_thisthat_p3_t1.html"
 ];
-
 const STORAGE_KEY = "nks_portal_nav_stack_v2";
-
 function loadSavedStack() {
   try {
     const raw = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
@@ -597,9 +594,7 @@ function loadSavedStack() {
   } catch (e) {}
   return [{ view: "v1" }];
 }
-
 let navStack = loadSavedStack();
-
 function saveStack() {
   try {
     const serialized = JSON.stringify(navStack);
@@ -607,7 +602,6 @@ function saveStack() {
     localStorage.setItem(STORAGE_KEY, serialized);
   } catch (e) {}
 }
-
 function updatePill(state) {
   const pill = document.getElementById("current-route-pill");
   if (!pill) return;
@@ -618,13 +612,13 @@ function updatePill(state) {
     v2_eng9: "📖 कक्षा 9 English",
     v3_basic: `⚡ ${state.topic || "Basic"}`,
     v3_c10: `📘 कक्षा 10 • ${state.sub || ""}`,
+    v3_c10_eng_ch1: "📘 कक्षा 10 • A Letter to God",
     v3_eng9: `📖 ${state.cat || "English 9"}`,
     v3_jr: `📘 कक्षा ${state.c || ""} • ${state.subName || ""}`,
     v4: `📝 ${state.title || "Tests"}`
   };
   pill.textContent = map[state.view] || "🏠 Home";
 }
-
 function renderView(id) {
   ["v1", "v2", "v2_eng9", "v3", "v4"].forEach(v => {
     document.getElementById(v).classList.add("hidden");
@@ -632,7 +626,6 @@ function renderView(id) {
   document.getElementById(id).classList.remove("hidden");
   window.scrollTo({ top: 0, behavior: "instant" });
 }
-
 function navigateTo(stateObj, pushToBrowser = true) {
   navStack.push(stateObj);
   saveStack();
@@ -643,7 +636,6 @@ function navigateTo(stateObj, pushToBrowser = true) {
   }
   applyState(stateObj);
 }
-
 function goHome() {
   navStack = [{ view: "v1" }];
   saveStack();
@@ -652,13 +644,11 @@ function goHome() {
   } catch (e) {}
   applyState({ view: "v1" });
 }
-
 function applyState(state) {
   const safeState = state || { view: "v1" };
   updatePill(safeState);
   const v3Search = document.getElementById("v3-search");
   if (v3Search) v3Search.value = "";
-
   if (safeState.view === "v1") {
     renderView("v1");
   } else if (safeState.view === "v2_basic") {
@@ -678,6 +668,10 @@ function applyState(state) {
     document.getElementById("v3-back-btn").innerText = "← विषयों पर वापस जाएँ";
     buildCh10(safeState.sub);
     renderView("v3");
+  } else if (safeState.view === "v3_c10_eng_ch1") {
+    document.getElementById("v3-back-btn").innerText = "← अंग्रेजी पाठों पर वापस जाएँ";
+    buildCh10EngCh1();
+    renderView("v3");
   } else if (safeState.view === "v3_eng9") {
     document.getElementById("v3-back-btn").innerText = "← कैटेगरी पर वापस जाएँ";
     buildChEng9(safeState.cat);
@@ -691,7 +685,6 @@ function applyState(state) {
     renderView("v4");
   }
 }
-
 function goBack() {
   if (navStack.length > 1) {
     navStack.pop();
@@ -705,7 +698,6 @@ function goBack() {
     applyState({ view: "v1" });
   }
 }
-
 window.addEventListener("popstate", function (event) {
   if (event.state && Array.isArray(event.state.stack) && event.state.stack.length > 0) {
     navStack = event.state.stack;
@@ -719,12 +711,11 @@ window.addEventListener("popstate", function (event) {
     applyState({ view: "v1" });
   }
 });
-
 // Home Cards (View 1)
 function renderHomeGrid() {
   const cg = document.getElementById("c-grid");
   cg.innerHTML = `
-    <div class="card basic-card" data-search="basic test पहाड़े गिनती tense voice narration">
+    <div class="card basic-card" data-search="basic test पहाड़े गिनती tense voice narration grammar">
       <div>
         <h3>Basic Test</h3>
         <span class="badge basic-badge">Daily Test • GK 100 • Grammar</span>
@@ -758,7 +749,6 @@ function renderHomeGrid() {
     `;
   }
 }
-
 function filterHomeCards() {
   const q = (document.getElementById("home-search").value || "").trim().toLowerCase();
   document.querySelectorAll("#c-grid .card").forEach(card => {
@@ -766,7 +756,6 @@ function filterHomeCards() {
     card.style.display = hay.includes(q) ? "" : "none";
   });
 }
-
 function filterV3Items() {
   const q = (document.getElementById("v3-search").value || "").trim().toLowerCase();
   document.querySelectorAll("#ch-grid .ch-item").forEach(item => {
@@ -774,7 +763,6 @@ function filterV3Items() {
     item.style.display = hay.includes(q) ? "" : "none";
   });
 }
-
 // --- Builders ---
 function buildBasicTopics() {
   document.getElementById("c-title").innerText = "Basic Test - विषय / टॉपिक सूची";
@@ -787,7 +775,6 @@ function buildBasicTopics() {
     const badgeClass = info.type === "gk100" ? "badge gk-badge" : "badge basic-badge";
     const btnClass = info.type === "gk100" ? "btn-gk" : "btn-w";
     const badgeText = info.desc || `${info.ch.length} भाग / पाठ`;
-
     sg.innerHTML += `
       <div class="${cardClass}">
         <div>
@@ -799,7 +786,6 @@ function buildBasicTopics() {
     `;
   });
 }
-
 function buildBasicParts(topicName) {
   const info = basicData[topicName];
   document.getElementById("s-title").innerText =
@@ -808,15 +794,12 @@ function buildBasicParts(topicName) {
       : info && info.type === "gk100"
       ? "GK Test (कुल 100 Test Slabs)"
       : `Basic Test - ${topicName}`;
-
   const chg = document.getElementById("ch-grid");
   chg.innerHTML = "";
-
   info.ch.forEach((partName, idx) => {
     let code = `${info.p}_p${idx + 1}`;
     let slabInfo = "5 प्रैक्टिस टेस्ट (Test 1 - Test 5)";
     let itemTitle = partName;
-
     if (info.type === "daily") {
       const dayNum = idx + 1;
       code = `daily_2026_12_d${dayNum}`;
@@ -828,7 +811,6 @@ function buildBasicParts(topicName) {
       slabInfo = `स्लैब #${testNum} • 5 प्रैक्टिस सेट (Test 1 - Test 5)`;
       itemTitle = gkTestCustomNames[testNum] ? `${testNum}. ${gkTestCustomNames[testNum]}` : `GK Test ${testNum}`;
     }
-
     const safeTitle = `${topicName} - ${itemTitle}`.replace(/'/g, "\\'");
     chg.innerHTML += `
       <div class="ch-item">
@@ -841,7 +823,6 @@ function buildBasicParts(topicName) {
     `;
   });
 }
-
 function buildClassSubjects(c) {
   document.getElementById("c-title").innerText = `कक्षा ${c} - विषय सूची`;
   const sg = document.getElementById("s-grid");
@@ -886,7 +867,6 @@ function buildClassSubjects(c) {
     });
   }
 }
-
 function buildEng9Categories() {
   const catGrid = document.getElementById("eng9-cat-grid");
   catGrid.innerHTML = "";
@@ -904,7 +884,6 @@ function buildEng9Categories() {
     `;
   });
 }
-
 function buildChEng9(catName) {
   document.getElementById("s-title").innerText = `कक्षा 9 English - ${catName}`;
   const chg = document.getElementById("ch-grid");
@@ -923,26 +902,53 @@ function buildChEng9(catName) {
     `;
   });
 }
-
 function buildCh10(s) {
   document.getElementById("s-title").innerText = `कक्षा 10 - ${s}`;
   const chg = document.getElementById("ch-grid");
   chg.innerHTML = "";
   c10[s].ch.forEach((name, i) => {
-    const code = `${c10[s].p}_ch${i + 1}`;
-    const safeName = name.replace(/'/g, "\\'");
+    if (s === "अंग्रेजी (English)" && i === 0) {
+      chg.innerHTML += `
+        <div class="ch-item">
+          <div>
+            <h4>${name}</h4>
+            <span class="soon">3 भाग • प्रत्येक में 5 प्रैक्टिस टेस्ट</span>
+          </div>
+          <button class="btn-p" onclick="openCh10EngCh1()">विकल्प चुनें →</button>
+        </div>
+      `;
+    } else {
+      const code = `${c10[s].p}_ch${i + 1}`;
+      const safeName = name.replace(/'/g, "\\'");
+      chg.innerHTML += `
+        <div class="ch-item">
+          <div>
+            <h4>${name}</h4>
+            <span class="soon">5 प्रैक्टिस टेस्ट</span>
+          </div>
+          <button class="btn-p" onclick="openT('${safeName}','${code}', 5)">टेस्ट चुनें →</button>
+        </div>
+      `;
+    }
+  });
+}
+function buildCh10EngCh1() {
+  document.getElementById("s-title").innerText = "कक्षा 10 English - 1. A Letter to God";
+  const chg = document.getElementById("ch-grid");
+  chg.innerHTML = "";
+  c10EngCh1Sub.forEach(item => {
+    const safeTitle = item.title.replace(/'/g, "\\'");
     chg.innerHTML += `
       <div class="ch-item">
         <div>
-          <h4>${name}</h4>
-          <span class="soon">5 प्रैक्टिस टेस्ट</span>
+          <h4>${item.title}</h4>
+          <span class="soon">${item.desc}</span>
         </div>
-        <button class="btn-p" onclick="openT('${safeName}','${code}', 5)">टेस्ट चुनें →</button>
+        <button class="btn-p" onclick="openT('${safeTitle}','${item.base}', 5)">5 Test Slab चुनें →</button>
       </div>
     `;
   });
 }
-
 function buildChJr(c, s, code) {
   document.getElementById("s-title").innerText = `कक्षा ${c} - ${s}`;
   const chg = document.getElementById("ch-grid");
@@ -961,7 +967,6 @@ function buildChJr(c, s, code) {
     `;
   }
 }
-
 function buildTests(title, base, totalTests = 5) {
   document.getElementById("ch-title").innerText = title;
   const tg = document.getElementById("t-grid");
@@ -981,7 +986,6 @@ function buildTests(title, base, totalTests = 5) {
     `;
   }
 }
-
 // --- Click Handlers ---
 function openBasic() {
   navigateTo({ view: "v2_basic" });
@@ -1007,13 +1011,15 @@ function openChEng9(cat) {
 function openCh10(sub) {
   navigateTo({ view: "v3_c10", sub: sub });
 }
+function openCh10EngCh1() {
+  navigateTo({ view: "v3_c10_eng_ch1" });
+}
 function openChJr(c, subName, subCode) {
   navigateTo({ view: "v3_jr", c: c, subName: subName, subCode: subCode });
 }
 function openT(title, base, totalTests = 5) {
   navigateTo({ view: "v4", title: title, base: base, totalTests: totalTests });
 }
-
 // Initialize Home Grid & Restore Last State on Refresh
 renderHomeGrid();
 try {
