@@ -804,7 +804,7 @@
             <p><strong>कुल प्रश्न:</strong> 50 | <strong>कुल समय:</strong> 10 मिनट (10:00)</p>
             <div id="start-best-record" class="best-record-banner" style="display: none;"></div>
             <ul>
-                <li>इस टेस्ट में <strong>Present, Past, Future और Mixed Practice</strong> के सभी <strong>50 प्रश्न</strong> शामिल हैं (हर बार <strong>Random</strong> क्रम में)।</li>
+                <li>इस टेस्ट में <strong>Present, Past, Future और Mixed Practice</strong> के सभी <strong>50 प्रश्न</strong> शामिल हैं (हर बार <strong>1 से 50 तक क्रम में</strong>, लेकिन प्रश्न <strong>Random</strong> आएंगे)।</li>
                 <li>हर प्रश्न में <strong>4 विकल्प (Options)</strong> दिए गए हैं तथा <strong>🔊 प्रश्न सुनें</strong> बटन से वाक्य सुना जा सकता है।</li>
                 <li>टेस्ट पूरा होने के बाद <strong>Answer Key</strong> में प्रत्येक वाक्य का <strong>English Translation</strong> व <strong>🔊 Translation सुनें</strong> उपलब्ध है।</li>
                 <li><strong>आखिरी 10 सेकंड</strong> में टाइमर ब्लिंक करेगा और बीप साउंड आएगी।</li>
@@ -911,11 +911,11 @@
 
     <script>
         const baseQuizData = [
-            // Part 1: Present Tense (1 - 13)
+            // Part 1: Present Tense
             {
                 type: "Present Tense",
                 speakText: "वह रोज़ सुबह स्कूल जाता है।",
-                q: "1. \"वह रोज़ सुबह स्कूल जाता है।\"",
+                q: "\"वह रोज़ सुबह स्कूल जाता है।\"",
                 options: ["Present Continuous Tense", "Present Indefinite Tense", "Present Perfect Tense", "Past Indefinite Tense"],
                 ans: 1,
                 translation: "He goes to school every morning.",
@@ -924,7 +924,7 @@
             {
                 type: "Present Tense",
                 speakText: "बच्चे मैदान में क्रिकेट खेल रहे हैं।",
-                q: "2. \"बच्चे मैदान में क्रिकेट खेल रहे हैं।\"",
+                q: "\"बच्चे मैदान में क्रिकेट खेल रहे हैं।\"",
                 options: ["Present Indefinite Tense", "Present Perfect Continuous Tense", "Present Continuous Tense", "Future Continuous Tense"],
                 ans: 2,
                 translation: "Children are playing cricket in the ground.",
@@ -933,7 +933,7 @@
             {
                 type: "Present Tense",
                 speakText: "माँ ने खाना बना लिया है।",
-                q: "3. \"माँ ने खाना बना लिया है।\"",
+                q: "\"माँ ने खाना बना लिया है।\"",
                 options: ["Present Perfect Tense", "Past Indefinite Tense", "Present Indefinite Tense", "Past Perfect Tense"],
                 ans: 0,
                 translation: "Mother has cooked food.",
@@ -942,7 +942,7 @@
             {
                 type: "Present Tense",
                 speakText: "वह सुबह से किताब पढ़ रही है।",
-                q: "4. \"वह सुबह से किताब पढ़ रही है।\"",
+                q: "\"वह सुबह से किताब पढ़ रही है।\"",
                 options: ["Present Continuous Tense", "Present Perfect Tense", "Present Perfect Continuous Tense", "Past Perfect Continuous Tense"],
                 ans: 2,
                 translation: "She has been reading a book since morning.",
@@ -951,7 +951,7 @@
             {
                 type: "Present Tense",
                 speakText: "क्या तुम अंग्रेजी बोलते हो?",
-                q: "5. \"क्या तुम अंग्रेजी बोलते हो?\"",
+                q: "\"क्या तुम अंग्रेजी बोलते हो?\"",
                 options: ["Present Continuous Tense", "Present Indefinite Tense", "Future Indefinite Tense", "Present Perfect Tense"],
                 ans: 1,
                 translation: "Do you speak English?",
@@ -960,7 +960,7 @@
             {
                 type: "Present Tense",
                 speakText: "मैं अपना गृहकार्य पूरा कर चुका हूँ।",
-                q: "6. \"मैं अपना गृहकार्य (Homework) पूरा कर चुका हूँ।\"",
+                q: "\"मैं अपना गृहकार्य (Homework) पूरा कर चुका हूँ।\"",
                 options: ["Past Perfect Tense", "Present Indefinite Tense", "Present Perfect Tense", "Future Perfect Tense"],
                 ans: 2,
                 translation: "I have completed my homework.",
@@ -969,7 +969,7 @@
             {
                 type: "Present Tense",
                 speakText: "सूरज पूरब से निकलता है।",
-                q: "7. \"सूरज पूरब से निकलता है।\"",
+                q: "\"सूरज पूरब से निकलता है।\"",
                 options: ["Present Indefinite Tense", "Present Continuous Tense", "Past Indefinite Tense", "Future Indefinite Tense"],
                 ans: 0,
                 translation: "The sun rises in the east.",
@@ -978,7 +978,7 @@
             {
                 type: "Present Tense",
                 speakText: "हम दो घंटे से तुम्हारा इंतजार कर रहे हैं।",
-                q: "8. \"हम दो घंटे से तुम्हारा इंतजार कर रहे हैं।\"",
+                q: "\"हम दो घंटे से तुम्हारा इंतजार कर रहे हैं।\"",
                 options: ["Present Continuous Tense", "Future Perfect Continuous Tense", "Present Perfect Continuous Tense", "Past Continuous Tense"],
                 ans: 2,
                 translation: "We have been waiting for you for two hours.",
@@ -987,7 +987,7 @@
             {
                 type: "Present Tense",
                 speakText: "क्या वे बाजार नहीं जा रहे हैं?",
-                q: "9. \"क्या वे बाजार नहीं जा रहे हैं?\"",
+                q: "\"क्या वे बाजार नहीं जा रहे हैं?\"",
                 options: ["Present Indefinite Tense", "Present Continuous Tense", "Past Continuous Tense", "Present Perfect Tense"],
                 ans: 1,
                 translation: "Are they not going to the market?",
@@ -996,7 +996,7 @@
             {
                 type: "Present Tense",
                 speakText: "उसने ताजमहल नहीं देखा है।",
-                q: "10. \"उसने ताजमहल नहीं देखा है।\"",
+                q: "\"उसने ताजमहल नहीं देखा है।\"",
                 options: ["Past Indefinite Tense", "Present Perfect Tense", "Past Perfect Tense", "Present Indefinite Tense"],
                 ans: 1,
                 translation: "He/She has not seen the Taj Mahal.",
@@ -1005,7 +1005,7 @@
             {
                 type: "Present Tense",
                 speakText: "पक्षी आकाश में उड़ते हैं।",
-                q: "11. \"पक्षी आकाश में उड़ते हैं।\"",
+                q: "\"पक्षी आकाश में उड़ते हैं।\"",
                 options: ["Present Continuous Tense", "Future Indefinite Tense", "Present Indefinite Tense", "Present Perfect Tense"],
                 ans: 2,
                 translation: "Birds fly in the sky.",
@@ -1014,7 +1014,7 @@
             {
                 type: "Present Tense",
                 speakText: "राधा 2020 से इस शहर में रह रही है।",
-                q: "12. \"राधा 2020 से इस शहर में रह रही है।\"",
+                q: "\"राधा 2020 से इस शहर में रह रही है।\"",
                 options: ["Present Perfect Continuous Tense", "Present Continuous Tense", "Past Perfect Continuous Tense", "Present Perfect Tense"],
                 ans: 0,
                 translation: "Radha has been living in this city since 2020.",
@@ -1023,18 +1023,18 @@
             {
                 type: "Present Tense",
                 speakText: "तुम झूठ क्यों बोल रहे हो?",
-                q: "13. \"तुम झूठ क्यों बोल रहे हो?\"",
+                q: "\"तुम झूठ क्यों बोल रहे हो?\"",
                 options: ["Present Indefinite Tense", "Past Continuous Tense", "Present Continuous Tense", "Future Continuous Tense"],
                 ans: 2,
                 translation: "Why are you telling a lie?",
                 note: "'बोल रहे हो?' से Present Continuous Tense की पहचान होती है।"
             },
 
-            // Part 2: Past Tense (14 - 26)
+            // Part 2: Past Tense
             {
                 type: "Past Tense",
                 speakText: "कल मैंने एक सुंदर पक्षी देखा।",
-                q: "14. \"कल मैंने एक सुंदर पक्षी देखा।\"",
+                q: "\"कल मैंने एक सुंदर पक्षी देखा।\"",
                 options: ["Present Perfect Tense", "Past Indefinite Tense", "Past Perfect Tense", "Past Continuous Tense"],
                 ans: 1,
                 translation: "Yesterday I saw a beautiful bird.",
@@ -1043,7 +1043,7 @@
             {
                 type: "Past Tense",
                 speakText: "जब मैं घर पहुँचा, तब वह सो रहा था।",
-                q: "15. \"जब मैं घर पहुँचा, तब वह सो रहा था।\"",
+                q: "\"जब मैं घर पहुँचा, तब वह सो रहा था।\"",
                 options: ["Past Continuous Tense", "Past Perfect Tense", "Present Continuous Tense", "Past Perfect Continuous Tense"],
                 ans: 0,
                 translation: "When I reached home, he was sleeping.",
@@ -1052,7 +1052,7 @@
             {
                 type: "Past Tense",
                 speakText: "डॉक्टर के आने से पहले मरीज मर चुका था।",
-                q: "16. \"डॉक्टर के आने से पहले मरीज मर चुका था।\"",
+                q: "\"डॉक्टर के आने से पहले मरीज मर चुका था।\"",
                 options: ["Past Indefinite Tense", "Present Perfect Tense", "Past Perfect Tense", "Future Perfect Tense"],
                 ans: 2,
                 translation: "The patient had died before the doctor came.",
@@ -1061,7 +1061,7 @@
             {
                 type: "Past Tense",
                 speakText: "वह तीन दिनों से बुखार से पीड़ित था।",
-                q: "17. \"वह तीन दिनों से बुखार से पीड़ित था।\"",
+                q: "\"वह तीन दिनों से बुखार से पीड़ित था।\"",
                 options: ["Past Continuous Tense", "Past Perfect Tense", "Past Perfect Continuous Tense", "Present Perfect Continuous Tense"],
                 ans: 2,
                 translation: "He had been suffering from fever for three days.",
@@ -1070,7 +1070,7 @@
             {
                 type: "Past Tense",
                 speakText: "क्या तुमने कल अपना पाठ याद किया?",
-                q: "18. \"क्या तुमने कल अपना पाठ याद किया?\"",
+                q: "\"क्या तुमने कल अपना पाठ याद किया?\"",
                 options: ["Present Perfect Tense", "Past Indefinite Tense", "Past Continuous Tense", "Future Indefinite Tense"],
                 ans: 1,
                 translation: "Did you learn your lesson yesterday?",
@@ -1079,7 +1079,7 @@
             {
                 type: "Past Tense",
                 speakText: "लड़कियाँ कक्षा में शोर नहीं मचा रही थीं।",
-                q: "19. \"लड़कियाँ कक्षा में शोर नहीं मचा रही थीं।\"",
+                q: "\"लड़कियाँ कक्षा में शोर नहीं मचा रही थीं।\"",
                 options: ["Present Continuous Tense", "Past Indefinite Tense", "Past Continuous Tense", "Past Perfect Tense"],
                 ans: 2,
                 translation: "Girls were not making noise in the class.",
@@ -1088,7 +1088,7 @@
             {
                 type: "Past Tense",
                 speakText: "मैं यह फिल्म पहले ही देख चुका था।",
-                q: "20. \"मैं यह फिल्म पहले ही देख चुका था।\"",
+                q: "\"मैं यह फिल्म पहले ही देख चुका था।\"",
                 options: ["Present Perfect Tense", "Past Indefinite Tense", "Past Perfect Tense", "Future Perfect Tense"],
                 ans: 2,
                 translation: "I had already watched this movie.",
@@ -1097,8 +1097,8 @@
             {
                 type: "Past Tense",
                 speakText: "किसान सुबह से खेत जोत रहे थे।",
-                q: "21. \"किसान सुबह से खेत जोत रहे थे।\"",
-                options: ["Past Continuous Tense", "Past Perfect Tense", "Present Perfect Tense", "Past Indefinite Tense"],
+                q: "\"किसान सुबह से खेत जोत रहे थे।\"",
+                options: ["Past Continuous Tense", "Past Perfect Continuous Tense", "Present Perfect Tense", "Past Indefinite Tense"],
                 ans: 1,
                 translation: "Farmers had been ploughing the field since morning.",
                 note: "समय ('सुबह से') + 'जोत रहे थे' से Past Perfect Continuous Tense बनता है।"
@@ -1106,7 +1106,7 @@
             {
                 type: "Past Tense",
                 speakText: "अकबर एक महान राजा था।",
-                q: "22. \"अकबर एक महान राजा था।\" (यहाँ मुख्य क्रिया के रूप में 'था' का प्रयोग हुआ है)",
+                q: "\"अकबर एक महान राजा था।\" (यहाँ मुख्य क्रिया के रूप में 'था' का प्रयोग हुआ है)",
                 options: ["Past Continuous Tense", "Past Perfect Tense", "Past Indefinite Tense", "Present Indefinite Tense"],
                 ans: 2,
                 translation: "Akbar was a great king.",
@@ -1115,7 +1115,7 @@
             {
                 type: "Past Tense",
                 speakText: "वह कल दिल्ली नहीं गया।",
-                q: "23. \"वह कल दिल्ली नहीं गया।\"",
+                q: "\"वह कल दिल्ली नहीं गया।\"",
                 options: ["Present Perfect Tense", "Past Perfect Tense", "Past Indefinite Tense", "Future Indefinite Tense"],
                 ans: 2,
                 translation: "He did not go to Delhi yesterday.",
@@ -1124,7 +1124,7 @@
             {
                 type: "Past Tense",
                 speakText: "क्या बारिश हो रही थी?",
-                q: "24. \"क्या बारिश हो रही थी?\"",
+                q: "\"क्या बारिश हो रही थी?\"",
                 options: ["Past Indefinite Tense", "Past Continuous Tense", "Present Continuous Tense", "Past Perfect Tense"],
                 ans: 1,
                 translation: "Was it raining?",
@@ -1133,7 +1133,7 @@
             {
                 type: "Past Tense",
                 speakText: "गाड़ी स्टेशन से जा चुकी थी।",
-                q: "25. \"गाड़ी स्टेशन से जा चुकी थी।\"",
+                q: "\"गाड़ी स्टेशन से जा चुकी थी।\"",
                 options: ["Present Perfect Tense", "Past Indefinite Tense", "Past Perfect Tense", "Future Perfect Tense"],
                 ans: 2,
                 translation: "The train had left the station.",
@@ -1142,18 +1142,18 @@
             {
                 type: "Past Tense",
                 speakText: "वह दो साल से इस स्कूल में पढ़ा रहा था।",
-                q: "26. \"वह दो साल से इस स्कूल में पढ़ा रहा था।\"",
+                q: "\"वह दो साल से इस स्कूल में पढ़ा रहा था।\"",
                 options: ["Past Continuous Tense", "Past Perfect Continuous Tense", "Present Perfect Continuous Tense", "Past Perfect Tense"],
                 ans: 1,
                 translation: "He had been teaching in this school for two years.",
                 note: "समय ('दो साल से') + 'पढ़ा रहा था' से Past Perfect Continuous Tense बनता है।"
             },
 
-            // Part 3: Future Tense (27 - 38)
+            // Part 3: Future Tense
             {
                 type: "Future Tense",
                 speakText: "मैं कल वाराणसी जाऊँगा।",
-                q: "27. \"मैं कल वाराणसी जाऊँगा।\"",
+                q: "\"मैं कल वाराणसी जाऊँगा।\"",
                 options: ["Present Indefinite Tense", "Future Continuous Tense", "Future Indefinite Tense", "Future Perfect Tense"],
                 ans: 2,
                 translation: "I shall go to Varanasi tomorrow.",
@@ -1162,7 +1162,7 @@
             {
                 type: "Future Tense",
                 speakText: "कल इस समय हम परीक्षा दे रहे होंगे।",
-                q: "28. \"कल इस समय हम परीक्षा दे रहे होंगे।\"",
+                q: "\"कल इस समय हम परीक्षा दे रहे होंगे।\"",
                 options: ["Future Indefinite Tense", "Future Continuous Tense", "Present Continuous Tense", "Future Perfect Continuous Tense"],
                 ans: 1,
                 translation: "We shall be taking the exam at this time tomorrow.",
@@ -1171,7 +1171,7 @@
             {
                 type: "Future Tense",
                 speakText: "शाम तक वह अपना काम खत्म कर चुका होगा।",
-                q: "29. \"शाम तक वह अपना काम खत्म कर चुका होगा।\"",
+                q: "\"शाम तक वह अपना काम खत्म कर चुका होगा।\"",
                 options: ["Future Indefinite Tense", "Present Perfect Tense", "Past Perfect Tense", "Future Perfect Tense"],
                 ans: 3,
                 translation: "He will have finished his work by evening.",
@@ -1180,7 +1180,7 @@
             {
                 type: "Future Tense",
                 speakText: "अगले महीने से वह इस ऑफिस में काम कर रहा होगा।",
-                q: "30. \"अगले महीने से वह इस ऑफिस में काम कर रहा होगा।\"",
+                q: "\"अगले महीने से वह इस ऑफिस में काम कर रहा होगा।\"",
                 options: ["Future Continuous Tense", "Future Perfect Tense", "Future Perfect Continuous Tense", "Present Perfect Continuous Tense"],
                 ans: 2,
                 translation: "He will have been working in this office from next month.",
@@ -1189,7 +1189,7 @@
             {
                 type: "Future Tense",
                 speakText: "क्या तुम मेरी मदद करोगे?",
-                q: "31. \"क्या तुम मेरी मदद करोगे?\"",
+                q: "\"क्या तुम मेरी मदद करोगे?\"",
                 options: ["Future Indefinite Tense", "Present Indefinite Tense", "Future Continuous Tense", "Past Indefinite Tense"],
                 ans: 0,
                 translation: "Will you help me?",
@@ -1198,7 +1198,7 @@
             {
                 type: "Future Tense",
                 speakText: "माताजी मंदिर जा रही होंगी।",
-                q: "32. \"माताजी मंदिर जा रही होंगी।\"",
+                q: "\"माताजी मंदिर जा रही होंगी।\"",
                 options: ["Present Continuous Tense", "Past Continuous Tense", "Future Continuous Tense", "Future Perfect Tense"],
                 ans: 2,
                 translation: "Mother will be going to the temple.",
@@ -1207,7 +1207,7 @@
             {
                 type: "Future Tense",
                 speakText: "मेरे आने से पहले वह जा चुका होगा।",
-                q: "33. \"मेरे आने से पहले वह जा चुका होगा।\"",
+                q: "\"मेरे आने से पहले वह जा चुका होगा।\"",
                 options: ["Past Perfect Tense", "Future Indefinite Tense", "Future Perfect Tense", "Present Perfect Tense"],
                 ans: 2,
                 translation: "He will have left before I come.",
@@ -1216,7 +1216,7 @@
             {
                 type: "Future Tense",
                 speakText: "वे दो घंटे से टीवी देख रहे होंगे।",
-                q: "34. \"वे दो घंटे से टीवी देख रहे होंगे।\"",
+                q: "\"वे दो घंटे से टीवी देख रहे होंगे।\"",
                 options: ["Future Continuous Tense", "Future Perfect Continuous Tense", "Present Perfect Continuous Tense", "Past Perfect Continuous Tense"],
                 ans: 1,
                 translation: "They will have been watching TV for two hours.",
@@ -1225,7 +1225,7 @@
             {
                 type: "Future Tense",
                 speakText: "आज रात बारिश नहीं होगी।",
-                q: "35. \"आज रात बारिश नहीं होगी।\"",
+                q: "\"आज रात बारिश नहीं होगी।\"",
                 options: ["Future Continuous Tense", "Present Indefinite Tense", "Future Indefinite Tense", "Past Indefinite Tense"],
                 ans: 2,
                 translation: "It will not rain tonight.",
@@ -1234,7 +1234,7 @@
             {
                 type: "Future Tense",
                 speakText: "क्या किसान फसल काट चुके होंगे?",
-                q: "36. \"क्या किसान फसल काट चुके होंगे?\"",
+                q: "\"क्या किसान फसल काट चुके होंगे?\"",
                 options: ["Future Perfect Tense", "Past Perfect Tense", "Present Perfect Tense", "Future Continuous Tense"],
                 ans: 0,
                 translation: "Will the farmers have harvested the crop?",
@@ -1243,7 +1243,7 @@
             {
                 type: "Future Tense",
                 speakText: "बच्चे कल स्कूल नहीं जा रहे होंगे।",
-                q: "37. \"बच्चे कल स्कूल नहीं जा रहे होंगे।\"",
+                q: "\"बच्चे कल स्कूल नहीं जा रहे होंगे।\"",
                 options: ["Future Indefinite Tense", "Future Continuous Tense", "Present Continuous Tense", "Future Perfect Tense"],
                 ans: 1,
                 translation: "Children will not be going to school tomorrow.",
@@ -1252,18 +1252,18 @@
             {
                 type: "Future Tense",
                 speakText: "राम सुबह से तुम्हारी प्रतीक्षा कर रहा होगा।",
-                q: "38. \"राम सुबह से तुम्हारी प्रतीक्षा कर रहा होगा।\"",
+                q: "\"राम सुबह से तुम्हारी प्रतीक्षा कर रहा होगा।\"",
                 options: ["Future Continuous Tense", "Present Perfect Continuous Tense", "Future Perfect Continuous Tense", "Future Perfect Tense"],
                 ans: 2,
                 translation: "Ram will have been waiting for you since morning.",
                 note: "समय ('सुबह से') + 'प्रतीक्षा कर रहा होगा' से Future Perfect Continuous Tense होता है।"
             },
 
-            // Part 4: Mixed Practice (39 - 50)
+            // Part 4: Mixed Practice
             {
                 type: "Mixed Practice",
                 speakText: "तुमने मेरी किताब क्यों चुराई?",
-                q: "39. \"तुमने मेरी किताब क्यों चुराई?\"",
+                q: "\"तुमने मेरी किताब क्यों चुराई?\"",
                 options: ["Present Perfect Tense", "Past Indefinite Tense", "Past Perfect Tense", "Present Indefinite Tense"],
                 ans: 1,
                 translation: "Why did you steal my book?",
@@ -1272,7 +1272,7 @@
             {
                 type: "Mixed Practice",
                 speakText: "मेहमान अभी तक नहीं आए हैं।",
-                q: "40. \"मेहमान अभी तक नहीं आए हैं।\"",
+                q: "\"मेहमान अभी तक नहीं आए हैं।\"",
                 options: ["Past Indefinite Tense", "Past Perfect Tense", "Present Perfect Tense", "Present Indefinite Tense"],
                 ans: 2,
                 translation: "The guests have not arrived yet.",
@@ -1281,7 +1281,7 @@
             {
                 type: "Mixed Practice",
                 speakText: "वह बचपन से ही बहुत मेहनती रहा है।",
-                q: "41. \"वह बचपन से ही बहुत मेहनती रहा है।\"",
+                q: "\"वह बचपन से ही बहुत मेहनती रहा है।\"",
                 options: ["Present Perfect Tense", "Present Indefinite Tense", "Past Perfect Tense", "Future Perfect Tense"],
                 ans: 0,
                 translation: "He has been very hardworking since childhood.",
@@ -1290,7 +1290,7 @@
             {
                 type: "Mixed Practice",
                 speakText: "कल रात तेज हवा चल रही थी।",
-                q: "42. \"कल रात तेज हवा चल रही थी।\"",
+                q: "\"कल रात तेज हवा चल रही थी।\"",
                 options: ["Past Indefinite Tense", "Past Continuous Tense", "Past Perfect Continuous Tense", "Present Continuous Tense"],
                 ans: 1,
                 translation: "A strong wind was blowing last night.",
@@ -1299,7 +1299,7 @@
             {
                 type: "Mixed Practice",
                 speakText: "अगर तुम मेहनत करोगे, तो पास हो जाओगे।",
-                q: "43. \"अगर तुम मेहनत करोगे, तो पास हो जाओगे।\"",
+                q: "\"अगर तुम मेहनत करोगे, तो पास हो जाओगे।\"",
                 options: ["Present Indefinite Tense", "Past Indefinite Tense", "Future Indefinite Tense", "Future Perfect Tense"],
                 ans: 2,
                 translation: "If you work hard, you will pass.",
@@ -1308,7 +1308,7 @@
             {
                 type: "Mixed Practice",
                 speakText: "कुत्ते रात में भौंकते हैं।",
-                q: "44. \"कुत्ते रात में भौंकते हैं।\"",
+                q: "\"कुत्ते रात में भौंकते हैं।\"",
                 options: ["Present Continuous Tense", "Present Indefinite Tense", "Past Indefinite Tense", "Future Indefinite Tense"],
                 ans: 1,
                 translation: "Dogs bark at night.",
@@ -1317,7 +1317,7 @@
             {
                 type: "Mixed Practice",
                 speakText: "वह 10 मिनट से फोन पर बात कर रही है।",
-                q: "45. \"वह 10 मिनट से फोन पर बात कर रही है।\"",
+                q: "\"वह 10 मिनट से फोन पर बात कर रही है।\"",
                 options: ["Present Continuous Tense", "Present Perfect Tense", "Present Perfect Continuous Tense", "Past Perfect Continuous Tense"],
                 ans: 2,
                 translation: "She has been talking on the phone for 10 minutes.",
@@ -1326,7 +1326,7 @@
             {
                 type: "Mixed Practice",
                 speakText: "क्या आपने कभी लाल किला देखा है?",
-                q: "46. \"क्या आपने कभी लाल किला देखा है?\"",
+                q: "\"क्या आपने कभी लाल किला देखा है?\"",
                 options: ["Past Indefinite Tense", "Present Perfect Tense", "Past Perfect Tense", "Present Indefinite Tense"],
                 ans: 1,
                 translation: "Have you ever seen the Red Fort?",
@@ -1335,7 +1335,7 @@
             {
                 type: "Mixed Practice",
                 speakText: "सूर्य अस्त होने से पहले हम घर पहुँच चुके थे।",
-                q: "47. \"सूर्य अस्त होने से पहले हम घर पहुँच चुके थे।\"",
+                q: "\"सूर्य अस्त होने से पहले हम घर पहुँच चुके थे।\"",
                 options: ["Past Indefinite Tense", "Present Perfect Tense", "Past Perfect Tense", "Future Perfect Tense"],
                 ans: 2,
                 translation: "We had reached home before sunset.",
@@ -1344,7 +1344,7 @@
             {
                 type: "Mixed Practice",
                 speakText: "कल इस वक्त मैं ट्रेन में सफर कर रहा होऊँगा।",
-                q: "48. \"कल इस वक्त मैं ट्रेन में सफर कर रहा होऊँगा।\"",
+                q: "\"कल इस वक्त मैं ट्रेन में सफर कर रहा होऊँगा।\"",
                 options: ["Future Indefinite Tense", "Future Continuous Tense", "Future Perfect Continuous Tense", "Present Continuous Tense"],
                 ans: 1,
                 translation: "I shall be travelling by train at this time tomorrow.",
@@ -1353,7 +1353,7 @@
             {
                 type: "Mixed Practice",
                 speakText: "अध्यापक ने हमें एक नई कहानी सुनाई।",
-                q: "49. \"अध्यापक ने हमें एक नई कहानी सुनाई।\"",
+                q: "\"अध्यापक ने हमें एक नई कहानी सुनाई।\"",
                 options: ["Present Perfect Tense", "Past Perfect Tense", "Past Indefinite Tense", "Present Indefinite Tense"],
                 ans: 2,
                 translation: "The teacher told us a new story.",
@@ -1362,7 +1362,7 @@
             {
                 type: "Mixed Practice",
                 speakText: "अगले साल तक मैं दसवीं कक्षा में पहुँच चुका होऊँगा।",
-                q: "50. \"अगले साल तक मैं दसवीं कक्षा में पहुँच चुका होऊँगा।\"",
+                q: "\"अगले साल तक मैं दसवीं कक्षा में पहुँच चुका होऊँगा।\"",
                 options: ["Future Indefinite Tense", "Future Continuous Tense", "Future Perfect Tense", "Future Perfect Continuous Tense"],
                 ans: 2,
                 translation: "By next year, I shall have reached class ten.",
@@ -1371,7 +1371,7 @@
         ];
 
         const labels = ["A", "B", "C", "D"];
-        const BEST_SCORE_KEY = "nks_class9_12tenses_50_best_v1";
+        const BEST_SCORE_KEY = "nks_class9_12tenses_50_best_v2";
         const TEST_DURATION_SECONDS = 10 * 60; // 10 minutes = 600 seconds
 
         let quizData = [];
@@ -1450,11 +1450,19 @@
                     note: item.note || ""
                 };
             });
+
+            // Questions ko random order mein shuffle karna
             for (let i = cloned.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
                 [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
             }
-            quizData = cloned;
+
+            // Shuffle hone ke baad numbering hamesha 1 se 50 tak rakhna
+            quizData = cloned.map((item, idx) => ({
+                ...item,
+                q: `${idx + 1}. ${item.q}`
+            }));
+
             userStates = quizData.map(() => ({
                 status: 'unanswered',
                 selected: null,
@@ -1489,7 +1497,6 @@
             osc.stop(startTime + duration);
         }
 
-        // Last 10 seconds beep sound
         function playLastTenSecBeep() {
             playBeep(980, 0.22, 'square', 0.28, 0);
         }
@@ -1715,7 +1722,6 @@
             startTest();
         }
 
-        // 10-Minute Sticky Timer with Last 10-Second Beep & Blink
         function startMainTimer() {
             clearInterval(mainTimerInterval);
             const timerDisplay = document.getElementById('main-timer');
@@ -1731,7 +1737,6 @@
                 const secs = Math.max(totalTime, 0) % 60;
                 timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 
-                // Last 10 seconds: blink + beep sound for each of the final 10 seconds
                 if (totalTime <= 10 && totalTime > 0) {
                     timerBox.classList.add('timer-danger');
                     playLastTenSecBeep();
@@ -1865,7 +1870,7 @@
                 listEl.innerHTML += `
                     <div class="${cardClass}">
                         <div class="ak-q-top">
-                            <div class="ak-q-text">प्र. ${idx + 1} [${item.type}]: ${item.q}</div>
+                            <div class="ak-q-text">[${item.type}] ${item.q}</div>
                             ${badgeHTML}
                         </div>
                         <div class="ak-ans-row">${userAnsHTML}${translationHTML}${noteHTML}</div>
