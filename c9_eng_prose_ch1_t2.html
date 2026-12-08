@@ -1295,7 +1295,7 @@
     </div>
 
     <script>
-        // नए 80 Word Meanings (Words 81 to 160)
+        // 80 Word Meanings (Words 81 to 160)
         const vocab81to160List = [
             { num: 81, en: "But", pron: "बट", hi: "लेकिन" },
             { num: 82, en: "Now", pron: "नाउ", hi: "अब" },
@@ -1402,16 +1402,21 @@
         let hideAllHindiInRevision = false;
         const revealedSingleRevision = new Set();
 
-        /* Speech Synthesis Helper with Hindi Voice Fallback */
+        /* Speech Synthesis with Hindi Voice Check & Fallback */
         let cachedVoices = [];
-        function loadSpeechVoices() {
+        function refreshVoices() {
             if ('speechSynthesis' in window) {
                 cachedVoices = window.speechSynthesis.getVoices() || [];
             }
         }
         if ('speechSynthesis' in window) {
-            loadSpeechVoices();
-            window.speechSynthesis.onvoiceschanged = loadSpeechVoices;
+            refreshVoices();
+            window.speechSynthesis.onvoiceschanged = refreshVoices;
+        }
+
+        function hasHindiVoice() {
+            refreshVoices();
+            return cachedVoices.some(v => v.lang && v.lang.toLowerCase().startsWith('hi'));
         }
 
         function speakText(text, lang = 'en-US', event) {
@@ -1420,21 +1425,25 @@
                 alert("इस ब्राउज़र में Speech की सुविधा उपलब्ध नहीं है।");
                 return;
             }
+            const isHindiReq = lang.toLowerCase().startsWith('hi');
             window.speechSynthesis.cancel();
+
             setTimeout(() => {
-                const voices = window.speechSynthesis.getVoices();
-                if (voices && voices.length > 0) cachedVoices = voices;
-                const utter = new SpeechSynthesisUtterance(text);
-                const prefix = lang.toLowerCase().startsWith('hi') ? 'hi' : 'en';
+                refreshVoices();
+                const prefix = isHindiReq ? 'hi' : 'en';
                 const matchedVoice = cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+
+                if (isHindiReq && !matchedVoice) {
+                    alert("इस डिवाइस/ब्राउज़र में हिंदी (hi-IN) TTS आवाज़ इंस्टॉल नहीं है, इसलिए हिंदी ऑडियो नहीं चल पा रहा है। कृपया फ़ोन/PC की Text-to-Speech सेटिंग में Hindi जोड़ें।");
+                    return;
+                }
+
+                const utter = new SpeechSynthesisUtterance(text);
                 if (matchedVoice) {
                     utter.voice = matchedVoice;
                     utter.lang = matchedVoice.lang;
                 } else {
                     utter.lang = lang;
-                    if (prefix === 'hi' && cachedVoices.length > 0) {
-                        utter.voice = cachedVoices[0];
-                    }
                 }
                 utter.rate = 0.92;
                 utter.pitch = 1.0;
