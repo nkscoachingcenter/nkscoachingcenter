@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NKS Coaching Center - The Fun They Had Vocabulary (50 MCQs)</title>
+    <title>NKS Coaching Center - Word Meaning Test & Revision (Words 81-160)</title>
     <style>
         :root {
             --primary: #1a237e;
@@ -61,7 +61,7 @@
         }
         .coaching-ticker-visual {
             width: 100%;
-            max-width: 280px;
+            max-width: 310px;
             overflow: hidden;
             white-space: nowrap;
             background: rgba(0, 0, 0, 0.35);
@@ -74,14 +74,14 @@
         .coaching-slide-track {
             display: inline-block;
             padding-left: 100%;
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             font-weight: 800;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.6px;
             text-transform: uppercase;
             color: #ffeb3b;
             text-shadow: 0 0 8px rgba(255, 235, 59, 0.45), 1px 2px 4px rgba(0,0,0,0.6);
             line-height: 1.25;
-            animation: slideTextLeft 9s linear infinite;
+            animation: slideTextLeft 10s linear infinite;
             will-change: transform;
         }
         @keyframes slideTextLeft {
@@ -106,7 +106,6 @@
             font-size: 1.1rem;
             font-weight: bold;
         }
-        /* Blinking Animation in last 10 seconds */
         .timer-danger {
             background: #b71c1c !important;
             border-color: #ffeb3b !important;
@@ -186,7 +185,7 @@
             color: var(--dark);
             padding: 20px 22px;
             border-radius: 16px;
-            max-width: 620px;
+            max-width: 640px;
             width: 100%;
             text-align: center;
             box-shadow: 0 10px 30px rgba(0,0,0,0.4);
@@ -197,10 +196,10 @@
             display: inline-block;
             background: #1a237e;
             color: #ffeb3b;
-            padding: 5px 16px;
+            padding: 6px 18px;
             border-radius: 20px;
             font-weight: 800;
-            font-size: 1.05rem;
+            font-size: 1.08rem;
             letter-spacing: 0.5px;
             margin-bottom: 8px;
         }
@@ -219,67 +218,67 @@
             font-size: 0.88rem;
             margin: 8px 0;
         }
-        /* Read Word List Button & Modal */
-        .btn-read-rules {
+        /* Revision Button & Full Revision Modal */
+        .btn-open-revision {
             width: 100%;
-            background: linear-gradient(135deg, #1565c0, #283593);
-            color: #ffeb3b;
-            border: 2px solid #90caf9;
-            padding: 10px 16px;
+            background: linear-gradient(135deg, #00695c, #00897b);
+            color: #ffffff;
+            border: 2px solid #a7ffeb;
+            padding: 11px 16px;
             border-radius: 12px;
-            font-size: 0.95rem;
+            font-size: 0.98rem;
             font-weight: 800;
             cursor: pointer;
             margin: 8px 0;
-            box-shadow: 0 3px 10px rgba(21, 101, 192, 0.28);
+            box-shadow: 0 3px 10px rgba(0, 105, 92, 0.3);
             transition: transform 0.15s, background 0.2s;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
         }
-        .btn-read-rules:hover {
+        .btn-open-revision:hover {
             transform: translateY(-1px);
-            background: linear-gradient(135deg, #0d47a1, #1a237e);
+            background: linear-gradient(135deg, #004d40, #00695c);
         }
-        #rules-modal {
+        #revision-modal {
             position: fixed;
             inset: 0;
-            background: rgba(10, 25, 65, 0.92);
-            z-index: 2500;
+            background: rgba(10, 25, 65, 0.94);
+            z-index: 2600;
             display: none;
             justify-content: center;
             align-items: center;
             padding: 12px;
             overflow-y: auto;
         }
-        .rules-modal-card {
+        .revision-modal-card {
             background: #ffffff;
             color: var(--dark);
-            max-width: 740px;
+            max-width: 780px;
             width: 100%;
-            max-height: 90vh;
+            max-height: 92vh;
             border-radius: 16px;
-            border-top: 6px solid #ff6f00;
+            border-top: 6px solid #00897b;
             box-shadow: 0 12px 35px rgba(0,0,0,0.45);
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
-        .rules-modal-header {
-            background: linear-gradient(135deg, #0d47a1, #1a237e);
+        .revision-modal-header {
+            background: linear-gradient(135deg, #004d40, #00695c);
             color: white;
-            padding: 14px 18px;
+            padding: 13px 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 10px;
         }
-        .rules-modal-header h3 {
-            font-size: 1.04rem;
+        .revision-modal-header h3 {
+            font-size: 1.02rem;
             color: #ffeb3b;
         }
-        .btn-close-rules {
+        .btn-close-rev {
             background: #c62828;
             color: white;
             border: none;
@@ -289,52 +288,141 @@
             font-size: 0.85rem;
             cursor: pointer;
         }
-        .rules-modal-body {
+        .revision-toolbar {
+            background: #e0f2f1;
+            padding: 10px 14px;
+            border-bottom: 1px solid #b2dfdb;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .rev-search-input {
+            flex: 1 1 200px;
+            padding: 7px 12px;
+            border-radius: 8px;
+            border: 1.5px solid #00796b;
+            font-size: 0.88rem;
+            font-weight: 600;
+            outline: none;
+        }
+        .rev-range-select {
+            padding: 7px 10px;
+            border-radius: 8px;
+            border: 1.5px solid #00796b;
+            font-size: 0.86rem;
+            font-weight: 700;
+            background: white;
+            color: #004d40;
+            cursor: pointer;
+        }
+        .rev-toggle-btn {
+            padding: 7px 11px;
+            border-radius: 8px;
+            border: 1.5px solid #00695c;
+            background: #ffffff;
+            color: #004d40;
+            font-weight: 800;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+        .rev-toggle-btn.active {
+            background: #00695c;
+            color: #ffffff;
+        }
+        .revision-modal-body {
             padding: 14px 16px;
             overflow-y: auto;
-            text-align: left;
-            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: #f5f9f8;
         }
-        .vocab-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 6px;
+        .rev-card {
+            background: #ffffff;
+            border: 1px solid #cfd8dc;
+            border-left: 5px solid #00695c;
+            border-radius: 10px;
+            padding: 10px 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
-        .vocab-table th {
+        .rev-word-info {
+            flex: 1 1 240px;
+        }
+        .rev-num {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #00695c;
+            margin-bottom: 2px;
+        }
+        .rev-english {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #1a237e;
+        }
+        .rev-pron {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #ef6c00;
+        }
+        .rev-hindi {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: #2e7d32;
+            margin-top: 2px;
+        }
+        .rev-hindi.hidden-meaning {
+            background: #eceff1;
+            color: #eceff1;
+            border-radius: 5px;
+            padding: 1px 8px;
+            user-select: none;
+            display: inline-block;
+        }
+        .rev-actions {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .btn-rev-speak {
             background: #e8eaf6;
             color: #1a237e;
-            padding: 8px 10px;
-            text-align: left;
-            font-size: 0.88rem;
-            border-bottom: 2px solid #9fa8da;
-        }
-        .vocab-table td {
-            padding: 7px 10px;
-            border-bottom: 1px solid #e0e0e0;
-            font-size: 0.9rem;
-        }
-        .vocab-table tr:nth-child(even) {
-            background: #f9faff;
-        }
-        .vocab-speak-btn {
-            background: #e3f2fd;
-            border: 1px solid #64b5f6;
-            color: #0d47a1;
-            border-radius: 14px;
-            padding: 3px 9px;
+            border: 1.5px solid #3949ab;
+            border-radius: 16px;
+            padding: 4px 10px;
             font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
         }
-        .vocab-speak-btn:hover {
+        .btn-rev-speak:hover {
             background: #1a237e;
             color: white;
         }
-        .rules-modal-footer {
-            padding: 12px 18px;
-            background: #f5f7fa;
-            border-top: 1px solid #e0e0e0;
-            text-align: center;
+        .btn-rev-peek {
+            background: #fff8e1;
+            color: #e65100;
+            border: 1.5px solid #ffb300;
+            border-radius: 16px;
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .revision-modal-footer {
+            padding: 11px 18px;
+            background: #eceff1;
+            border-top: 1px solid #cfd8dc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
         /* Custom Test Setup Box */
         .setup-box {
@@ -558,21 +646,15 @@
             margin-bottom: 18px;
         }
         .q-title {
-            font-size: 1.24rem;
-            font-weight: 800;
+            font-size: 1.16rem;
+            font-weight: 700;
             color: #111;
             line-height: 1.45;
         }
-        .q-pron-badge {
-            display: inline-block;
-            background: #fff8e1;
-            color: #e65100;
-            border: 1px solid #ffd54f;
-            padding: 2px 10px;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            margin-left: 6px;
+        .english-prompt-highlight {
+            color: #0d47a1;
+            font-weight: 800;
+            font-size: 1.25rem;
         }
         .btn-q-speak {
             background: #e8eaf6;
@@ -607,13 +689,14 @@
             border-radius: 10px;
             padding: 12px 14px;
             text-align: left;
-            font-size: 0.98rem;
+            font-size: 1.02rem;
             cursor: pointer;
             transition: background-color 0.2s, border-color 0.2s, color 0.2s;
             display: flex;
             align-items: center;
             gap: 10px;
-            font-weight: 600;
+            font-weight: 700;
+            letter-spacing: 0.2px;
         }
         .option-btn:hover:not(:disabled) {
             background: #e3f2fd;
@@ -743,14 +826,15 @@
         @media (max-width: 480px) {
             .sticky-header { padding: 6px 8px; gap: 5px; }
             .header-left { font-size: 0.7rem; padding: 4px 6px; }
-            .coaching-ticker-visual { max-width: 165px; padding: 2px 6px; }
-            .coaching-slide-track { font-size: 0.9rem; letter-spacing: 0.4px; }
+            .coaching-ticker-visual { max-width: 175px; padding: 2px 6px; }
+            .coaching-slide-track { font-size: 0.88rem; letter-spacing: 0.3px; }
             .sub-title { font-size: 0.66rem; }
             .timer-container { font-size: 0.9rem; padding: 3px 9px; }
             .babasaheb-frame { width: 42px; height: 42px; }
             .quote-ticker-visual { width: 70px; }
             .question-card { padding: 14px 12px; }
-            .q-title { font-size: 1.08rem; }
+            .q-title { font-size: 1.03rem; }
+            .english-prompt-highlight { font-size: 1.12rem; }
             .btn-q-speak { padding: 5px 9px; font-size: 0.78rem; }
             .nav-controls { gap: 6px; }
             .nav-btn { padding: 10px 6px; font-size: 0.78rem; gap: 3px; }
@@ -1025,29 +1109,28 @@
     </style>
 </head>
 <body>
-    <!-- Vocabulary List Modal -->
-    <div id="rules-modal">
-        <div class="rules-modal-card">
-            <div class="rules-modal-header">
-                <h3>📖 सभी 50 शब्दों के उच्चारण व हिंदी अर्थ (Word-Meaning List)</h3>
-                <button type="button" class="btn-close-rules" onclick="closeRulesModal()">✖ बंद करें</button>
+    <!-- Pre-Test Full Word Meaning Revision Modal (Words 81 to 160) -->
+    <div id="revision-modal">
+        <div class="revision-modal-card">
+            <div class="revision-modal-header">
+                <h3>📚 Word Meaning Revision (शब्द 81–160 — English ↔ हिंदी अर्थ)</h3>
+                <button type="button" class="btn-close-rev" onclick="closeRevisionModal()">✖ बंद करें</button>
             </div>
-            <div class="rules-modal-body">
-                <table class="vocab-table">
-                    <thead>
-                        <tr>
-                            <th>क्र.</th>
-                            <th>English Word</th>
-                            <th>उच्चारण</th>
-                            <th>हिंदी अर्थ</th>
-                            <th>सुनें</th>
-                        </tr>
-                    </thead>
-                    <tbody id="vocab-table-body"></tbody>
-                </table>
+            <div class="revision-toolbar">
+                <input type="text" id="rev-search" class="rev-search-input" placeholder="🔍 English या हिंदी शब्द खोजें..." oninput="renderRevisionList()">
+                <select id="rev-range" class="rev-range-select" onchange="renderRevisionList()">
+                    <option value="all" selected>सभी 80 शब्द (81–160)</option>
+                    <option value="81-100">शब्द 81 से 100</option>
+                    <option value="101-120">शब्द 101 से 120</option>
+                    <option value="121-140">शब्द 121 से 140</option>
+                    <option value="141-160">शब्द 141 से 160</option>
+                </select>
+                <button type="button" id="rev-hide-btn" class="rev-toggle-btn" onclick="toggleHideHindi()">🙈 हिंदी अर्थ छुपाएँ / दिखाएँ</button>
             </div>
-            <div class="rules-modal-footer">
-                <button type="button" class="btn-start" onclick="closeRulesModal()">✅ शब्द पढ़ लिए, अब टेस्ट शुरू करें</button>
+            <div class="revision-modal-body" id="revision-list-container"></div>
+            <div class="revision-modal-footer">
+                <span id="rev-count-label" style="font-size: 0.85rem; font-weight: 700; color: #004d40;">दिखाए गए शब्द: 80 / 80</span>
+                <button type="button" class="btn-start" style="padding: 9px 18px; font-size: 0.92rem;" onclick="closeRevisionModal(); startCustomTest();">✅ Revision पूरा, टेस्ट शुरू करें</button>
             </div>
         </div>
     </div>
@@ -1056,53 +1139,62 @@
     <div id="start-screen">
         <div class="start-card">
             <div class="start-coaching-badge">🏫 NKS Coaching Center</div>
-            <h2>📘 English–Hindi Word Meaning Practice (50 MCQs)</h2>
-            <p style="font-size: 0.9rem; color: #333;"><strong>Paragraph 1 & 2</strong> के सभी <strong>50 शब्दों</strong> के उच्चारण और अर्थ याद करने का अभ्यास सेट</p>
+            <h2>📘 English to Hindi Word Meaning Test (Words 81–160)</h2>
+            <p style="font-size: 0.9rem; color: #333;"><strong>English Word</strong> देखकर सही <strong>हिंदी अर्थ (Hindi Meaning)</strong> चुनें</p>
 
-            <!-- Button to read all words before test -->
-            <button type="button" class="btn-read-rules" onclick="openRulesModal()">
-                📖 टेस्ट शुरू करने से पहले सभी 50 शब्दों के अर्थ पढ़ें (Word-Meaning List)
+            <!-- Revision Option Before Starting Test -->
+            <button type="button" class="btn-open-revision" onclick="openRevisionModal()">
+                📚 टेस्ट शुरू करने से पहले सभी 80 Word Meaning (81–160) का Revision करें
             </button>
 
             <div id="start-best-record" class="best-record-banner" style="display: none;"></div>
 
-            <!-- Custom Question & Time Selector -->
+            <!-- Custom Question & Timer Selector -->
             <div class="setup-box">
-                <div class="setup-title">⚙️ प्रश्न संख्या और समय चुनें (यदि न चुनें तो 10 प्रश्न / 4 मिनट शुरू होगा)</div>
+                <div class="setup-title">⚙️ प्रश्न संख्या और Timer चुनें</div>
                 <div class="setup-grid">
                     <div class="setup-field">
-                        <label for="q-count-select">📝 प्रश्नों की संख्या (10 से 50):</label>
+                        <label for="q-count-select">📝 प्रश्नों की संख्या (10 से 80):</label>
                         <select id="q-count-select" class="setup-select" onchange="syncRecommendedTime()">
-                            <option value="10" selected>10 प्रश्न (Default)</option>
+                            <option value="10" selected>10 प्रश्न</option>
                             <option value="20">20 प्रश्न</option>
                             <option value="30">30 प्रश्न</option>
                             <option value="40">40 प्रश्न</option>
-                            <option value="50">50 प्रश्न (सभी 50 शब्द)</option>
+                            <option value="50">50 प्रश्न</option>
+                            <option value="60">60 प्रश्न</option>
+                            <option value="70">70 प्रश्न</option>
+                            <option value="80">80 प्रश्न (सभी शब्द)</option>
                         </select>
                     </div>
                     <div class="setup-field">
-                        <label for="time-select">⏱️ समय चुनें (4 से 20 मिनट):</label>
+                        <label for="time-select">⏱️ Timer चुनें (1 से 10 मिनट):</label>
                         <select id="time-select" class="setup-select">
-                            <option value="4" selected>4 मिनट (04:00 - Default)</option>
+                            <option value="1">1 मिनट (01:00)</option>
+                            <option value="2" selected>2 मिनट (02:00)</option>
+                            <option value="3">3 मिनट (03:00)</option>
+                            <option value="4">4 मिनट (04:00)</option>
+                            <option value="5">5 मिनट (05:00)</option>
+                            <option value="6">6 मिनट (06:00)</option>
+                            <option value="7">7 मिनट (07:00)</option>
                             <option value="8">8 मिनट (08:00)</option>
-                            <option value="12">12 मिनट (12:00)</option>
-                            <option value="16">16 मिनट (16:00)</option>
-                            <option value="20">20 मिनट (20:00)</option>
+                            <option value="9">9 मिनट (09:00)</option>
+                            <option value="10">10 मिनट (10:00)</option>
                         </select>
                     </div>
                 </div>
                 <div class="start-actions">
                     <button class="btn-start" onclick="startCustomTest()">🚀 टेस्ट शुरू करें (Start Test)</button>
-                    <button class="btn-quick-10" onclick="startDefault10Test()">⚡ Direct Default Test: 10 Random प्रश्न (4 मिनट)</button>
+                    <button class="btn-quick-10" onclick="startDefault10Test()">⚡ Quick Start: 10 Random प्रश्न (2 मिनट)</button>
                 </div>
             </div>
 
             <ul class="info-list">
-                <li>चुने गए प्रश्न सभी <strong>50 शब्दों</strong> में से <strong>Random</strong> आएंगे और नंबरिंग हमेशा <strong>1 से शुरू</strong> होगी।</li>
-                <li>हर प्रश्न में <strong>🔊 शब्द सुनें</strong> बटन से सही उच्चारण सुन सकते हैं तथा उत्तर चुनने पर तुरंत <strong>उच्चारण व अर्थ</strong> दिखेगा।</li>
+                <li>प्रश्न में <strong>English शब्द</strong> पूछा जाएगा और नीचे दिए गए 4 विकल्पों में से सही <strong>हिंदी अर्थ</strong> चुनना होगा।</li>
+                <li>टेस्ट शुरू करने से पहले ऊपर दिए गए <strong>Revision</strong> बटन से सभी 80 शब्दों (उच्चारण व अर्थ सहित) का अभ्यास किया जा सकता है।</li>
             </ul>
         </div>
     </div>
+
     <!-- Sticky Header -->
     <header class="sticky-header">
         <div class="header-left" id="real-time-clock">
@@ -1112,9 +1204,9 @@
             <div class="coaching-ticker-visual" title="NKS Coaching Center">
                 <div class="coaching-slide-track">NKS Coaching Center</div>
             </div>
-            <div class="sub-title" id="header-sub-title">Vocabulary Practice (10 MCQs)</div>
+            <div class="sub-title" id="header-sub-title">Word Meaning Test 81-160 (10 MCQs)</div>
             <div class="timer-container" id="main-timer-box">
-                ⏱️ <span id="main-timer">04:00</span>
+                ⏱️ <span id="main-timer">02:00</span>
             </div>
         </div>
         <div class="header-right">
@@ -1128,10 +1220,12 @@
             </div>
         </div>
     </header>
+
     <!-- Progress Bar -->
     <div class="progress-wrapper">
         <div class="progress-bar" id="progress-bar"></div>
     </div>
+
     <!-- Main Container -->
     <div class="container">
         <div class="stats-bar">
@@ -1142,16 +1236,17 @@
         <div class="question-palette" id="question-palette"></div>
         <div class="question-card" id="single-question-box"></div>
     </div>
+
     <!-- Full-Screen Result & Answer Key Modal -->
     <div id="result-modal">
         <div class="result-top-bar">
             <div class="result-top-inner">
                 <div class="main-view-tabs">
                     <button id="tab-btn-score" class="main-tab-btn active" onclick="switchResultView('score')">📊 Score & %</button>
-                    <button id="tab-btn-key" class="main-tab-btn" onclick="switchResultView('key')">📑 Answer Key & अर्थ</button>
+                    <button id="tab-btn-key" class="main-tab-btn" onclick="switchResultView('key')">📑 Answer Key & व्याख्या</button>
                 </div>
                 <button class="btn-retry-small" onclick="restartSameSettings()">🔄 फिर से दें</button>
-                <button class="btn-home-small" onclick="openSetupScreen()">⚙️ सेटिंग / शब्द सूची</button>
+                <button class="btn-home-small" onclick="openSetupScreen()">⚙️ सेटिंग / Revision</button>
             </div>
         </div>
         <div class="result-page-body">
@@ -1182,163 +1277,211 @@
                 <p id="result-remark" style="margin-bottom: 18px; font-weight: 700; color: #1a237e;"></p>
                 <div class="result-btn-row">
                     <button class="btn-start" onclick="restartSameSettings()">🔄 इसी सेटिंग से फिर टेस्ट दें</button>
-                    <button class="btn-quick-10" onclick="openSetupScreen()">⚙️ प्रश्न व समय बदलें / शब्द पढ़ें</button>
+                    <button class="btn-quick-10" onclick="openSetupScreen()">⚙️ प्रश्न व Timer बदलें / Revision</button>
                 </div>
             </div>
             <div id="answer-key-panel" class="answer-key-panel">
-                <div class="ak-header-title">📑 संपूर्ण उत्तर कुंजी व शब्दार्थ (Complete Answer Key & Word Meanings)</div>
+                <div class="ak-header-title">📑 संपूर्ण उत्तर कुंजी व व्याख्या (Complete Answer Key & Explanation)</div>
                 <div class="filter-tabs" id="ak-filter-tabs">
                     <button class="filter-btn active-all" onclick="filterAnswerKey('all', this)">सभी (<span id="tab-all-count">10</span>)</button>
                     <button class="filter-btn" onclick="filterAnswerKey('correct', this)">✅ सही (<span id="tab-correct-count">0</span>)</button>
                     <button class="filter-btn" onclick="filterAnswerKey('wrong', this)">❌ गलत (<span id="tab-wrong-count">0</span>)</button>
                     <button class="filter-btn" onclick="filterAnswerKey('skipped', this)">⏭️ छोड़े (<span id="tab-skipped-count">0</span>)</button>
-                    <button class="filter-btn" onclick="filterAnswerKey('weak', this)">⚠️ Weak Words (<span id="tab-weak-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('weak', this)">⚠️ Weak Questions (<span id="tab-weak-count">0</span>)</button>
                 </div>
                 <div class="ak-list" id="answer-key-list"></div>
             </div>
         </div>
     </div>
+
     <script>
-        const vocabItems = [
-            // Paragraph 1 (1 to 40)
-            { para: "Paragraph 1", word: "Margie", pron: "मार्जी", meaning: "एक लड़की का नाम" },
-            { para: "Paragraph 1", word: "Even", pron: "ईवन", meaning: "यहाँ तक कि" },
-            { para: "Paragraph 1", word: "Write", pron: "राइट", meaning: "लिखना" },
-            { para: "Paragraph 1", word: "About", pron: "अबाउट", meaning: "के बारे में" },
-            { para: "Paragraph 1", word: "That", pron: "दैट", meaning: "वह / उस बात को" },
-            { para: "Paragraph 1", word: "Night", pron: "नाइट", meaning: "रात" },
-            { para: "Paragraph 1", word: "Diary", pron: "डायरी", meaning: "निजी डायरी" },
-            { para: "Paragraph 1", word: "Page", pron: "पेज", meaning: "पृष्ठ" },
-            { para: "Paragraph 1", word: "Headed", pron: "हेडिड", meaning: "शीर्षक वाला" },
-            { para: "Paragraph 1", word: "Today", pron: "टुडे", meaning: "आज" },
-            { para: "Paragraph 1", word: "Found", pron: "फाउंड", meaning: "पाया / मिला" },
-            { para: "Paragraph 1", word: "Real", pron: "रियल", meaning: "असली" },
-            { para: "Paragraph 1", word: "Book", pron: "बुक", meaning: "किताब" },
-            { para: "Paragraph 1", word: "Very", pron: "वेरी", meaning: "बहुत" },
-            { para: "Paragraph 1", word: "Old", pron: "ओल्ड", meaning: "पुरानी" },
-            { para: "Paragraph 1", word: "Grandfather", pron: "ग्रैंडफादर", meaning: "दादा / नाना" },
-            { para: "Paragraph 1", word: "Once", pron: "वन्स", meaning: "एक बार" },
-            { para: "Paragraph 1", word: "Said", pron: "सेड", meaning: "कहा" },
-            { para: "Paragraph 1", word: "Little", pron: "लिटल", meaning: "छोटा" },
-            { para: "Paragraph 1", word: "Boy", pron: "बॉय", meaning: "लड़का" },
-            { para: "Paragraph 1", word: "Stories", pron: "स्टोरीज़", meaning: "कहानियाँ" },
-            { para: "Paragraph 1", word: "Printed", pron: "प्रिंटिड", meaning: "छपी हुई" },
-            { para: "Paragraph 1", word: "Paper", pron: "पेपर", meaning: "कागज" },
-            { para: "Paragraph 1", word: "Turned", pron: "टर्न्ड", meaning: "पलटा" },
-            { para: "Paragraph 1", word: "Pages", pron: "पेजिज़", meaning: "पन्ने" },
-            { para: "Paragraph 1", word: "Yellow", pron: "येलो", meaning: "पीले" },
-            { para: "Paragraph 1", word: "Crinkly", pron: "क्रिंकली", meaning: "सिलवटों वाला" },
-            { para: "Paragraph 1", word: "Awfully", pron: "ऑफुली", meaning: "बहुत अधिक" },
-            { para: "Paragraph 1", word: "Funny", pron: "फनी", meaning: "मजेदार / अजीब" },
-            { para: "Paragraph 1", word: "Read", pron: "रेड", meaning: "पढ़ा" },
-            { para: "Paragraph 1", word: "Words", pron: "वर्ड्ज़", meaning: "शब्द" },
-            { para: "Paragraph 1", word: "Stood", pron: "स्टुड", meaning: "खड़े रहे / स्थिर रहे" },
-            { para: "Paragraph 1", word: "Still", pron: "स्टिल", meaning: "स्थिर" },
-            { para: "Paragraph 1", word: "Instead of", pron: "इन्स्टेड ऑफ", meaning: "के बजाय" },
-            { para: "Paragraph 1", word: "Moving", pron: "मूविंग", meaning: "हिलना / चलना" },
-            { para: "Paragraph 1", word: "Supposed to", pron: "सपोज्ड टू", meaning: "ऐसा होना चाहिए था" },
-            { para: "Paragraph 1", word: "Screen", pron: "स्क्रीन", meaning: "पर्दा / स्क्रीन" },
-            { para: "Paragraph 1", word: "Before", pron: "बिफोर", meaning: "पहले" },
-            { para: "Paragraph 1", word: "Same", pron: "सेम", meaning: "वही / समान" },
-            { para: "Paragraph 1", word: "First time", pron: "फर्स्ट टाइम", meaning: "पहली बार" },
-            // Paragraph 2 (41 to 50)
-            { para: "Paragraph 2", word: "Gee", pron: "जी", meaning: "अरे / वाह" },
-            { para: "Paragraph 2", word: "Waste", pron: "वेस्ट", meaning: "बर्बादी" },
-            { para: "Paragraph 2", word: "When", pron: "वेन", meaning: "जब" },
-            { para: "Paragraph 2", word: "Through", pron: "थ्रू", meaning: "समाप्त / पूरा" },
-            { para: "Paragraph 2", word: "Throw", pron: "थ्रो", meaning: "फेंकना" },
-            { para: "Paragraph 2", word: "Away", pron: "अवे", meaning: "दूर" },
-            { para: "Paragraph 2", word: "Guess", pron: "गेस", meaning: "अनुमान लगाना" },
-            { para: "Paragraph 2", word: "Our", pron: "आवर", meaning: "हमारा" },
-            { para: "Paragraph 2", word: "Television", pron: "टेलिविजन", meaning: "दूरदर्शन / टीवी" },
-            { para: "Paragraph 2", word: "Must", pron: "मस्ट", meaning: "अवश्य / जरूर" }
+        // नए 80 Word Meanings (Words 81 to 160)
+        const vocab81to160List = [
+            { num: 81, en: "But", pron: "बट", hi: "लेकिन" },
+            { num: 82, en: "Now", pron: "नाउ", hi: "अब" },
+            { num: 83, en: "More than ever", pron: "मोर दैन एवर", hi: "पहले से भी अधिक" },
+            { num: 84, en: "Mechanical", pron: "मेकैनिकल", hi: "यांत्रिक" },
+            { num: 85, en: "Teacher", pron: "टीचर", hi: "शिक्षक / अध्यापक" },
+            { num: 86, en: "Had been giving", pron: "हैड बीन गिविंग", hi: "दे रहा था" },
+            { num: 87, en: "Test", pron: "टेस्ट", hi: "परीक्षा" },
+            { num: 88, en: "After", pron: "आफ्टर", hi: "के बाद" },
+            { num: 89, en: "Geography", pron: "जियोग्राफी", hi: "भूगोल" },
+            { num: 90, en: "Doing", pron: "डूइंग", hi: "करना" },
+            { num: 91, en: "Worse", pron: "वर्स", hi: "और खराब" },
+            { num: 92, en: "Worse and worse", pron: "वर्स एंड वर्स", hi: "लगातार खराब" },
+            { num: 93, en: "Until", pron: "अन्टिल", hi: "जब तक" },
+            { num: 94, en: "Mother", pron: "मदर", hi: "माँ" },
+            { num: 95, en: "Shaken", pron: "शेकन", hi: "हिलाया" },
+            { num: 96, en: "Head", pron: "हेड", hi: "सिर" },
+            { num: 97, en: "Sorrowfully", pron: "सॉरोफुली", hi: "दुखी होकर" },
+            { num: 98, en: "Sent for", pron: "सेन्ट फॉर", hi: "बुलवाया" },
+            { num: 99, en: "County", pron: "काउंटी", hi: "प्रशासनिक क्षेत्र" },
+            { num: 100, en: "Inspector", pron: "इन्स्पेक्टर", hi: "निरीक्षक" },
+            { num: 101, en: "Most", pron: "मोस्ट", hi: "सबसे अधिक" },
+            { num: 102, en: "Slot", pron: "स्लॉट", hi: "निर्धारित जगह / खाँचा" },
+            { num: 103, en: "Had to", pron: "हैड टू", hi: "करना पड़ता था" },
+            { num: 104, en: "Put", pron: "पुट", hi: "रखना" },
+            { num: 105, en: "Homework", pron: "होमवर्क", hi: "गृहकार्य" },
+            { num: 106, en: "Test papers", pron: "टेस्ट पेपर्स", hi: "परीक्षा की उत्तर-पुस्तिकाएँ" },
+            { num: 107, en: "Them", pron: "देम", hi: "उन्हें" },
+            { num: 108, en: "Out", pron: "आउट", hi: "पूरा / बाहर" },
+            { num: 109, en: "Punch code", pron: "पंच कोड", hi: "छेदों के संकेतों वाली विशेष कूट भाषा" },
+            { num: 110, en: "Made", pron: "मेड", hi: "करवाया / बनाया" },
+            { num: 111, en: "Learn", pron: "लर्न", hi: "सीखना" },
+            { num: 112, en: "Six", pron: "सिक्स", hi: "छह" },
+            { num: 113, en: "Years old", pron: "यियर्स ओल्ड", hi: "वर्ष की उम्र" },
+            { num: 114, en: "Calculated", pron: "कैलकुलेटिड", hi: "गणना की" },
+            { num: 115, en: "Marks", pron: "मार्क्स", hi: "अंक" },
+            { num: 116, en: "In no time", pron: "इन नो टाइम", hi: "बहुत कम समय में" },
+            { num: 117, en: "Smiled", pron: "स्माइल्ड", hi: "मुस्कुराया" },
+            { num: 118, en: "Finished", pron: "फिनिश्ड", hi: "समाप्त किया" },
+            { num: 119, en: "Patted", pron: "पैटिड", hi: "प्यार से थपथपाया" },
+            { num: 120, en: "Fault", pron: "फॉल्ट", hi: "गलती / दोष" },
+            { num: 121, en: "Mrs", pron: "मिसिज़", hi: "श्रीमती" },
+            { num: 122, en: "Sector", pron: "सेक्टर", hi: "विभाग / भाग" },
+            { num: 123, en: "Geared", pron: "गियर्ड", hi: "समायोजित किया गया" },
+            { num: 124, en: "Too quick", pron: "टू क्विक", hi: "बहुत तेज" },
+            { num: 125, en: "Things", pron: "थिंग्स", hi: "बातें / चीजें" },
+            { num: 126, en: "Happen", pron: "हैपन", hi: "होना" },
+            { num: 127, en: "Slowed down", pron: "स्लोड डाउन", hi: "धीमा कर दिया" },
+            { num: 128, en: "Average", pron: "ऐवरेज", hi: "औसत" },
+            { num: 129, en: "Ten-year level", pron: "टेन-यियर लेवल", hi: "दस वर्ष के बच्चे के स्तर पर" },
+            { num: 130, en: "Actually", pron: "ऐक्चुअली", hi: "वास्तव में" },
+            { num: 131, en: "Overall", pron: "ओवरऑल", hi: "कुल मिलाकर" },
+            { num: 132, en: "Pattern", pron: "पैटर्न", hi: "ढंग / स्वरूप" },
+            { num: 133, en: "Progress", pron: "प्रोग्रेस", hi: "प्रगति" },
+            { num: 134, en: "Quite", pron: "क्वाइट", hi: "काफी" },
+            { num: 135, en: "Satisfactory", pron: "सैटिस्फैक्टरी", hi: "संतोषजनक" },
+            { num: 136, en: "Disappointed", pron: "डिसअपॉइंटिड", hi: "निराश" },
+            { num: 137, en: "Hoping", pron: "होपिंग", hi: "आशा कर रही थी" },
+            { num: 138, en: "Take away", pron: "टेक अवे", hi: "हटा देना" },
+            { num: 139, en: "Altogether", pron: "ऑलटुगेदर", hi: "पूरी तरह से" },
+            { num: 140, en: "Nearly", pron: "नियरली", hi: "लगभग" },
+            { num: 141, en: "Month", pron: "मन्थ", hi: "महीना" },
+            { num: 142, en: "History", pron: "हिस्ट्री", hi: "इतिहास" },
+            { num: 143, en: "Blanked out", pron: "ब्लैन्क्ड आउट", hi: "पूरी तरह बंद / खराब हो जाना" },
+            { num: 144, en: "Completely", pron: "कम्प्लीटली", hi: "पूरी तरह से" },
+            { num: 145, en: "Anyone", pron: "एनीवन", hi: "कोई भी व्यक्ति" },
+            { num: 146, en: "Looked", pron: "लुक्ड", hi: "देखा" },
+            { num: 147, en: "Superior", pron: "सुपीरियर", hi: "श्रेष्ठ / अपने आपको बड़ा समझने वाला" },
+            { num: 148, en: "Eyes", pron: "आइज़", hi: "आँखें" },
+            { num: 149, en: "Kind", pron: "काइंड", hi: "प्रकार" },
+            { num: 150, en: "Stupid", pron: "स्टूपिड", hi: "मूर्ख" },
+            { num: 151, en: "Hundreds", pron: "हन्ड्रेड्ज़", hi: "सैकड़ों" },
+            { num: 152, en: "Years ago", pron: "यियर्स अगो", hi: "वर्ष पहले" },
+            { num: 153, en: "Added", pron: "ऐडिड", hi: "जोड़ा / कहा" },
+            { num: 154, en: "Loftily", pron: "लॉफ्टिली", hi: "घमंड से / श्रेष्ठता दिखाते हुए" },
+            { num: 155, en: "Pronouncing", pron: "प्रनाउन्सिंग", hi: "उच्चारण करते हुए" },
+            { num: 156, en: "Word", pron: "वर्ड", hi: "शब्द" },
+            { num: 157, en: "Carefully", pron: "केयरफुली", hi: "सावधानीपूर्वक" },
+            { num: 158, en: "Centuries", pron: "सेन्चुरीज़", hi: "सदियाँ" },
+            { num: 159, en: "Hurt", pron: "हर्ट", hi: "दुखी" },
+            { num: 160, en: "Know", pron: "नो", hi: "जानना" }
         ];
 
-        // Generate 50 MCQs automatically with 3 distinct distractors per word
-        const baseQuizData = vocabItems.map((item, idx) => {
-            const otherMeanings = vocabItems
-                .filter((_, i) => i !== idx)
-                .map(v => v.meaning);
-
-            // Shuffle distractors and pick 3 unique ones
-            for (let i = otherMeanings.length - 1; i > 0; i--) {
+        function getRandomHindiDistractors(correctHi) {
+            const uniqueOthers = [...new Set(vocab81to160List.map(w => w.hi).filter(h => h !== correctHi))];
+            for (let i = uniqueOthers.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
-                [otherMeanings[i], otherMeanings[j]] = [otherMeanings[j], otherMeanings[i]];
+                [uniqueOthers[i], uniqueOthers[j]] = [uniqueOthers[j], uniqueOthers[i]];
             }
-            const distractors = otherMeanings.slice(0, 3);
-            const options = [item.meaning, ...distractors];
-
-            return {
-                type: item.para,
-                word: item.word,
-                pron: item.pron,
-                speakWord: item.word,
-                speakMeaning: item.meaning,
-                q: `"${item.word}" (${item.pron}) का सही हिंदी अर्थ क्या है?`,
-                options: options,
-                ans: 0,
-                note: `${item.word} (${item.pron}) = ${item.meaning} [${item.para}]`
-            };
-        });
+            return uniqueOthers.slice(0, 3);
+        }
 
         const labels = ["A", "B", "C", "D"];
-        const BEST_SCORE_KEY = "nks_margie_vocab_50_best_v1";
-
+        const BEST_SCORE_KEY = "nks_coaching_center_word_meaning_81_160_best_v1";
         let selectedQuestionLimit = 10;
-        let selectedTimeMinutes = 4;
+        let selectedTimeMinutes = 2;
         let quizData = [];
         let userStates = [];
         let currentIndex = 0;
-        let totalTime = 4 * 60;
+        let totalTime = 2 * 60;
         let mainTimerInterval;
         let activeSubTimers = [];
         let isTestFinished = false;
+        let hideAllHindiInRevision = false;
+        const revealedSingleRevision = new Set();
 
-        function populateVocabTable() {
-            const tbody = document.getElementById('vocab-table-body');
-            if (!tbody || tbody.children.length > 0) return;
-            vocabItems.forEach((item, idx) => {
-                const safeWord = item.word.replace(/'/g, "\\'");
-                tbody.innerHTML += `
-                    <tr>
-                        <td><strong>${idx + 1}</strong></td>
-                        <td><strong>${item.word}</strong> <span style="font-size:0.74rem; color:#5c6bc0;">(${item.para})</span></td>
-                        <td style="color:#e65100; font-weight:600;">${item.pron}</td>
-                        <td style="color:#1b5e20; font-weight:700;">${item.meaning}</td>
-                        <td><button type="button" class="vocab-speak-btn" onclick="speakText('${safeWord}', 'en-US', event)">🔊</button></td>
-                    </tr>
-                `;
+        /* Revision Modal Logic */
+        function openRevisionModal() {
+            renderRevisionList();
+            document.getElementById('revision-modal').style.display = 'flex';
+        }
+        function closeRevisionModal() {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('revision-modal').style.display = 'none';
+        }
+        function toggleHideHindi() {
+            hideAllHindiInRevision = !hideAllHindiInRevision;
+            revealedSingleRevision.clear();
+            const btn = document.getElementById('rev-hide-btn');
+            btn.classList.toggle('active', hideAllHindiInRevision);
+            renderRevisionList();
+        }
+        function peekSingleRevision(num) {
+            if (revealedSingleRevision.has(num)) revealedSingleRevision.delete(num);
+            else revealedSingleRevision.add(num);
+            renderRevisionList();
+        }
+        function renderRevisionList() {
+            const container = document.getElementById('revision-list-container');
+            const query = (document.getElementById('rev-search').value || '').trim().toLowerCase();
+            const rangeVal = document.getElementById('rev-range').value;
+            let minNum = 81, maxNum = 160;
+            if (rangeVal !== 'all') {
+                const parts = rangeVal.split('-').map(Number);
+                minNum = parts[0];
+                maxNum = parts[1];
+            }
+            const filtered = vocab81to160List.filter(w => {
+                if (w.num < minNum || w.num > maxNum) return false;
+                if (!query) return true;
+                return w.en.toLowerCase().includes(query) ||
+                       w.pron.toLowerCase().includes(query) ||
+                       w.hi.toLowerCase().includes(query) ||
+                       String(w.num) === query;
             });
-        }
-
-        function openRulesModal() {
-            populateVocabTable();
-            document.getElementById('rules-modal').style.display = 'flex';
-        }
-
-        function closeRulesModal() {
-            document.getElementById('rules-modal').style.display = 'none';
+            document.getElementById('rev-count-label').textContent = `दिखाए गए शब्द: ${filtered.length} / ${vocab81to160List.length}`;
+            if (filtered.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding:24px; color:#555; font-weight:700;">कोई शब्द नहीं मिला।</div>`;
+                return;
+            }
+            container.innerHTML = filtered.map(w => {
+                const isHidden = hideAllHindiInRevision && !revealedSingleRevision.has(w.num);
+                const safeEn = w.en.replace(/'/g, "\\'");
+                const safeHi = w.hi.replace(/'/g, "\\'");
+                return `
+                    <div class="rev-card">
+                        <div class="rev-word-info">
+                            <div class="rev-num">शब्द #${w.num}</div>
+                            <div class="rev-english">${w.en} <span class="rev-pron">(${w.pron})</span></div>
+                            <div class="rev-hindi ${isHidden ? 'hidden-meaning' : ''}">${w.hi}</div>
+                        </div>
+                        <div class="rev-actions">
+                            ${hideAllHindiInRevision ? `<button type="button" class="btn-rev-peek" onclick="peekSingleRevision(${w.num})">${revealedSingleRevision.has(w.num) ? '🙈 छुपाएँ' : '👁️ देखें'}</button>` : ''}
+                            <button type="button" class="btn-rev-speak" onclick="speakText('${safeEn}', 'en-US', event)">🔊 English</button>
+                            <button type="button" class="btn-rev-speak" onclick="speakText('${safeHi}', 'hi-IN', event)">🔊 हिंदी</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function syncRecommendedTime() {
             const qCount = parseInt(document.getElementById('q-count-select').value, 10);
             const timeEl = document.getElementById('time-select');
-            const mapTime = {
-                10: "4",
-                20: "8",
-                30: "12",
-                40: "16",
-                50: "20"
-            };
-            if (mapTime[qCount]) {
-                timeEl.value = mapTime[qCount];
-            }
+            if (qCount <= 10) timeEl.value = "2";
+            else if (qCount <= 20) timeEl.value = "3";
+            else if (qCount <= 30) timeEl.value = "4";
+            else if (qCount <= 40) timeEl.value = "5";
+            else if (qCount <= 50) timeEl.value = "7";
+            else if (qCount <= 60) timeEl.value = "8";
+            else if (qCount <= 70) timeEl.value = "9";
+            else timeEl.value = "10";
         }
 
         function speakText(text, lang = 'en-US', event) {
-            if (event) {
-                event.stopPropagation();
-            }
+            if (event) event.stopPropagation();
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
                 const utter = new SpeechSynthesisUtterance(text);
@@ -1374,44 +1517,38 @@
                 startBanner.style.display = 'block';
             }
             if (resBanner) {
-                resBanner.textContent = isNewRecord
-                    ? `🎉 नया रिकॉर्ड! ${text}`
-                    : text;
+                resBanner.textContent = isNewRecord ? `🎉 नया रिकॉर्ड! ${text}` : text;
             }
         }
 
         function prepareRandomizedQuiz(limitCount) {
-            const cloned = baseQuizData.map(item => {
-                const correctText = item.options[item.ans];
-                const shuffledOpts = [...item.options];
-                for (let i = shuffledOpts.length - 1; i > 0; i--) {
+            const cloned = vocab81to160List.map(item => {
+                const distractors = getRandomHindiDistractors(item.hi);
+                const opts = [item.hi, ...distractors];
+                for (let i = opts.length - 1; i > 0; i--) {
                     const j = Math.floor(Math.random() * (i + 1));
-                    [shuffledOpts[i], shuffledOpts[j]] = [shuffledOpts[j], shuffledOpts[i]];
+                    [opts[i], opts[j]] = [opts[j], opts[i]];
                 }
                 return {
-                    type: item.type,
-                    word: item.word,
-                    pron: item.pron,
-                    speakWord: item.speakWord,
-                    speakMeaning: item.speakMeaning,
-                    q: item.q,
-                    options: shuffledOpts,
-                    ans: shuffledOpts.indexOf(correctText),
-                    note: item.note || ""
+                    type: `Word #${item.num} • English → Hindi`,
+                    speakWord: item.en,
+                    speakHindi: item.hi,
+                    rawQ: `English शब्द "${item.en}" का सही हिंदी अर्थ (Hindi Meaning) चुनें:`,
+                    options: opts,
+                    ans: opts.indexOf(item.hi),
+                    note: `"${item.en}" (${item.pron}) का सही हिंदी अर्थ "${item.hi}" है।`
                 };
             });
 
-            // सभी 50 शब्दों को Random Shuffle करना
             for (let i = cloned.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
                 [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
             }
 
-            // चुनी गई संख्या (10, 20, 30, 40 या 50) तक slice करना और नंबरिंग 1 से limitCount तक रखना
-            const sliced = cloned.slice(0, limitCount);
+            const sliced = cloned.slice(0, Math.min(limitCount, cloned.length));
             quizData = sliced.map((item, idx) => ({
                 ...item,
-                q: `${idx + 1}. "${item.word}" <span class="q-pron-badge">(${item.pron})</span> का सही हिंदी अर्थ क्या है?`
+                q: `${idx + 1}. ${item.rawQ}`
             }));
 
             userStates = quizData.map(() => ({
@@ -1422,7 +1559,7 @@
             }));
         }
 
-        // Web Audio API Sound Effects
+        /* Web Audio API Sound Effects */
         let audioCtx;
         function initAudio() {
             if (!audioCtx) {
@@ -1446,9 +1583,7 @@
             osc.start(startTime);
             osc.stop(startTime + duration);
         }
-        function playLastTenSecBeep() {
-            playBeep(980, 0.22, 'square', 0.28, 0);
-        }
+        function playLastTenSecBeep() { playBeep(980, 0.22, 'square', 0.28, 0); }
         function playSuspenseTick() { playBeep(600, 0.06, 'sine', 0.12); }
         function playCorrectSound() {
             playBeep(523.25, 0.15, 'triangle', 0.25, 0);
@@ -1508,7 +1643,6 @@
             let statusText = "अनसुलझा (Pending)";
             let statusStyle = "background:#e8eaf6; color:#1a237e;";
             let borderTopColor = "#1a237e";
-
             if (state.status === 'pending') {
                 statusText = "जाँच हो रही है...";
                 statusStyle = "background:#fff3e0; color:#e65100;";
@@ -1525,7 +1659,6 @@
                 }
             }
             box.style.borderTopColor = borderTopColor;
-
             let optionsHTML = '';
             const isLocked = (state.status !== 'unanswered' || isTestFinished);
             item.options.forEach((optText, oIdx) => {
@@ -1546,9 +1679,8 @@
 
             let suspenseContentHTML = '<div class="suspense-placeholder"></div>';
             const explanationHTML = item.note
-                ? `<div class="explanation-highlight">💡 <strong>शब्दार्थ व उच्चारण:</strong> ${item.note}</div>`
+                ? `<div class="explanation-highlight">💡 <strong>व्याख्या:</strong> ${item.note}</div>`
                 : '';
-
             if (state.status === 'pending') {
                 suspenseContentHTML = `
                     <div class="suspense-box pending-center">
@@ -1559,14 +1691,14 @@
                 if (state.selected === item.ans) {
                     suspenseContentHTML = `
                         <div class="suspense-box" style="background:#e8f5e9; border-color:#2e7d32; color:#1b5e20;">
-                            <div>🎉 <strong>शाबाश!</strong> आपका उत्तर <strong>(${labels[state.selected]})</strong> बिल्कुल सही है!</div>
+                            <div>🎉 <strong>शाबाश!</strong> आपका उत्तर <strong>(${labels[state.selected]}) ${item.options[item.ans]}</strong> बिल्कुल सही है!</div>
                             ${explanationHTML}
                         </div>
                     `;
                 } else {
                     suspenseContentHTML = `
                         <div class="suspense-box" style="background:#ffebee; border-color:#c62828; color:#b71c1c;">
-                            <div>❌ <strong>गलत!</strong> आपने <strong>(${labels[state.selected]})</strong> चुना। सही अर्थ <strong>(${labels[item.ans]}) ${item.options[item.ans]}</strong> है।</div>
+                            <div>❌ <strong>गलत!</strong> आपने <strong>(${labels[state.selected]})</strong> चुना। सही उत्तर <strong>(${labels[item.ans]}) ${item.options[item.ans]}</strong> है।</div>
                             ${explanationHTML}
                         </div>
                     `;
@@ -1578,10 +1710,10 @@
             const nextOrSubmitBtn = isLast
                 ? `<button class="nav-btn btn-submit" onclick="finishTest()">🏁 सबमिट</button>`
                 : `<button class="nav-btn btn-next" onclick="nextQuestion()">अगला ➡️</button>`;
-
             const reviewBtnClass = state.markedReview ? 'btn-review marked' : 'btn-review';
             const reviewBtnLabel = state.markedReview ? '🔖 Marked' : '🔖 Review';
-            const spokenWord = item.speakWord.replace(/'/g, "\\'");
+            const spokenEnglish = item.speakWord.replace(/'/g, "\\'");
+            const formattedQ = item.q.replace(`"${item.speakWord}"`, `<span class="english-prompt-highlight">"${item.speakWord}"</span>`);
 
             box.innerHTML = `
                 <div>
@@ -1596,8 +1728,8 @@
                         </div>
                     </div>
                     <div class="q-title-row">
-                        <div class="q-title">${item.q}</div>
-                        <button type="button" class="btn-q-speak" onclick="speakText('${spokenWord}', 'en-US', event)">🔊 शब्द सुनें</button>
+                        <div class="q-title">${formattedQ}</div>
+                        <button type="button" class="btn-q-speak" onclick="speakText('${spokenEnglish}', 'en-US', event)">🔊 English सुनें</button>
                     </div>
                     <div class="options-grid">
                         ${optionsHTML}
@@ -1621,7 +1753,6 @@
                 renderCurrentQuestion();
             }
         }
-
         function prevQuestion() {
             if (currentIndex > 0) {
                 currentIndex--;
@@ -1632,10 +1763,9 @@
         document.addEventListener('keydown', (e) => {
             if (isTestFinished) return;
             const startScreen = document.getElementById('start-screen');
-            const rulesModal = document.getElementById('rules-modal');
+            const revModal = document.getElementById('revision-modal');
             if ((startScreen && startScreen.style.display !== 'none') ||
-                (rulesModal && rulesModal.style.display === 'flex')) return;
-
+                (revModal && revModal.style.display === 'flex')) return;
             const key = e.key.toUpperCase();
             const optMap = { A: 0, B: 1, C: 2, D: 3 };
             if (key in optMap) {
@@ -1658,15 +1788,13 @@
             currentIndex = 0;
             totalTime = selectedTimeMinutes * 60;
             isTestFinished = false;
-
             const minsStr = String(selectedTimeMinutes).padStart(2, '0');
             document.getElementById('main-timer').textContent = `${minsStr}:00`;
             document.getElementById('main-timer-box').classList.remove('timer-danger');
-            document.getElementById('header-sub-title').textContent = `Vocabulary Practice (${selectedQuestionLimit} MCQs)`;
-            document.getElementById('total-q-display').textContent = selectedQuestionLimit;
-            document.getElementById('rules-modal').style.display = 'none';
+            document.getElementById('header-sub-title').textContent = `Word Meaning Test 81-160 (${quizData.length} MCQs)`;
+            document.getElementById('total-q-display').textContent = quizData.length;
+            document.getElementById('revision-modal').style.display = 'none';
             document.getElementById('start-screen').style.display = 'none';
-
             updateStats();
             renderCurrentQuestion();
             startMainTimer();
@@ -1674,12 +1802,12 @@
 
         function startCustomTest() {
             const qCount = parseInt(document.getElementById('q-count-select').value, 10) || 10;
-            const mins = parseInt(document.getElementById('time-select').value, 10) || 4;
+            const mins = parseInt(document.getElementById('time-select').value, 10) || 2;
             launchTestWithConfig(qCount, mins);
         }
 
         function startDefault10Test() {
-            launchTestWithConfig(10, 4);
+            launchTestWithConfig(10, 2);
         }
 
         function restartSameSettings() {
@@ -1733,7 +1861,6 @@
             state.countdown = 3;
             playSuspenseTick();
             if (currentIndex === qIdx) renderCurrentQuestion();
-
             const subTimer = setInterval(() => {
                 if (isTestFinished) {
                     clearInterval(subTimer);
@@ -1812,8 +1939,8 @@
                 let badgeHTML = '';
                 let userAnsHTML = '';
                 const correctText = item.options[item.ans];
+                const safeNoteSpeak = item.note.replace(/'/g, "\\'");
                 const safeEnglishSpeak = item.speakWord.replace(/'/g, "\\'");
-                const safeHindiSpeak = correctText.replace(/'/g, "\\'");
 
                 if (category === 'correct') {
                     cardClass += 'ak-correct';
@@ -1824,36 +1951,33 @@
                     badgeHTML = `<span class="ak-badge badge-wrong">❌ गलत (Wrong)</span>`;
                     userAnsHTML = `
                         <div style="color:#c62828;"><strong>आपका उत्तर:</strong> (${labels[st.selected]}) ${item.options[st.selected]}</div>
-                        <div style="color:#2e7d32;"><strong>सही अर्थ:</strong> (${labels[item.ans]}) ${correctText}</div>
+                        <div style="color:#2e7d32;"><strong>सही उत्तर:</strong> (${labels[item.ans]}) ${correctText}</div>
                     `;
                 } else {
                     cardClass += 'ak-skipped';
                     badgeHTML = `<span class="ak-badge badge-skipped">⏭️ छोड़ा गया (Skipped)</span>`;
                     userAnsHTML = `
                         <div style="color:#ef6c00;"><strong>आपका उत्तर:</strong> कोई विकल्प नहीं चुना गया</div>
-                        <div style="color:#2e7d32;"><strong>सही अर्थ:</strong> (${labels[item.ans]}) ${correctText}</div>
+                        <div style="color:#2e7d32;"><strong>सही उत्तर:</strong> (${labels[item.ans]}) ${correctText}</div>
                     `;
                 }
-
                 const noteHTML = item.note
-                    ? `<div class="ak-note-text">💡 <strong>शब्द व उच्चारण:</strong> ${item.note}</div>`
+                    ? `<div class="ak-note-text">💡 <strong>व्याख्या (Explanation):</strong> ${item.note}</div>`
                     : '';
-
                 listEl.innerHTML += `
                     <div class="${cardClass}">
                         <div class="ak-q-top">
-                            <div class="ak-q-text">[${item.type}] ${idx + 1}. "${item.word}" (${item.pron})</div>
+                            <div class="ak-q-text">[${item.type}] ${item.q}</div>
                             ${badgeHTML}
                         </div>
                         <div class="ak-ans-row">${userAnsHTML}${noteHTML}</div>
                         <div class="ak-actions-row">
-                            <button type="button" class="btn-mini-speak q-speak-ak" onclick="speakText('${safeEnglishSpeak}', 'en-US', event)">🔊 English शब्द सुनें</button>
-                            <button type="button" class="btn-mini-speak correct-ans-ak" onclick="speakText('${safeHindiSpeak}', 'hi-IN', event)">🔊 हिंदी अर्थ सुनें</button>
+                            <button type="button" class="btn-mini-speak correct-ans-ak" onclick="speakText('${safeEnglishSpeak}', 'en-US', event)">🔊 English उच्चारण सुनें</button>
+                            <button type="button" class="btn-mini-speak q-speak-ak" onclick="speakText('${safeNoteSpeak}', 'hi-IN', event)">🔊 हिंदी व्याख्या सुनें</button>
                         </div>
                     </div>
                 `;
             });
-
             if (shownCount === 0) {
                 listEl.innerHTML = `<div style="text-align:center; padding:24px; color:#666; font-weight:600;">इस श्रेणी में कोई प्रश्न नहीं है।</div>`;
             }
@@ -1874,7 +1998,6 @@
             if (timeUp) {
                 playTimeUpSound();
             }
-
             let attempted = 0, correct = 0, wrong = 0;
             userStates.forEach((st, idx) => {
                 if (st.status !== 'unanswered' && st.selected !== null) {
@@ -1883,7 +2006,6 @@
                     else wrong++;
                 }
             });
-
             const skipped = quizData.length - attempted;
             const weakCount = wrong + skipped;
             const percentage = Number(((correct / quizData.length) * 100).toFixed(1));
@@ -1899,7 +2021,6 @@
             document.getElementById('res-correct').textContent = correct;
             document.getElementById('res-wrong').textContent = wrong;
             document.getElementById('res-skipped').textContent = skipped;
-
             document.getElementById('tab-all-count').textContent = quizData.length;
             document.getElementById('tab-correct-count').textContent = correct;
             document.getElementById('tab-wrong-count').textContent = wrong;
@@ -1910,14 +2031,13 @@
 
             let remark = "";
             if (percentage >= 80) remark = `🌟 शानदार! ${quizData.length} में से बहुत बेहतरीन स्कोर है।`;
-            else if (percentage >= 60) remark = "👍 बहुत बढ़िया! Answer Key से शब्दार्थ दोहराएँ।";
-            else remark = "📚 Weak Words टैब में जाकर छूटे व गलत हुए शब्दों के उच्चारण और अर्थ याद करें।";
+            else if (percentage >= 60) remark = "👍 बहुत बढ़िया! Answer Key से शब्द दोहराएँ।";
+            else remark = "📚 Revision और Weak Questions टैब में जाकर शब्दों का अभ्यास करें।";
             document.getElementById('result-remark').textContent = remark;
 
             const tabs = document.querySelectorAll('#ak-filter-tabs .filter-btn');
             tabs.forEach(b => b.className = 'filter-btn');
             tabs[0].classList.add('active-all');
-
             renderAnswerKey('all');
             switchResultView('score');
             document.getElementById('result-modal').style.display = 'flex';
