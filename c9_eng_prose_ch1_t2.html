@@ -1402,6 +1402,46 @@
         let hideAllHindiInRevision = false;
         const revealedSingleRevision = new Set();
 
+        /* Speech Synthesis Helper with Hindi Voice Fallback */
+        let cachedVoices = [];
+        function loadSpeechVoices() {
+            if ('speechSynthesis' in window) {
+                cachedVoices = window.speechSynthesis.getVoices() || [];
+            }
+        }
+        if ('speechSynthesis' in window) {
+            loadSpeechVoices();
+            window.speechSynthesis.onvoiceschanged = loadSpeechVoices;
+        }
+
+        function speakText(text, lang = 'en-US', event) {
+            if (event) event.stopPropagation();
+            if (!('speechSynthesis' in window)) {
+                alert("इस ब्राउज़र में Speech की सुविधा उपलब्ध नहीं है।");
+                return;
+            }
+            window.speechSynthesis.cancel();
+            setTimeout(() => {
+                const voices = window.speechSynthesis.getVoices();
+                if (voices && voices.length > 0) cachedVoices = voices;
+                const utter = new SpeechSynthesisUtterance(text);
+                const prefix = lang.toLowerCase().startsWith('hi') ? 'hi' : 'en';
+                const matchedVoice = cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+                if (matchedVoice) {
+                    utter.voice = matchedVoice;
+                    utter.lang = matchedVoice.lang;
+                } else {
+                    utter.lang = lang;
+                    if (prefix === 'hi' && cachedVoices.length > 0) {
+                        utter.voice = cachedVoices[0];
+                    }
+                }
+                utter.rate = 0.92;
+                utter.pitch = 1.0;
+                window.speechSynthesis.speak(utter);
+            }, 60);
+        }
+
         /* Revision Modal Logic */
         function openRevisionModal() {
             renderRevisionList();
@@ -1478,17 +1518,6 @@
             else if (qCount <= 60) timeEl.value = "8";
             else if (qCount <= 70) timeEl.value = "9";
             else timeEl.value = "10";
-        }
-
-        function speakText(text, lang = 'en-US', event) {
-            if (event) event.stopPropagation();
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const utter = new SpeechSynthesisUtterance(text);
-                utter.lang = lang;
-                utter.rate = 0.9;
-                window.speechSynthesis.speak(utter);
-            }
         }
 
         function getBestScoreData() {
